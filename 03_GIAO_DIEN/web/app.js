@@ -1,13 +1,14 @@
 'use strict';
 
 (function setupAutoApiBase() {
+  const RAILWAY_API_URL = ''; // Điền URL Railway (vd: https://textsense-api.up.railway.app) sau khi deploy
   const originalFetch = window.fetch.bind(window);
   const urlApi = new URLSearchParams(window.location.search).get('api');
   if (urlApi) localStorage.setItem('textsense_api_base', urlApi.replace(/\/+$/, ''));
 
   const isBackendOrigin =
     (window.location.protocol === 'http:' || window.location.protocol === 'https:') &&
-    window.location.port === '8502';
+    (window.location.port === '8502' || window.location.hostname.endsWith('up.railway.app'));
 
   let resolvedBasePromise = null;
   async function resolveApiBase() {
@@ -15,6 +16,7 @@
     const candidates = [
       urlApi ? urlApi.replace(/\/+$/, '') : '',
       localStorage.getItem('textsense_api_base') || '',
+      RAILWAY_API_URL ? RAILWAY_API_URL.replace(/\/+$/, '') : '',
       '',
       'http://127.0.0.1:8502',
       'http://localhost:8502',

@@ -54,7 +54,8 @@ MODEL_TASK = 'binary'
 _E3_MODEL_PATH = BASE_DIR.parent / '01_TRAIN_MODEL' / 'experiments' / 'E3' / 'model.joblib'
 MODEL_PATH = _E3_MODEL_PATH if _E3_MODEL_PATH.is_file() else (OUTPUT / f'{MODEL_TASK}_linear_svm.joblib')
 METRICS_PATH = OUTPUT / f'{MODEL_TASK}_metrics.json'
-DEFAULT_PORT = int(os.environ.get('TEXTSENSE_PORT', '8502'))
+DEFAULT_PORT = int(os.environ.get('PORT') or os.environ.get('TEXTSENSE_PORT', '8502'))
+DEFAULT_HOST = os.environ.get('TEXTSENSE_HOST') or ('0.0.0.0' if os.environ.get('PORT') else '127.0.0.1')
 MAX_CSV_BYTES = 100 * 1024 * 1024
 MAX_CSV_ROWS = 300_000
 MAX_RESULT_BYTES = 220 * 1024 * 1024
@@ -1575,6 +1576,7 @@ class TextSenseHandler(BaseHTTPRequestHandler):
             self._send(204, b'', 'text/plain; charset=utf-8', extra={
                 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
                 'Access-Control-Allow-Headers': 'Content-Type',
+                'Access-Control-Allow-Private-Network': 'true',
             })
             return
         self._send(405, b'Method not allowed', 'text/plain; charset=utf-8')
@@ -1584,12 +1586,12 @@ _server = None
 _server_lock = threading.Lock()
 
 
-def start_local_server(port: int = DEFAULT_PORT):
+def start_local_server(port: int = DEFAULT_PORT, host: str = DEFAULT_HOST):
     global _server
     with _server_lock:
         if _server is not None:
             return _server
-        server = ThreadingHTTPServer(('127.0.0.1', port), TextSenseHandler)
+        server = ThreadingHTTPServer((host, port), TextSenseHandler)
         server.daemon_threads = True
         threading.Thread(target=server.serve_forever, name='TextSenseHTTP', daemon=True).start()
         _server = server
