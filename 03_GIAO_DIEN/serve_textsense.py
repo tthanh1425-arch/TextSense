@@ -911,6 +911,17 @@ class TextSenseHandler(BaseHTTPRequestHandler):
         # Avoid writing user-provided comment text or CSV values into HTTP logs.
         pass
 
+    def _cors_origin(self) -> str | None:
+        origin = (self.headers.get('Origin') or '').strip()
+        if not origin:
+            return None
+        if origin.startswith(('http://127.0.0.1:', 'http://localhost:', 'https://tthanh1425-arch.github.io')):
+            return origin
+        extra_allowed = {
+            o.strip() for o in os.environ.get('TEXTSENSE_ALLOWED_ORIGINS', '').split(',') if o.strip()
+        }
+        return origin if origin in extra_allowed else None
+
     def _send(self, status: int, body: bytes, content_type: str, extra=None):
         self.send_response(status)
         self.send_header('Content-Type', content_type)
@@ -918,6 +929,11 @@ class TextSenseHandler(BaseHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('Referrer-Policy', 'no-referrer')
+        cors_origin = self._cors_origin()
+        if cors_origin:
+            self.send_header('Access-Control-Allow-Origin', cors_origin)
+            self.send_header('Access-Control-Allow-Credentials', 'true')
+            self.send_header('Vary', 'Origin')
         if extra:
             for key, value in extra.items():
                 self.send_header(key, str(value))
@@ -986,9 +1002,7 @@ class TextSenseHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         origin = self.headers.get('Origin')
-        allowed = {f'http://127.0.0.1:{self.server.server_port}',
-                   f'http://localhost:{self.server.server_port}'}
-        if origin and origin not in allowed:
+        if origin and not self._cors_origin():
             self._json(403, {'message': 'Yêu cầu không cùng nguồn gốc.'})
             return
         parsed = urlsplit(self.path)
@@ -1557,6 +1571,12 @@ class TextSenseHandler(BaseHTTPRequestHandler):
         self.do_GET()
 
     def do_OPTIONS(self):
+        if self.path.startswith('/api/'):
+            self._send(204, b'', 'text/plain; charset=utf-8', extra={
+                'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+                'Access-Control-Allow-Headers': 'Content-Type',
+            })
+            return
         self._send(405, b'Method not allowed', 'text/plain; charset=utf-8')
 
 

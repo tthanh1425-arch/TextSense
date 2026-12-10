@@ -1,5 +1,62 @@
 'use strict';
 
+(function setupAutoApiBase() {
+  const originalFetch = window.fetch.bind(window);
+  const urlApi = new URLSearchParams(window.location.search).get('api');
+  if (urlApi) localStorage.setItem('textsense_api_base', urlApi.replace(/\/+$/, ''));
+
+  const isBackendOrigin =
+    (window.location.protocol === 'http:' || window.location.protocol === 'https:') &&
+    window.location.port === '8502';
+
+  let resolvedBasePromise = null;
+  async function resolveApiBase() {
+    if (isBackendOrigin) return '';
+    const candidates = [
+      urlApi ? urlApi.replace(/\/+$/, '') : '',
+      localStorage.getItem('textsense_api_base') || '',
+      '',
+      'http://127.0.0.1:8502',
+      'http://localhost:8502',
+    ].filter((v, i, arr) => arr.indexOf(v) === i);
+
+    for (const base of candidates) {
+      if (base === '' && window.location.protocol === 'file:') continue;
+      if (base === '' && window.location.hostname.endsWith('github.io')) continue;
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 1800);
+        const res = await originalFetch(`${base}/api/health`, { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (res.ok) {
+          if (base) localStorage.setItem('textsense_api_base', base);
+          return base;
+        }
+      } catch {
+        // try next candidate
+      }
+    }
+    return localStorage.getItem('textsense_api_base') || 'http://127.0.0.1:8502';
+  }
+
+  window.fetch = async (input, init) => {
+    if (typeof input === 'string' && input.startsWith('/api/')) {
+      if (!resolvedBasePromise) resolvedBasePromise = resolveApiBase();
+      const base = await resolvedBasePromise;
+      const target = `${base}${input}`;
+      try {
+        return await originalFetch(target, init);
+      } catch (err) {
+        // Retry once by re-resolving backend base in case server just started
+        resolvedBasePromise = resolveApiBase();
+        const freshBase = await resolvedBasePromise;
+        return originalFetch(`${freshBase}${input}`, init);
+      }
+    }
+    return originalFetch(input, init);
+  };
+})();
+
 (function initThemeSwitcher() {
   const THEME_KEY = 'textsense_theme';
   const validThemes = new Set(['warm', 'sage', 'champagne']);
