@@ -3,15 +3,15 @@
   --font-heading: 'Nunito', sans-serif;
   --font-body: 'Be Vietnam Pro', sans-serif;
 
-  --bg: #EDF0EA;
-  --taskbar: #DCE5DF;
-  --surface: #F9FAF6;
-  --surface-subtle: #E7EEE8;
+  --bg: #FBF4E4;
+  --taskbar: #F6EAD0;
+  --surface: rgba(255, 251, 243, 0.94);
+  --surface-subtle: #F5EBD4;
   --navy: #24364B;
   --blue: #4775B9;
   --blue-hover: #365FA0;
-  --blue-soft: #E7EEE8;
-  --btn-secondary: #C8D8CE;
+  --blue-soft: #F3E7CB;
+  --btn-secondary: #EADBC0;
   --sky-accent: #5C8B82;
   --yellow: #E6B84D;
   --yellow-soft: #FDF6E2;
@@ -19,10 +19,10 @@
   --danger-soft: #FCEBEB;
   --success: #1E6B4F;
   --success-soft: #E3F1EA;
-  --border: #C5D1C9;
-  --border-soft: #D3DDD7;
-  --text-secondary: #5B6B65;
-  --text-muted-light: #8B989A;
+  --border: #DFCFAF;
+  --border-soft: #EADCC0;
+  --text-secondary: #6F614A;
+  --text-muted-light: #968870;
 
   --text-hero: 52px;
   --text-page-title: 38px;
