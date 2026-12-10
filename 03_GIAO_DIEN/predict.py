@@ -14,7 +14,7 @@ import sklearn
 _TRAIN_DIR = Path(__file__).resolve().parent.parent / '01_TRAIN_MODEL'
 if str(_TRAIN_DIR) not in sys.path:
     sys.path.insert(0, str(_TRAIN_DIR))
-from preprocessing_v4 import normalize_text as normalize_text_v4  # noqa: E402
+from preprocessing import normalize_text as normalize_text_v4  # noqa: E402
 from scripts.negation_feature import add_negation_features  # noqa: E402
 
 BINARY_NAMES = {0: 'Không phát hiện nội dung tiêu cực', 1: 'Có nội dung tiêu cực'}

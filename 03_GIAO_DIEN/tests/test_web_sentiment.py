@@ -185,7 +185,7 @@ def test_notebook_and_app_normalize_and_threshold_parity():
     import joblib
     import predict as app_predict
 
-    nb_path = ROOT / '01_TRAIN_MODEL/TextSense_Notebook_SQLServer_Hoan_Thien_v3.ipynb'
+    nb_path = ROOT / '01_TRAIN_MODEL/TextSense_Notebook.ipynb'
     nb = json.loads(nb_path.read_text(encoding='utf-8'))
     nb_norm_src = ''.join(nb['cells'][6]['source'])
     ns = {'pd': __import__('pandas'), 're': __import__('re'), 'unicodedata': __import__('unicodedata'),

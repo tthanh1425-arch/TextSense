@@ -13,7 +13,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from preprocessing_v4 import PREPROCESSING_VERSION, normalize_text  # noqa: E402
+from preprocessing import PREPROCESSING_VERSION, normalize_text  # noqa: E402
 
 RAW = ROOT / "data" / "raw"
 SAMPLED = ROOT / "data" / "sampled"
