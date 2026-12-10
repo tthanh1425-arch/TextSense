@@ -9,6 +9,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import secrets
 import warnings
 from datetime import datetime, timezone
@@ -34,6 +35,13 @@ def _iso(value) -> str | None:
 def sql_server_connection_string() -> str | None:
     global _CACHED_AUTO_CONN_STR
     value = os.environ.get(SQL_CONNECTION_ENV, '').strip()
+    if value and not re.search(r'(?i)DATABASE\s*=\s*TextSenseDB\b', value):
+        warnings.warn(
+            f'{SQL_CONNECTION_ENV} đang trỏ tới database khác TextSenseDB; tự động bỏ qua để dùng TextSenseDB.',
+            RuntimeWarning,
+            stacklevel=2,
+        )
+        value = ''
     if value:
         return value
     if _CACHED_AUTO_CONN_STR:
