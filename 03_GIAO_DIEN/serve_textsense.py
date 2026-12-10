@@ -915,7 +915,7 @@ class TextSenseHandler(BaseHTTPRequestHandler):
         origin = (self.headers.get('Origin') or '').strip()
         if not origin:
             return None
-        if origin.startswith(('http://127.0.0.1:', 'http://localhost:', 'https://tthanh1425-arch.github.io')):
+        if origin == 'null' or origin.startswith(('http://127.0.0.1:', 'http://localhost:', 'https://tthanh1425-arch.github.io')):
             return origin
         extra_allowed = {
             o.strip() for o in os.environ.get('TEXTSENSE_ALLOWED_ORIGINS', '').split(',') if o.strip()
