@@ -275,7 +275,7 @@ let resultAnimation = 0;
 
 function setState(state) {
   workspace.dataset.state = state;
-  mascot.src = 'media/' + (birdAssets[state] || state) + '.png?v=mascot';
+  mascot.src = 'media/' + (birdAssets[state] || state) + '.png?v=mascot2';
   mascot.alt = descriptions[state] || outcomes[state]?.alt || '';
   if (mascotCaption) mascotCaption.textContent = descriptions[state] || '';
 }
@@ -771,7 +771,7 @@ const BATCH_PAGE_SIZE = 10;
 
 function setBatchMascot(state, title, note) {
   const img = byId('batch-mascot');
-  if (img) img.src = `media/${state}.png?v=mascot`;
+  if (img) img.src = `media/${state}.png?v=mascot2`;
   if (title) byId('batch-mascot-title').textContent = title;
   if (note) byId('batch-mascot-note').textContent = note;
 }
