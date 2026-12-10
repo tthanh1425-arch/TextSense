@@ -13,9 +13,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261211b">
+  <link rel="stylesheet" href="style.css?v=20261211c">
   <script src="csv_viewer.js?v=20261118v316" defer></script>
-  <script src="app.js?v=20261211" defer></script>
+  <script src="app.js?v=20261211c" defer></script>
 </head>
 
 <body>
@@ -35,6 +35,11 @@
         <a href="#thong-tin-mo-hinh" data-nav="thong-tin-mo-hinh">Mô hình</a>
       </nav>
       <div class="header-health">
+        <div class="theme-switcher" role="group" aria-label="Chọn màu giao diện">
+          <button type="button" class="theme-swatch theme-swatch--warm" data-theme-choice="warm" aria-pressed="true" title="Phương án 1 – Kem ấm"></button>
+          <button type="button" class="theme-swatch theme-swatch--sage" data-theme-choice="sage" aria-pressed="false" title="Phương án 2 – Xanh sage"></button>
+          <button type="button" class="theme-swatch theme-swatch--champagne" data-theme-choice="champagne" aria-pressed="false" title="Phương án 3 – Hồng champagne"></button>
+        </div>
         <button id="auth-open-btn" class="button primary header-auth-btn" type="button">Đăng nhập</button>
         <div id="auth-user-box" class="auth-user-box" hidden>
           <span id="auth-user-name" class="auth-user-name"></span>

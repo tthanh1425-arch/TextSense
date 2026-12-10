@@ -4,14 +4,14 @@
   --font-body: 'Be Vietnam Pro', sans-serif;
 
   --bg: #FBF4E4;
-  --taskbar: #F6EAD0;
-  --surface: rgba(255, 251, 243, 0.94);
-  --surface-subtle: #F5EBD4;
+  --taskbar: #F6EBDD;
+  --surface: #FFFCF6;
+  --surface-subtle: #F6EBDD;
   --navy: #24364B;
-  --blue: #4775B9;
-  --blue-hover: #365FA0;
-  --blue-soft: #F3E7CB;
-  --btn-secondary: #EADBC0;
+  --blue: #806447;
+  --blue-hover: #664F38;
+  --blue-soft: #F6EBDD;
+  --btn-secondary: #E9D8C2;
   --sky-accent: #5C8B82;
   --yellow: #E6B84D;
   --yellow-soft: #FDF6E2;
@@ -19,8 +19,8 @@
   --danger-soft: #FCEBEB;
   --success: #1E6B4F;
   --success-soft: #E3F1EA;
-  --border: #DFCFAF;
-  --border-soft: #EADCC0;
+  --border: #E9D8C2;
+  --border-soft: #E9D8C2;
   --text-secondary: #3E3324;
   --text-muted-light: #6B5E4B;
 
@@ -33,6 +33,74 @@
 
   --pad: clamp(16px, 4vw, 56px);
   --radius: 16px;
+}
+
+:root[data-theme="sage"] {
+  --bg: #F3F4EC;
+  --taskbar: #E7E9D9;
+  --surface: #FAF8EF;
+  --surface-subtle: #E7E9D9;
+  --blue: #737451;
+  --blue-hover: #5B5C3F;
+  --blue-soft: #E7E9D9;
+  --btn-secondary: #D4D5C0;
+  --border: #D4D5C0;
+  --border-soft: #D4D5C0;
+}
+
+:root[data-theme="champagne"] {
+  --bg: #FAF2EB;
+  --taskbar: #F1E3D8;
+  --surface: #FFFAF4;
+  --surface-subtle: #F1E3D8;
+  --blue: #A66F50;
+  --blue-hover: #8A5A3F;
+  --blue-soft: #F1E3D8;
+  --btn-secondary: #E5CFC0;
+  --border: #E5CFC0;
+  --border-soft: #E5CFC0;
+}
+
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.theme-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px var(--border);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.theme-swatch:hover {
+  transform: scale(1.1);
+}
+
+.theme-swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--navy);
+  transform: scale(1.1);
+}
+
+.theme-swatch--warm {
+  background: linear-gradient(135deg, #F6EBDD 50%, #806447 50%);
+}
+
+.theme-swatch--sage {
+  background: linear-gradient(135deg, #E7E9D9 50%, #737451 50%);
+}
+
+.theme-swatch--champagne {
+  background: linear-gradient(135deg, #F1E3D8 50%, #A66F50 50%);
 }
 
 *,

@@ -1,5 +1,24 @@
 'use strict';
 
+(function initThemeSwitcher() {
+  const THEME_KEY = 'textsense_theme';
+  const validThemes = new Set(['warm', 'sage', 'champagne']);
+  const saved = localStorage.getItem(THEME_KEY);
+  const applyTheme = (theme) => {
+    const chosen = validThemes.has(theme) ? theme : 'warm';
+    document.documentElement.dataset.theme = chosen;
+    localStorage.setItem(THEME_KEY, chosen);
+    document.querySelectorAll('.theme-swatch').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.themeChoice === chosen));
+    });
+  };
+  applyTheme(saved);
+  document.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('.theme-swatch');
+    if (btn) applyTheme(btn.dataset.themeChoice);
+  });
+})();
+
 const byId = (id) => document.getElementById(id);
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const formatNumber = (n) => Number(n || 0).toLocaleString('vi-VN');
