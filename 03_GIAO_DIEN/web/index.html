@@ -32,7 +32,6 @@
         <a href="#phan-tich" data-nav="phan-tich">Phân tích văn bản</a>
         <a href="#hang-loat" data-nav="hang-loat">Phân tích tệp dữ liệu</a>
         <a href="#thong-ke" data-nav="thong-ke">Thống kê</a>
-        <a href="#thong-tin-mo-hinh" data-nav="thong-tin-mo-hinh">Mô hình</a>
       </nav>
       <div class="header-health">
         <div class="theme-switcher" role="group" aria-label="Chọn màu giao diện">
@@ -693,43 +692,6 @@
       </div>
     </section>
 
-    <!-- MÔ HÌNH -->
-    <section id="thong-tin-mo-hinh" class="section-block shell" aria-labelledby="model-section-title">
-      <div class="section-heading">
-        <div>
-          <h2 id="model-section-title">Thông tin mô hình</h2>
-          <p class="section-subtitle">Kiến trúc và quy trình tiền xử lý của mô hình phân tích cảm xúc.</p>
-        </div>
-      </div>
-
-      <div class="model-info-grid">
-        <article class="surface">
-          <h3>Phương pháp &amp; Tham số</h3>
-          <ul class="info-list">
-            <li><strong>Biểu diễn văn bản:</strong> TF-IDF (<code>max_features = 40.000</code>,
-              <code>ngram_range = (1, 2)</code>, <code>min_df = 2</code>, <code>sublinear_tf = True</code>).
-            </li>
-            <li><strong>Bộ phân loại (E3 Đa miền):</strong> LinearSVC (<code>C = 0.5</code>, trọng số nguồn
-              <code>r = 0.15</code> trên 533.314 mẫu chính trị + Sentiment140, ngưỡng quyết định
-              <code>threshold = -0.1916</code> chọn trên Validation).
-            </li>
-            <li><strong>Phân loại nhị phân:</strong> Nhãn <code>1</code> (Có nội dung tiêu cực) và Nhãn <code>0</code>
-              (Không phát hiện nội dung tiêu cực, gồm tích cực và trung tính).</li>
-          </ul>
-        </article>
-
-        <article class="surface">
-          <h3>Tiền xử lý văn bản (chuẩn v4 + phủ định)</h3>
-          <ul class="info-list">
-            <li>Chuẩn hóa Unicode NFKC, giải mã HTML entities (<code>&amp;amp;</code>, <code>&amp;quot;</code>…) và dấu nháy đơn.</li>
-            <li>Loại bỏ tiền tố <code>RT @handle</code> ở đầu bình luận và đường dẫn URL.</li>
-            <li>Chuyển chữ thường (<code>casefold</code>), chuẩn hóa viết tắt phủ định ngữ cảnh
-              (<code>cant → can not</code>, <code>don t → do not</code>…) và sinh đặc trưng phủ định <code>not_</code> (<code>window = 3</code>).</li>
-            <li>Tách dấu câu, thay dấu gạch dưới bằng khoảng trắng và chuẩn hóa khoảng trắng.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
