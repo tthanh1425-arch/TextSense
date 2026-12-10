@@ -1,0 +1,910 @@
+{
+  "task": "binary",
+  "model": "TF-IDF + LinearSVC",
+  "train_rows": 137234,
+  "validation_rows": 29408,
+  "test_rows": 29408,
+  "accuracy": 0.9085963003264418,
+  "f1_macro": 0.8709202218046606,
+  "classification_report": {
+    "Không tiêu cực": {
+      "precision": 0.952772808586762,
+      "recall": 0.9288454830833623,
+      "f1-score": 0.9406570116566584,
+      "support": 22936.0
+    },
+    "Tiêu cực": {
+      "precision": 0.7684449489216799,
+      "recall": 0.8368355995055624,
+      "f1-score": 0.8011834319526627,
+      "support": 6472.0
+    },
+    "accuracy": 0.9085963003264418,
+    "macro avg": {
+      "precision": 0.860608878754221,
+      "recall": 0.8828405412944624,
+      "f1-score": 0.8709202218046606,
+      "support": 29408.0
+    },
+    "weighted avg": {
+      "precision": 0.9122066392535054,
+      "recall": 0.9085963003264418,
+      "f1-score": 0.9099622004541196,
+      "support": 29408.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      21304,
+      1632
+    ],
+    [
+      1056,
+      5416
+    ]
+  ],
+  "classes": [
+    0,
+    1
+  ],
+  "class_names": {
+    "0": "Không tiêu cực",
+    "1": "Tiêu cực"
+  },
+  "source_stats": {
+    "raw_rows": 200229,
+    "raw_source_counts": {
+      "Twitter_Data.csv": 162980,
+      "Reddit_Data.csv": 37249
+    },
+    "raw_category_counts": {
+      "-1": 43787,
+      "0": 68355,
+      "1": 88080
+    },
+    "raw_source_category_counts": {
+      "Reddit_Data.csv": {
+        "-1": 8277,
+        "0": 13142,
+        "1": 15830
+      },
+      "Twitter_Data.csv": {
+        "-1": 35510,
+        "0": 55213,
+        "1": 72250
+      }
+    },
+    "source_file_sha256": {
+      "Twitter_Data.csv": "5a7af1ec5fc749ec8e5ea13c574aeb5c06254aa1c081e3421868079d5356b3f4",
+      "Reddit_Data.csv": "441cae031c856b9239091b00c683dd13d8624d09e973a91f010e3cc432455370"
+    },
+    "dropped_na_rows": 111,
+    "retweet_prefix_rows_normalized": 0,
+    "invalid_category_rows": 0,
+    "empty_after_normalize_rows": 171,
+    "too_short_rows_lt3": 0,
+    "valid_before_dedup": 199947,
+    "empty_token_key_rows": 0,
+    "conflicting_token_groups_removed": 2,
+    "conflicting_token_rows_removed": 14,
+    "duplicate_token_rows_removed": 3883,
+    "unique_trainable_rows": 196050,
+    "counts": {
+      "-1": 43146,
+      "0": 66235,
+      "1": 86669
+    },
+    "source_counts": {
+      "Twitter_Data.csv": 159582,
+      "Reddit_Data.csv": 36468
+    },
+    "clean_source_category_counts": {
+      "Reddit_Data.csv": {
+        "-1": 8227,
+        "0": 12562,
+        "1": 15679
+      },
+      "Twitter_Data.csv": {
+        "-1": 34919,
+        "0": 53673,
+        "1": 70990
+      }
+    },
+    "canonical_dataset_sha256": "cb38aecc6397db54434596376434be6bec61a2896d48c969c18907b61f5be517",
+    "binary_mapping": {
+      "-1": 1,
+      "0": 0,
+      "1": 0
+    },
+    "binary_label_names": {
+      "0": "Không tiêu cực",
+      "1": "Tiêu cực"
+    },
+    "binary_label_counts": {
+      "0": 152904,
+      "1": 43146
+    },
+    "binary_label_percentages": {
+      "0": 77.992,
+      "1": 22.008
+    }
+  },
+  "descriptive_stats": {
+    "total_clean_unique_rows": 196050,
+    "rows_by_source": {
+      "Twitter_Data.csv": 159582,
+      "Reddit_Data.csv": 36468
+    },
+    "original_label_counts": {
+      "-1": 43146,
+      "0": 66235,
+      "1": 86669
+    },
+    "binary_label_counts": {
+      "0": 152904,
+      "1": 43146
+    },
+    "text_length_words": {
+      "mean": 22.002433052792654,
+      "median": 18.0,
+      "q1": 10.0,
+      "q3": 30.0,
+      "min": 1,
+      "max": 1308
+    },
+    "top_20_terms": [
+      {
+        "term": "modi",
+        "frequency": 157301
+      },
+      {
+        "term": "india",
+        "frequency": 33573
+      },
+      {
+        "term": "bjp",
+        "frequency": 19497
+      },
+      {
+        "term": "people",
+        "frequency": 19225
+      },
+      {
+        "term": "congress",
+        "frequency": 14828
+      },
+      {
+        "term": "now",
+        "frequency": 14379
+      },
+      {
+        "term": "only",
+        "frequency": 14065
+      },
+      {
+        "term": "narendra",
+        "frequency": 11376
+      },
+      {
+        "term": "did",
+        "frequency": 11011
+      },
+      {
+        "term": "more",
+        "frequency": 10964
+      },
+      {
+        "term": "govt",
+        "frequency": 10470
+      },
+      {
+        "term": "vote",
+        "frequency": 10298
+      },
+      {
+        "term": "country",
+        "frequency": 9602
+      },
+      {
+        "term": "even",
+        "frequency": 9546
+      },
+      {
+        "term": "time",
+        "frequency": 9494
+      },
+      {
+        "term": "indian",
+        "frequency": 8778
+      },
+      {
+        "term": "also",
+        "frequency": 8637
+      },
+      {
+        "term": "which",
+        "frequency": 8599
+      },
+      {
+        "term": "good",
+        "frequency": 8503
+      },
+      {
+        "term": "years",
+        "frequency": 8483
+      }
+    ],
+    "note": "Thống kê mô tả từ dữ liệu đã làm sạch và loại trùng, trước khi chia tập."
+  },
+  "random_seed": 42,
+  "sklearn_version": "1.9.1",
+  "class_distribution_by_split": {
+    "train": {
+      "0": 107032,
+      "1": 30202
+    },
+    "validation": {
+      "0": 22936,
+      "1": 6472
+    },
+    "test": {
+      "0": 22936,
+      "1": 6472
+    }
+  },
+  "baseline_comparison": {
+    "baselines": [
+      "Majority (all 0)",
+      "VADER (lexicon)",
+      "MultinomialNB + TF-IDF",
+      "LogisticRegression + TF-IDF"
+    ],
+    "majority_all_0": {
+      "validation": {
+        "samples": 29408,
+        "accuracy": 0.779923830250272,
+        "precision_1": 0.0,
+        "recall_1": 0.0,
+        "f1_1": 0.0,
+        "confusion_matrix_labels_0_1": [
+          [
+            22936,
+            0
+          ],
+          [
+            6472,
+            0
+          ]
+        ],
+        "pr_auc": 0.22007616974972796
+      },
+      "test": {
+        "samples": 29408,
+        "accuracy": 0.779923830250272,
+        "precision_1": 0.0,
+        "recall_1": 0.0,
+        "f1_1": 0.0,
+        "confusion_matrix_labels_0_1": [
+          [
+            22936,
+            0
+          ],
+          [
+            6472,
+            0
+          ]
+        ],
+        "pr_auc": 0.22007616974972796
+      }
+    },
+    "vader": {
+      "threshold": 0.0,
+      "validation": {
+        "samples": 29408,
+        "accuracy": 0.7357861806311208,
+        "precision_1": 0.4308397271952259,
+        "recall_1": 0.6246909765142151,
+        "f1_1": 0.5099646821392533,
+        "confusion_matrix_labels_0_1": [
+          [
+            17595,
+            5341
+          ],
+          [
+            2429,
+            4043
+          ]
+        ],
+        "pr_auc": 0.4402546293635619
+      },
+      "test": {
+        "samples": 29408,
+        "accuracy": 0.734221980413493,
+        "precision_1": 0.4282357966680906,
+        "recall_1": 0.619592088998764,
+        "f1_1": 0.5064410204597121,
+        "confusion_matrix_labels_0_1": [
+          [
+            17582,
+            5354
+          ],
+          [
+            2462,
+            4010
+          ]
+        ],
+        "pr_auc": 0.43760522309211575
+      }
+    },
+    "bootstrap_f1_95pct_by_model": {
+      "Majority (all 0)": {
+        "samples": 500,
+        "seed": 42,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "VADER (lexicon)": {
+        "samples": 500,
+        "seed": 42,
+        "mean": 0.5063392779420479,
+        "ci_low": 0.4967582883348733,
+        "ci_high": 0.516001244187456
+      },
+      "MultinomialNB + TF-IDF": {
+        "samples": 500,
+        "seed": 42,
+        "mean": 0.6653349230241646,
+        "ci_low": 0.6569610207664616,
+        "ci_high": 0.6751332001039217
+      },
+      "LogisticRegression + TF-IDF": {
+        "samples": 500,
+        "seed": 42,
+        "mean": 0.8322317487152449,
+        "ci_low": 0.825547694978991,
+        "ci_high": 0.8386916261249249
+      },
+      "LinearSVC + TF-IDF (mô hình chính)": {
+        "samples": 500,
+        "seed": 42,
+        "mean": 0.8011016923821539,
+        "ci_low": 0.7937674417066861,
+        "ci_high": 0.808101473410805
+      },
+      "LinearSVC + TF-IDF (class_weight=balanced)": {
+        "samples": 500,
+        "seed": 42,
+        "mean": 0.8701581042570949,
+        "ci_low": 0.8637394116710289,
+        "ci_high": 0.8761669056791482
+      }
+    },
+    "paired_bootstrap_significance": {
+      "LinearSVC_vs_LogisticRegression": {
+        "mean_diff": -0.0311300563330909,
+        "ci_low": -0.0374713022400016,
+        "ci_high": -0.02509582003605671,
+        "statistically_significant_95pct": true
+      },
+      "LinearSVC_vs_MultinomialNB": {
+        "mean_diff": 0.13576676935798937,
+        "ci_low": 0.12670337087804098,
+        "ci_high": 0.1440362858810054,
+        "statistically_significant_95pct": true
+      },
+      "LinearSVC_vs_VADER": {
+        "mean_diff": 0.2947624144401061,
+        "ci_low": 0.2847765129266152,
+        "ci_high": 0.30527539910972246,
+        "statistically_significant_95pct": true
+      }
+    },
+    "naive_bayes": {
+      "alpha": 0.1,
+      "threshold": 0.28946946074811586,
+      "validation": {
+        "samples": 29408,
+        "accuracy": 0.8499727965179543,
+        "precision_1": 0.6496657948270852,
+        "recall_1": 0.6908220024721878,
+        "f1_1": 0.6696121012430732,
+        "confusion_matrix_labels_0_1": [
+          [
+            20525,
+            2411
+          ],
+          [
+            2001,
+            4471
+          ]
+        ],
+        "pr_auc": 0.7271684470973322
+      },
+      "test": {
+        "samples": 29408,
+        "accuracy": 0.8491906964091404,
+        "precision_1": 0.650199085680578,
+        "recall_1": 0.6812422744128553,
+        "f1_1": 0.6653587866898061,
+        "confusion_matrix_labels_0_1": [
+          [
+            20564,
+            2372
+          ],
+          [
+            2063,
+            4409
+          ]
+        ],
+        "pr_auc": 0.7222671994908775
+      }
+    },
+    "logistic_regression": {
+      "C": 1.0,
+      "threshold": 0.27976611356109976,
+      "validation": {
+        "samples": 29408,
+        "accuracy": 0.9229801414581066,
+        "precision_1": 0.7907394609536973,
+        "recall_1": 0.8839616810877626,
+        "f1_1": 0.8347559641059312,
+        "confusion_matrix_labels_0_1": [
+          [
+            21422,
+            1514
+          ],
+          [
+            751,
+            5721
+          ]
+        ],
+        "pr_auc": 0.8908426217509797
+      },
+      "test": {
+        "samples": 29408,
+        "accuracy": 0.9215859630032645,
+        "precision_1": 0.7862050013740038,
+        "recall_1": 0.8841161928306551,
+        "f1_1": 0.8322909090909091,
+        "confusion_matrix_labels_0_1": [
+          [
+            21380,
+            1556
+          ],
+          [
+            750,
+            5722
+          ]
+        ],
+        "pr_auc": 0.8845496638404154
+      }
+    },
+    "class_weight_experiment": {
+      "default": {
+        "samples": 29408,
+        "accuracy": 0.9085963003264418,
+        "precision_1": 0.7684449489216799,
+        "recall_1": 0.8368355995055624,
+        "f1_1": 0.8011834319526627,
+        "confusion_matrix_labels_0_1": [
+          [
+            21304,
+            1632
+          ],
+          [
+            1056,
+            5416
+          ]
+        ],
+        "pr_auc": 0.8683506630277193
+      },
+      "balanced": {
+        "samples": 29408,
+        "accuracy": 0.9410024483133841,
+        "precision_1": 0.8440087145969499,
+        "recall_1": 0.897867737948084,
+        "f1_1": 0.8701055626263382,
+        "confusion_matrix_labels_0_1": [
+          [
+            21862,
+            1074
+          ],
+          [
+            661,
+            5811
+          ]
+        ],
+        "pr_auc": 0.9219018586185901
+      }
+    },
+    "comparison_file": "binary_model_comparison.csv",
+    "note": "Các mô hình dùng cùng tập Train/Validation/Test; tham số và ngưỡng được chọn trên Validation hoặc CV của Train, không dùng Test để điều chỉnh."
+  },
+  "data_provenance": {
+    "dataset": "Twitter and Reddit Sentimental Analysis Dataset",
+    "creator": "cosmos98 (Kaggle)",
+    "url": "https://www.kaggle.com/datasets/cosmos98/twitter-and-reddit-sentimental-analysis-dataset",
+    "license": "CC BY-NC-SA 4.0 (as displayed on the Kaggle dataset page; verify terms before redistribution)",
+    "files_used": [
+      "Twitter_Data.csv",
+      "Reddit_Data.csv"
+    ],
+    "labeling_method": "Bộ dữ liệu Kaggle (cosmos98) gán nhãn -1/0/1 tự động bằng công cụ phân tích cảm xúc (không do người gán); nhãn nhị phân 1 là tiêu cực theo nhãn gốc."
+  },
+  "preprocessing": {
+    "version": "textsense_clean_v3_context",
+    "same_for_train_and_inference": true,
+    "steps": [
+      "NFKC Unicode",
+      "remove leading RT @handle prefix",
+      "remove URLs",
+      "casefold",
+      "expand contractions",
+      "replace punctuation with space",
+      "collapse whitespace"
+    ]
+  },
+  "python_version": "3.14.8",
+  "created_utc": "2026-12-10T16:56:27.942433+00:00",
+  "split_protocol": {
+    "train_validation_test": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "validation_size_within_train_val": 0.17647058823529413,
+    "seed": 42,
+    "token_normalized_deduplication": true,
+    "retweet_prefix_normalization": true,
+    "fuzzy_minhash_deduplication": false,
+    "assert_no_token_overlap": true,
+    "leakage_report": {
+      "exact_overlap": 0,
+      "near_sig_train_val_overlap": 172,
+      "near_sig_train_test_overlap": 151,
+      "near_sig_val_test_overlap": 42
+    }
+  },
+  "data_hashes": {
+    "canonical_dataset_sha256": "cb38aecc6397db54434596376434be6bec61a2896d48c969c18907b61f5be517",
+    "source_file_sha256": {
+      "Twitter_Data.csv": "5a7af1ec5fc749ec8e5ea13c574aeb5c06254aa1c081e3421868079d5356b3f4",
+      "Reddit_Data.csv": "441cae031c856b9239091b00c683dd13d8624d09e973a91f010e3cc432455370"
+    }
+  },
+  "split_file_sha256": {
+    "train": "0cbe45cabf27321331e4f0f4e7b9eec33bfdd5e675a94c04a721feb17dde94cc",
+    "validation": "4dd3aa0cb865f343902676ce54c022db085eba88b187116a51421c49bdbc5fa6",
+    "test": "b0a28e98ba6521adba8d24fffc735f29c7e9c7357f2626467109b8d199013be2"
+  },
+  "tuning": {
+    "method": "StratifiedKFold",
+    "folds": 5,
+    "tuning_rows": 137234,
+    "requested_tuning_fraction": 1.0,
+    "actual_tuning_fraction": 1.0,
+    "c_values": [
+      0.5,
+      1.0,
+      2.0,
+      5.0
+    ],
+    "selected_C": 1.0,
+    "selection_metric": "average_precision (AP, class 1) trên decision_function của CV; không dùng test để chọn tham số"
+  },
+  "note": "Quy ước nhãn proxy của đồ án: category -1 (Tiêu cực) → 1 (Tiêu cực); category 0 (Trung tính) và category 1 (Tích cực) → 0 (Không tiêu cực). Đây là quy ước ánh xạ từ nhãn cảm xúc, không phải nhãn phản cảm được xác minh độc lập.",
+  "decision": {
+    "default_threshold": 0.0,
+    "validation_selected_threshold": -0.2266438024773366,
+    "validation_f1_selected": 0.801089116196924,
+    "test_threshold_0": {
+      "samples": 29408,
+      "accuracy": 0.9093443960826986,
+      "precision_1": 0.8508480825958702,
+      "recall_1": 0.7130716934487021,
+      "f1_1": 0.7758910558170814,
+      "confusion_matrix_labels_0_1": [
+        [
+          22127,
+          809
+        ],
+        [
+          1857,
+          4615
+        ]
+      ],
+      "pr_auc": 0.8683506630277193
+    },
+    "test_threshold_selected": {
+      "samples": 29408,
+      "accuracy": 0.9085963003264418,
+      "precision_1": 0.7684449489216799,
+      "recall_1": 0.8368355995055624,
+      "f1_1": 0.8011834319526627,
+      "confusion_matrix_labels_0_1": [
+        [
+          21304,
+          1632
+        ],
+        [
+          1056,
+          5416
+        ]
+      ],
+      "pr_auc": 0.8683506630277193
+    }
+  },
+  "test_bootstrap_95pct_f1_1": {
+    "samples": 500,
+    "seed": 42,
+    "mean": 0.8011016923821539,
+    "ci_low": 0.7937674417066861,
+    "ci_high": 0.808101473410805
+  },
+  "diagnostics": {
+    "test_average_precision": 0.8683506630277193,
+    "pr_curve_csv": "binary_pr_curve.csv",
+    "pr_curve_png": "binary_pr_curve.png",
+    "misclassified_rows": 2688,
+    "false_negative_rows": 1056,
+    "false_positive_rows": 1632,
+    "error_analysis_csv": "binary_error_analysis.csv",
+    "feature_importance_csv": "binary_feature_importance.csv",
+    "feature_importance_note": "LinearSVC coefficients describe association in this fitted TF-IDF model, not causal explanations."
+  },
+  "by_source": {
+    "Reddit_Data.csv": {
+      "samples": 5470,
+      "accuracy": 0.8817184643510055,
+      "precision_1": 0.6863492063492064,
+      "recall_1": 0.8760129659643436,
+      "f1_1": 0.7696689213243147,
+      "confusion_matrix_labels_0_1": [
+        [
+          3742,
+          494
+        ],
+        [
+          153,
+          1081
+        ]
+      ],
+      "pr_auc": 0.8484007315434213
+    },
+    "Twitter_Data.csv": {
+      "samples": 23938,
+      "accuracy": 0.9147380733561701,
+      "precision_1": 0.7920701626164809,
+      "recall_1": 0.8276059564719358,
+      "f1_1": 0.8094482307907759,
+      "confusion_matrix_labels_0_1": [
+        [
+          17562,
+          1138
+        ],
+        [
+          903,
+          4335
+        ]
+      ],
+      "pr_auc": 0.8771712022424406
+    }
+  },
+  "by_length": {
+    "<=8": {
+      "samples": 5733,
+      "accuracy": 0.9619745334031048,
+      "precision_1": 0.7418439716312056,
+      "recall_1": 0.9355992844364938,
+      "f1_1": 0.8275316455696202,
+      "confusion_matrix_labels_0_1": [
+        [
+          4992,
+          182
+        ],
+        [
+          36,
+          523
+        ]
+      ],
+      "pr_auc": 0.9147827012856752
+    },
+    "9-20": {
+      "samples": 10876,
+      "accuracy": 0.9295696947407135,
+      "precision_1": 0.8101430429128739,
+      "recall_1": 0.8507055075102412,
+      "f1_1": 0.8299289520426287,
+      "confusion_matrix_labels_0_1": [
+        [
+          8241,
+          438
+        ],
+        [
+          328,
+          1869
+        ]
+      ],
+      "pr_auc": 0.8952822197939624
+    },
+    ">=21": {
+      "samples": 12799,
+      "accuracy": 0.866864598796781,
+      "precision_1": 0.7492566897918731,
+      "recall_1": 0.813778256189451,
+      "f1_1": 0.7801857585139319,
+      "confusion_matrix_labels_0_1": [
+        [
+          8071,
+          1012
+        ],
+        [
+          692,
+          3024
+        ]
+      ],
+      "pr_auc": 0.8478504625534574
+    }
+  },
+  "length_analysis_note": "Hiệu năng có thể giảm ở văn bản dài; cần đọc chỉ số by_length trên test, không suy rộng thành quy luật phổ quát.",
+  "by_original_sentiment": {
+    "-1": {
+      "samples": 6472,
+      "positive_prediction_rate": 0.8368355995055624
+    },
+    "0": {
+      "samples": 9943,
+      "positive_prediction_rate": 0.04626370310771397
+    },
+    "1": {
+      "samples": 12993,
+      "positive_prediction_rate": 0.0902024166859078
+    }
+  },
+  "cv_results": [
+    {
+      "C": 1.0,
+      "mean_cv_average_precision": 0.9258263606693301,
+      "std_cv_average_precision": 0.0026739579008369205,
+      "rank": 1
+    },
+    {
+      "C": 2.0,
+      "mean_cv_average_precision": 0.9242034613853086,
+      "std_cv_average_precision": 0.0023837314841038274,
+      "rank": 2
+    },
+    {
+      "C": 0.5,
+      "mean_cv_average_precision": 0.9221230537893245,
+      "std_cv_average_precision": 0.0028999922461069995,
+      "rank": 3
+    },
+    {
+      "C": 5.0,
+      "mean_cv_average_precision": 0.9159518824886828,
+      "std_cv_average_precision": 0.002179233325056077,
+      "rank": 4
+    }
+  ],
+  "cross_domain": [
+    {
+      "train_source": "Twitter_Data.csv",
+      "test_source": "Reddit_Data.csv",
+      "train_rows": 111706,
+      "test_rows": 5470,
+      "threshold": -0.1854946135771023,
+      "precision_1": 0.7654656696125085,
+      "recall_1": 0.9124797406807131,
+      "f1_1": 0.832532347504621,
+      "pr_auc": 0.881507114408889,
+      "accuracy": 0.9171846435100548
+    },
+    {
+      "train_source": "Reddit_Data.csv",
+      "test_source": "Twitter_Data.csv",
+      "train_rows": 25528,
+      "test_rows": 23938,
+      "threshold": -0.17993509976576588,
+      "precision_1": 0.8069692801467216,
+      "recall_1": 0.672012218403971,
+      "f1_1": 0.7333333333333333,
+      "pr_auc": 0.8207491465742681,
+      "accuracy": 0.8930570640822124
+    }
+  ],
+  "error_20_group_counts": {
+    "Phủ định / Đảo nghĩa": 15,
+    "Nhãn gốc tự động đáng ngờ / Mơ hồ": 5
+  },
+  "three_class_extension": {
+    "macro_f1": 0.9369389289271179,
+    "accuracy": 0.9429406964091404,
+    "per_class": {
+      "Tiêu cực (-1)": {
+        "precision": 0.9171092869789151,
+        "recall": 0.880407911001236,
+        "f1-score": 0.8983839180134017,
+        "support": 6472.0
+      },
+      "Trung tính (0)": {
+        "precision": 0.9517140058765916,
+        "recall": 0.9772704415166449,
+        "f1-score": 0.9643229295886468,
+        "support": 9943.0
+      },
+      "Tích cực (1)": {
+        "precision": 0.9484020023103581,
+        "recall": 0.947818055876241,
+        "f1-score": 0.9481099391793055,
+        "support": 12993.0
+      }
+    },
+    "confusion_matrix_labels_-1_0_1": [
+      [
+        5698,
+        241,
+        533
+      ],
+      [
+        89,
+        9717,
+        137
+      ],
+      [
+        426,
+        252,
+        12315
+      ]
+    ]
+  },
+  "real_world_eval": {
+    "total_raw_tweets": 130,
+    "cohen_kappa": 0.8922566895571868,
+    "disagreed_removed": 7,
+    "agreed_eval_rows": 123,
+    "samples": 123,
+    "accuracy": 0.7317073170731707,
+    "precision_1": 0.7014925373134329,
+    "recall_1": 0.7833333333333333,
+    "f1_1": 0.7401574803149606,
+    "confusion_matrix_labels_0_1": [
+      [
+        43,
+        20
+      ],
+      [
+        13,
+        47
+      ]
+    ],
+    "pr_auc": 0.796266314673224,
+    "note": "Kết quả trên tập tweet thực tế thường thấp hơn tập Test Kaggle do khác biệt miền (domain shift), câu châm biếm, tiếng lóng và nhãn Kaggle là nhãn tự động."
+  },
+  "s140_test_eval": {
+    "samples": 359,
+    "accuracy": 0.7743732590529248,
+    "precision_1": 0.7823529411764706,
+    "recall_1": 0.751412429378531,
+    "f1_1": 0.7665706051873199,
+    "confusion_matrix_labels_0_1": [
+      [
+        145,
+        37
+      ],
+      [
+        44,
+        133
+      ]
+    ],
+    "pr_auc": 0.861250090895409
+  },
+  "final_production_model": {
+    "trained_on": "train+validation",
+    "rows": 166642,
+    "selected_C": 1.0,
+    "threshold": -0.2266438024773366,
+    "note": "Mọi đánh giá Test ở trên được đo trên mô hình fit bằng Train; artifact .joblib cuối cùng được fit lại trên Train+Validation với cùng siêu tham số đã chọn."
+  }
+}
