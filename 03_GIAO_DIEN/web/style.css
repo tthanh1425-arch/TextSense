@@ -2329,6 +2329,11 @@ dialog textarea {
     width: 100%;
   }
 
+  .batch-pipeline {
+    border-radius: 16px;
+    padding: 10px 14px;
+  }
+
   .header-health {
     gap: 8px;
   }

@@ -199,6 +199,7 @@
   },
   "optional_skip_reasons": {
     "BiLSTM": "Bỏ qua: môi trường hiện tại chưa cài thư viện torch (không cài thêm gói nặng theo ràng buộc).",
-    "Transformer zero-shot": "Bỏ qua: môi trường hiện tại chưa cài thư viện transformers và torch (không cài thêm gói nặng theo ràng buộc)."
+    "Transformer zero-shot": "Bỏ qua: chưa cài torch/transformers. Để chạy: pip install torch transformers (hoặc chạy trên Google Colab T4).",
+    "Gradient Boosting": "Không thêm: HistGradientBoostingClassifier yêu cầu ma trận đặc (nén SVD làm mất đặc trưng từ khóa trên TF-IDF 40.000 chiều)."
   }
 }

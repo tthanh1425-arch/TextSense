@@ -1,9 +1,9 @@
-# TextSense — Hệ thống phân tích cảm xúc và nhận diện nội dung tiêu cực
+# TextSense — Gắn nhãn các đoạn tweet có nội dung tiêu cực
 
 ## 1. Giới thiệu dự án
-**TextSense** là hệ thống phân tích cảm xúc bình luận mạng xã hội (nguồn Twitter và Reddit) sử dụng mô hình học máy **TF-IDF + LinearSVC** để phân loại bình luận tiếng Anh thành 2 nhóm nhãn:
-- **Nhãn 1 (`Có nội dung tiêu cực`)**: Bình luận có sắc thái tiêu cực, bức xúc, thất vọng, chỉ trích hoặc phản đối (ánh xạ từ nhãn gốc `-1`).
-- **Nhãn 0 (`Không phát hiện nội dung tiêu cực`)**: Bao gồm cả bình luận tích cực (`+1`) và trung tính (`0`).
+**TextSense** là hệ thống phân loại nhị phân bình luận/tweet tiếng Anh (nguồn Twitter và Reddit) sử dụng mô hình học máy **TF-IDF (word + char_wb) + Logistic Regression (L1)** cho bài toán **"Gắn nhãn các đoạn tweet có nội dung tiêu cực"**:
+- **Nhãn 1 (`Tiêu cực`)**: Bình luận có sắc thái tiêu cực, bức xúc, thất vọng, chỉ trích hoặc phản đối (ánh xạ từ nhãn gốc `-1`).
+- **Nhãn 0 (`Không tiêu cực`)**: Bao gồm cả bình luận tích cực (`+1`) và trung tính (`0`).
 
 ## 2. Chức năng chính (5 khu vực)
 1. **01. Trang chủ**: Giới thiệu hệ thống, quy ước 2 nhãn phân loại và quy trình sử dụng 3 bước.
@@ -17,11 +17,11 @@
 ## 3. Công nghệ sử dụng
 - **Backend**: Python (`http.server`, `pandas`, `scikit-learn`, `joblib`, `openpyxl`, `pyodbc`)
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript
-- **Machine Learning**: `TfidfVectorizer(max_features=40000, ngram_range=(1, 2), min_df=2, sublinear_tf=True)` + `LinearSVC(C=1.0, threshold=-0.2203)`
-- **Cơ sở dữ liệu**: Microsoft SQL Server (`TextSenseDB`)
+- **Machine Learning**: `FeatureUnion(word 1–2, char_wb 2–5, 40.000 đặc trưng)` + `LogisticRegression(l1_ratio=1.0, C=2.0, threshold=0.3631)` (`outputs/binary_logistic_regression.joblib`)
+- **Cơ sở dữ liệu**: Microsoft SQL Server (`TextSenseDB`) / Supabase PostgreSQL
 
 ## 4. Cấu trúc thư mục
-- `01_TRAIN_MODEL/`: Notebook huấn luyện (`TextSense_Notebook_SQLServer_Hoan_Thien_v3.ipynb`), dữ liệu (`data/`) và mô hình/chỉ số (`outputs/`).
+- `01_TRAIN_MODEL/`: Notebook huấn luyện (`TextSense_Notebook.ipynb`), dữ liệu (`data/raw/`) và mô hình/chỉ số (`outputs/`).
 - `02_SQL_SERVER/`: Script khởi tạo & cập nhật lược đồ (`textsense.sql`) và `requirements.txt`.
 - `03_GIAO_DIEN/`: Máy chủ web (`serve_textsense.py`), suy luận (`predict.py`), kết nối SQL Server (`database.py`) và giao diện (`web/`).
 - `04_BAO_CAO/`: Tài liệu báo cáo và hình minh chứng.

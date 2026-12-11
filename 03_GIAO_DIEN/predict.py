@@ -190,7 +190,7 @@ def main():
     args = parser.parse_args()
     if (args.text is None) == (args.csv is None):
         parser.error('Specify exactly one of --text or --csv')
-    model_path = OUTPUT / f'{args.task}_linear_svm.joblib'
+    model_path = OUTPUT / f'{args.task}_logistic_regression.joblib'
     if not model_path.exists():
         parser.error(f'No model: {model_path}. Run TextSense_Notebook_SQLServer_Hoan_Thien_v2.ipynb first.')
     if args.csv:

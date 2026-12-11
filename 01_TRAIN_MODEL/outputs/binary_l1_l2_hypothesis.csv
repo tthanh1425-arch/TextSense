@@ -1,0 +1,5 @@
+﻿Cấu hình,Val PR-AUC,Val F1,Hệ số khác 0,Top 100 thuộc VADER
+LogisticRegression L1 (C=2.0),0.9539,0.9185,4766/40000,71/100
+LogisticRegression L2 (C=1.0),0.9105,0.8526,40000/40000,64/100
+LinearSVC L1 (C=1.0),0.9561,0.9195,9382/40000,72/100
+LinearSVC L2 (C=1.0),0.9385,0.8821,40000/40000,59/100

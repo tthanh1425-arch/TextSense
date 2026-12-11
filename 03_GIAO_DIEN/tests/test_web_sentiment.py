@@ -201,7 +201,7 @@ def test_notebook_and_app_normalize_and_threshold_parity():
     for s in sample_sentences:
         assert nb_normalize(s) == app_predict.normalize_text(s)
 
-    model_path = ROOT / '01_TRAIN_MODEL/outputs/binary_linear_svm.joblib'
+    model_path = ROOT / '01_TRAIN_MODEL/outputs/binary_logistic_regression.joblib'
     if model_path.is_file():
         artifact = joblib.load(model_path)
         app_results = app_predict.predict(model_path, sample_sentences)

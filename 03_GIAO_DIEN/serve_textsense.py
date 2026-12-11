@@ -51,8 +51,9 @@ from predict import OUTPUT
 BASE_DIR = Path(__file__).resolve().parent
 WEB_DIR = (BASE_DIR / 'web').resolve()
 MODEL_TASK = 'binary'
+_LR_MODEL_PATH = OUTPUT / f'{MODEL_TASK}_logistic_regression.joblib'
 _E3_MODEL_PATH = BASE_DIR.parent / '01_TRAIN_MODEL' / 'experiments' / 'E3' / 'model.joblib'
-MODEL_PATH = _E3_MODEL_PATH if _E3_MODEL_PATH.is_file() else (OUTPUT / f'{MODEL_TASK}_linear_svm.joblib')
+MODEL_PATH = _LR_MODEL_PATH if _LR_MODEL_PATH.is_file() else _E3_MODEL_PATH
 METRICS_PATH = OUTPUT / f'{MODEL_TASK}_metrics.json'
 DEFAULT_PORT = int(os.environ.get('PORT') or os.environ.get('TEXTSENSE_PORT', '8502'))
 DEFAULT_HOST = os.environ.get('TEXTSENSE_HOST') or ('0.0.0.0' if os.environ.get('PORT') else '127.0.0.1')
@@ -1367,27 +1368,22 @@ class TextSenseHandler(BaseHTTPRequestHandler):
             except Exception as exc:
                 self._json(500, {'message': f'Không đọc được chỉ số mô hình: {exc}'})
                 return
-            cls_neg = metrics.get('classification_report', {}).get('Tiêu cực', {})
-            # Align /api/model-info with trained E3 cross-domain model (T1/T2/T3/T4)
+            tm = metrics.get('test_metrics', {})
+            sr = metrics.get('split_rows', {})
             artifact_metrics = {
-                'model': 'TF-IDF + LinearSVC (E3 Đa miền)',
-                'model_id': 'E3',
-                'train_rows': 533314,
-                'validation_rows': 83526,
-                'test_rows': 99210,
-                'accuracy': 0.910023,
-                'f1_macro': 0.871143,
-                'precision_negative': 0.782041,
-                'recall_negative': 0.819562,
-                'f1_negative': 0.800362,
-                'confusion_matrix': [[28610, 1971], [1557, 7072]],
-                'validation_selected_threshold': -0.19164636482240816,
-                'cross_domain_metrics': {
-                    't1_f1': 0.8004,
-                    't2_f1': 0.7859,
-                    't3_f1': 0.7918,
-                    't4_f1': 0.6935,
-                },
+                'model': metrics.get('selected_model', 'Logistic Regression'),
+                'model_id': 'LR-L1',
+                'train_rows': int(sr.get('train', 0)),
+                'validation_rows': int(sr.get('validation', 0)),
+                'test_rows': int(sr.get('test', 0)),
+                'accuracy': float(tm.get('accuracy', 0.0)),
+                'f1_macro': float(tm.get('balanced_accuracy', 0.0)),
+                'precision_negative': float(tm.get('precision_1', 0.0)),
+                'recall_negative': float(tm.get('recall_1', 0.0)),
+                'f1_negative': float(tm.get('f1_1', 0.0)),
+                'confusion_matrix': tm.get('confusion_matrix_labels_0_1', []),
+                'validation_selected_threshold': float(metrics.get('threshold', 0.0)),
+                'cross_domain_metrics': metrics.get('external_eval', {}),
             }
             self._json(200, {
                 'model': artifact_metrics['model'],
