@@ -9,10 +9,16 @@
   const isBackendOrigin =
     (window.location.protocol === 'http:' || window.location.protocol === 'https:') &&
     (window.location.port === '8502' || window.location.hostname.endsWith('up.railway.app'));
+  const isGitHubPages = window.location.hostname.endsWith('github.io');
 
   let resolvedBasePromise = null;
   async function resolveApiBase() {
     if (isBackendOrigin) return '';
+    if (isGitHubPages && RAILWAY_API_URL) {
+      const target = (urlApi || RAILWAY_API_URL).replace(/\/+$/, '');
+      localStorage.setItem('textsense_api_base', target);
+      return target;
+    }
     const candidates = [
       urlApi ? urlApi.replace(/\/+$/, '') : '',
       localStorage.getItem('textsense_api_base') || '',
@@ -24,10 +30,10 @@
 
     for (const base of candidates) {
       if (base === '' && window.location.protocol === 'file:') continue;
-      if (base === '' && window.location.hostname.endsWith('github.io')) continue;
+      if (base === '' && isGitHubPages) continue;
       try {
         const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 1800);
+        const timer = setTimeout(() => ctrl.abort(), 5000);
         const res = await originalFetch(`${base}/api/health`, { signal: ctrl.signal });
         clearTimeout(timer);
         if (res.ok) {
@@ -38,7 +44,7 @@
         // try next candidate
       }
     }
-    return localStorage.getItem('textsense_api_base') || 'http://127.0.0.1:8502';
+    return RAILWAY_API_URL || localStorage.getItem('textsense_api_base') || 'http://127.0.0.1:8502';
   }
 
   window.fetch = async (input, init) => {

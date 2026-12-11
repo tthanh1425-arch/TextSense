@@ -2269,10 +2269,45 @@ dialog textarea {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  .site-header {
+    width: calc(100% - 20px);
+    max-width: none;
+    border-radius: 18px;
+    top: 8px;
+    margin-top: 8px;
+  }
+
   .masthead {
+    width: 100%;
     flex-wrap: wrap;
-    padding-block: 8px;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 10px 14px;
+    min-height: auto;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 4px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border-soft);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .main-nav a {
+    white-space: nowrap;
+    flex: none;
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+
+  .header-health {
+    gap: 8px;
   }
 
   .text-stats {
