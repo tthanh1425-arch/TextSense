@@ -934,6 +934,11 @@ class TextSenseHandler(BaseHTTPRequestHandler):
         if cors_origin:
             self.send_header('Access-Control-Allow-Origin', cors_origin)
             self.send_header('Access-Control-Allow-Credentials', 'true')
+            self.send_header(
+                'Access-Control-Expose-Headers',
+                'X-Total-Rows, X-Valid-Rows, X-Nonnegative-Rows, X-Negative-Rows, '
+                'X-Invalid-Rows, X-History-Saved, X-Batch-Id, X-TextSense-Summary, Content-Disposition',
+            )
             self.send_header('Vary', 'Origin')
         if extra:
             for key, value in extra.items():

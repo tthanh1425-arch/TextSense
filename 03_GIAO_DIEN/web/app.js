@@ -1072,11 +1072,11 @@ batchSubmit.addEventListener('click', async () => {
       return;
     }
 
-    const total = Number(res.headers.get('X-Total-Rows')) || 0;
-    const valid = Number(res.headers.get('X-Valid-Rows')) || 0;
-    const negative = Number(res.headers.get('X-Negative-Rows')) || 0;
-    const nonnegative = Number(res.headers.get('X-Nonnegative-Rows')) || 0;
-    const invalid = Number(res.headers.get('X-Invalid-Rows')) || 0;
+    let total = Number(res.headers.get('X-Total-Rows')) || 0;
+    let valid = Number(res.headers.get('X-Valid-Rows')) || 0;
+    let negative = Number(res.headers.get('X-Negative-Rows')) || 0;
+    let nonnegative = Number(res.headers.get('X-Nonnegative-Rows')) || 0;
+    let invalid = Number(res.headers.get('X-Invalid-Rows')) || 0;
     const historySaved = res.headers.get('X-History-Saved') === 'true';
     const batchIdHeader = res.headers.get('X-Batch-Id');
     const batchId = batchIdHeader && /^\d+$/.test(batchIdHeader) ? Number(batchIdHeader) : null;
@@ -1127,6 +1127,21 @@ batchSubmit.addEventListener('click', async () => {
       const codeStr = (rec[resultColIdx] || '').trim();
       const labelKey = codeStr === '1' ? 'negative' : codeStr === '0' ? 'nonnegative' : 'invalid';
       allRows.push({ rowNumber: r, text: rec[textColIdx] || '', codeStr, labelKey });
+    }
+    if (total === 0 && allRows.length > 0) {
+      total = allRows.length;
+      negative = allRows.filter((x) => x.labelKey === 'negative').length;
+      nonnegative = allRows.filter((x) => x.labelKey === 'nonnegative').length;
+      invalid = allRows.filter((x) => x.labelKey === 'invalid').length;
+      valid = negative + nonnegative;
+      byId('batch-kpi-total').textContent = formatNumber(total);
+      byId('batch-kpi-valid').textContent = formatNumber(valid);
+      byId('batch-kpi-success').textContent = formatNumber(valid);
+      byId('batch-kpi-invalid').textContent = formatNumber(invalid);
+      byId('batch-kpi-neg').textContent = formatNumber(negative);
+      byId('batch-kpi-nonneg').textContent = formatNumber(nonnegative);
+      byId('batch-facts').textContent = `${file.name} · Cột "${col}" · ${formatNumber(valid)}/${formatNumber(total)} dòng hợp lệ`;
+      setBatchMascot('friendly', 'Hoàn thành phân tích', `Đã phân loại thành công ${formatNumber(valid)} bình luận.`);
     }
     batchState = { batchId, allRows, filteredRows: [...allRows], page: 0, reportedRows: new Set() };
     byId('batch-browse').hidden = false;
