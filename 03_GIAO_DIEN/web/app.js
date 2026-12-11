@@ -1,7 +1,7 @@
 'use strict';
 
 (function setupAutoApiBase() {
-  const RAILWAY_API_URL = ''; // Điền URL Railway (vd: https://textsense-api.up.railway.app) sau khi deploy
+  const RAILWAY_API_URL = 'web-production-89ff6ee2.up.railway.app'; // Điền URL Railway (vd: https://textsense-api.up.railway.app) sau khi deploy
   const originalFetch = window.fetch.bind(window);
   const urlApi = new URLSearchParams(window.location.search).get('api');
   if (urlApi) localStorage.setItem('textsense_api_base', urlApi.replace(/\/+$/, ''));
@@ -287,7 +287,7 @@ fetch('/api/model-info').then((r) => (r.ok ? r.json() : null)).then((data) => {
   if (src.unique_trainable_rows) setText('mi-total-rows', formatNumber(src.unique_trainable_rows));
   if (src.source_counts?.['Twitter_Data.csv']) setText('mi-twitter-rows', formatNumber(src.source_counts['Twitter_Data.csv']));
   if (src.source_counts?.['Reddit_Data.csv']) setText('mi-reddit-rows', formatNumber(src.source_counts['Reddit_Data.csv']));
-}).catch(() => {});
+}).catch(() => { });
 
 // ---------- Detail Modal ----------
 const detailDialog = byId('detail-dialog');
@@ -373,7 +373,7 @@ function renderSentenceBreakdown(analysis) {
   const negativeCount = Number(analysis.negative_parts);
   const totalParts = Number(analysis.total_parts);
   if (!Number.isSafeInteger(negativeCount) || !Number.isSafeInteger(totalParts) ||
-      totalParts < 2 || negativeCount < 1 || negativeCount > totalParts) return;
+    totalParts < 2 || negativeCount < 1 || negativeCount > totalParts) return;
 
   if (summaryEl) {
     summaryEl.textContent = `Số câu/phần có nội dung tiêu cực: ${negativeCount} / ${totalParts}`;
@@ -866,7 +866,7 @@ fetch('/api/config').then((r) => (r.ok ? r.json() : null)).then((data) => {
   if (data.max_csv_rows > 0) maxCsvRows = data.max_csv_rows;
   byId('csv-limit-label').textContent = formatBytes(maxCsvBytes);
   byId('csv-rows-label').textContent = formatNumber(maxCsvRows) + ' dòng';
-}).catch(() => {});
+}).catch(() => { });
 
 function decodeSummaryHeader(value) {
   if (!value) return null;
