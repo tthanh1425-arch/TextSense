@@ -2290,20 +2290,43 @@ dialog textarea {
   .main-nav {
     order: 3;
     width: 100%;
-    justify-content: flex-start;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    gap: 4px;
+    justify-content: center;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 4px 6px;
     padding-top: 6px;
     border-top: 1px solid var(--border-soft);
-    -webkit-overflow-scrolling: touch;
   }
 
   .main-nav a {
     white-space: nowrap;
     flex: none;
     font-size: 13px;
-    padding: 6px 12px;
+    padding: 5px 10px;
+  }
+
+  .stats-top-layout,
+  .stats-top-layout > *,
+  .surface {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .stats-scope-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .stats-scope-controls select {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .stats-scope-controls .button {
+    width: 100%;
   }
 
   .header-health {
