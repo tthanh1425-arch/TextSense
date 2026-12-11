@@ -13,9 +13,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261211d">
+  <link rel="stylesheet" href="style.css?v=20261211e">
   <script src="csv_viewer.js?v=20261118v316" defer></script>
-  <script src="app.js?v=20261211f" defer></script>
+  <script src="app.js?v=20261211g" defer></script>
 </head>
 
 <body>
@@ -82,23 +82,23 @@
           <article class="step-item">
             <span class="step-label-pill">Bước 2</span>
             <h3>Phân tích</h3>
-            <p>Tiền xử lý đồng nhất và phân loại bằng mô hình TF-IDF + LinearSVC.</p>
+            <p>Tiền xử lý đồng nhất và phân loại bằng mô hình học máy TF-IDF + Logistic Regression (L1).</p>
           </article>
           <article class="step-item">
             <span class="step-label-pill">Bước 3</span>
             <h3>Xem kết quả</h3>
-            <p>Theo dõi nhãn phân loại, thống kê trực quan.</p>
+            <p>Theo dõi nhãn phân loại, lưu lịch sử và xem thống kê trực quan.</p>
           </article>
         </div>
         <div class="labels-row">
           <article class="label-box label-neg">
             <span class="badge badge-neg">Nhãn 1</span>
-            <h3>Có nội dung tiêu cực</h3>
+            <h3>Tiêu cực</h3>
             <p>Bình luận mang sắc thái tiêu cực, thất vọng, bức xúc, chỉ trích hoặc phản đối.</p>
           </article>
           <article class="label-box label-nonneg">
             <span class="badge badge-nonneg">Nhãn 0</span>
-            <h3>Không phát hiện nội dung tiêu cực</h3>
+            <h3>Không tiêu cực</h3>
             <p>Bao gồm cả nội dung tích cực và nội dung trung tính.</p>
           </article>
         </div>
@@ -166,9 +166,7 @@
                 <span class="result-label" id="result-label">Kết quả phân loại</span>
                 <h3 id="result-title" tabindex="-1"></h3>
                 <p id="result-confidence" class="result-confidence" hidden></p>
-                <p id="result-detail" class="intro"></p>
                 <p id="result-sentence-summary" class="result-sentence-summary" hidden></p>
-                <p id="result-disclaimer" class="result-disclaimer" style="margin-top:8px;font-size:0.85rem;opacity:0.8;">Lưu ý: Nhãn phân loại dựa trên cảm xúc văn bản từ dữ liệu huấn luyện tiếng Anh (Tiêu cực / Không tiêu cực), không thay thế đánh giá ngữ cảnh của con người.</p>
               </div>
 
               <p id="history-warning" class="history-warning" role="status" hidden>

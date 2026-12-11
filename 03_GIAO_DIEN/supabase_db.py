@@ -468,9 +468,10 @@ def list_prediction_batches(limit: int = 50, user_id: int | None = None) -> list
             rows = cur.fetchall()
     return [
         {
-            'batch_id': int(r[0]), 'created_utc': _iso(r[1]), 'task': r[2],
+            'id': int(r[0]), 'batch_id': int(r[0]), 'created_utc': _iso(r[1]), 'task': r[2],
             'source_name': r[3], 'row_count': int(r[4]), 'upload_bytes': int(r[5]),
             'negative_count': int(r[6] or 0), 'non_negative_count': int(r[7] or 0),
+            'analysis_type': 'Đơn lẻ' if r[3] == 'manual_input' else 'Hàng loạt',
         }
         for r in rows
     ]
@@ -548,7 +549,7 @@ def get_predictions(batch_id: int, user_id: int | None = None) -> list[dict]:
         with conn.cursor() as cur:
             cur.execute(
                 f"""
-                SELECT p.row_number, p.input_text, p.predicted_label, p.label_name, p.status
+                SELECT p.prediction_id, p.row_number, p.input_text, p.predicted_label, p.label_name, p.status
                 FROM predictions p
                 JOIN prediction_batches b ON b.batch_id = p.batch_id
                 WHERE p.batch_id = %s {where_uid}
@@ -558,6 +559,9 @@ def get_predictions(batch_id: int, user_id: int | None = None) -> list[dict]:
             )
             rows = cur.fetchall()
     return [
-        {'row_number': int(r[0]), 'text': r[1], 'predicted_label': r[2], 'label_name': r[3], 'status': r[4]}
+        {
+            'prediction_id': int(r[0]), 'row_number': int(r[1]), 'input_text': r[2],
+            'text': r[2], 'predicted_label': r[3], 'label_name': r[4], 'status': r[5],
+        }
         for r in rows
     ]

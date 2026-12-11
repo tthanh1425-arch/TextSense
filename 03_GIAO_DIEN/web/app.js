@@ -87,13 +87,13 @@ const formatBytes = (n) => n >= 1048576
 
 const outcomes = {
   nonnegative: {
-    title: 'Không phát hiện nội dung tiêu cực',
-    detail: 'Bình luận mang sắc thái trung tính, tích cực hoặc không phát hiện phần nào mang cảm xúc tiêu cực.',
+    title: 'Không tiêu cực',
+    detail: '',
     alt: 'Chim xanh xòe cánh.'
   },
   negative: {
-    title: 'Có nội dung tiêu cực',
-    detail: 'Bình luận chứa ít nhất một phần tiêu cực hoặc thể hiện sắc thái thất vọng, bức xúc, khó chịu, phản đối hay chỉ trích.',
+    title: 'Tiêu cực',
+    detail: '',
     alt: 'Chim xanh cau mày.'
   }
 };
@@ -103,8 +103,8 @@ const descriptions = {
   ready: 'Sẵn sàng phân tích nội dung',
   work: 'Đang phân tích…',
   sad: 'Không thể xử lý yêu cầu',
-  nonnegative: 'Không phát hiện nội dung tiêu cực',
-  negative: 'Có nội dung tiêu cực'
+  nonnegative: 'Không tiêu cực',
+  negative: 'Tiêu cực'
 };
 
 function appendText(tag, className, content) {
@@ -427,7 +427,8 @@ function showClassification(payload, origin = 'single', rowNumber = 0) {
       confEl.hidden = true;
     }
   }
-  byId('result-detail').textContent = classification.detail;
+  const detailEl = byId('result-detail');
+  if (detailEl) detailEl.textContent = classification.detail;
   const ts = payload.analyzed_at ? new Date(payload.analyzed_at) : new Date();
   byId('result-timestamp').textContent = ts.toLocaleString('vi-VN');
   renderSentenceBreakdown(payload.sentence_analysis);
