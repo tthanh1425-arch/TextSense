@@ -1,7 +1,7 @@
 'use strict';
 
 (function setupAutoApiBase() {
-  const RAILWAY_API_URL = 'web-production-89ff6ee2.up.railway.app'; // Điền URL Railway (vd: https://textsense-api.up.railway.app) sau khi deploy
+  const RAILWAY_API_URL = 'https://web-production-89ff6ee2.up.railway.app';
   const originalFetch = window.fetch.bind(window);
   const urlApi = new URLSearchParams(window.location.search).get('api');
   if (urlApi) localStorage.setItem('textsense_api_base', urlApi.replace(/\/+$/, ''));
