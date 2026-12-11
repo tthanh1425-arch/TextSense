@@ -854,3 +854,40 @@ def get_predictions(batch_id: int, user_id: int | None = None) -> list[dict]:
             """, (int(batch_id),))
         columns = [item[0] for item in cursor.description]
         return [dict(zip(columns, row)) for row in cursor.fetchall()]
+
+
+def _install_supabase_routing() -> None:
+    """When DATABASE_URL or SUPABASE_DB_URL is set, route persistence to Supabase PostgreSQL."""
+    import functools
+    import supabase_db
+
+    mapping = {
+        'sql_server_status': supabase_db.status,
+        'create_user': supabase_db.create_user,
+        'authenticate_user': supabase_db.authenticate_user,
+        'upsert_oauth_user': supabase_db.upsert_oauth_user,
+        'get_user_by_id': supabase_db.get_user_by_id,
+        'record_training_run': supabase_db.record_training_run,
+        'list_training_runs': supabase_db.list_training_runs,
+        'record_user_feedback': supabase_db.record_user_feedback,
+        'list_user_feedback': supabase_db.list_user_feedback,
+        'update_feedback_status': supabase_db.update_feedback_status,
+        'record_prediction_batch': supabase_db.record_prediction_batch,
+        'list_prediction_batches': supabase_db.list_prediction_batches,
+        'query_predictions_paginated': supabase_db.query_predictions_paginated,
+        'get_predictions': supabase_db.get_predictions,
+    }
+    g = globals()
+    for name, pg_fn in mapping.items():
+        sql_fn = g[name]
+
+        @functools.wraps(sql_fn)
+        def _router(*args, _pg=pg_fn, _sql=sql_fn, **kwargs):
+            if supabase_db.postgres_connection_string():
+                return _pg(*args, **kwargs)
+            return _sql(*args, **kwargs)
+
+        g[name] = _router
+
+
+_install_supabase_routing()
