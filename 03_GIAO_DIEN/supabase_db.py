@@ -15,8 +15,10 @@ _SCHEMA_READY = False
 
 
 def postgres_connection_string() -> str | None:
-    for env_name in ('SUPABASE_DB_URL', 'DATABASE_URL'):
-        val = os.environ.get(env_name, '').strip()
+    for env_name in ('SUPABASE_DB_URL', 'DATABASE_URL', 'POSTGRES_URL', 'Text_Sense'):
+        val = os.environ.get(env_name, '').strip().strip('"').strip("'")
+        if val.startswith('DATABASE_URL='):
+            val = val.split('=', 1)[1].strip().strip('"').strip("'")
         if val.startswith(('postgres://', 'postgresql://')):
             return val
     return None
