@@ -207,7 +207,10 @@ def test_notebook_and_app_normalize_and_threshold_parity():
         app_results = app_predict.predict(model_path, sample_sentences)
         for s, app_res in zip(sample_sentences, app_results):
             cleaned = nb_normalize(s)
-            nb_score = float(artifact['pipeline'].decision_function([cleaned])[0])
+            if artifact.get('score_type') == 'predict_proba' and hasattr(artifact['pipeline'], 'predict_proba'):
+                nb_score = float(artifact['pipeline'].predict_proba([cleaned])[0, 1])
+            else:
+                nb_score = float(artifact['pipeline'].decision_function([cleaned])[0])
             nb_label = int(nb_score > float(artifact['threshold']))
             assert app_res['predicted_label'] == nb_label
             assert abs(app_res['decision_score'] - nb_score) < 1e-9
