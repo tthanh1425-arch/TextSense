@@ -1,0 +1,19 @@
+{
+  "project": "TextSense — Gắn nhãn các đoạn tweet có nội dung tiêu cực",
+  "deployed_model": {
+    "file": "outputs/binary_logistic_regression.joblib",
+    "sha256": "0b0b70c543b19e5fb560e24cac4267321992c042fc9d2aa3864f9cfcbb325b8a",
+    "threshold": 0.3631495085851217,
+    "sklearn_version": "1.9.1",
+    "python_version": "3.14.8"
+  },
+  "multidomain_experiment": {
+    "file": "outputs/binary_logistic_regression_multidomain.joblib",
+    "sha256": "76100ff06574bc9225fac0e3eb53b3f72723bcda99d091d872d0d7db5ee2d5a7",
+    "r": 0.1,
+    "threshold_combined": 0.2864787230349269,
+    "threshold_political_only": 0.3354841342505445,
+    "threshold_general_only": 0.18496583015502616,
+    "adopted_for_deployment": false
+  }
+}
