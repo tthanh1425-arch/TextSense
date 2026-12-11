@@ -82,14 +82,14 @@ def vietnamese_warning(value):
 def _load_artifact_cached(path_text, mtime_ns, file_size):
     artifact = joblib.load(path_text)
     if not isinstance(artifact, dict) or 'pipeline' not in artifact or 'class_names' not in artifact:
-        raise ValueError('Artifact không đúng cấu trúc TextSense. Hãy train lại bằng TextSense_Notebook_SQLServer_Hoan_Thien_v2.ipynb.')
+        raise ValueError('Artifact không đúng cấu trúc TextSense. Hãy train lại bằng TextSense_Notebook.ipynb.')
     return artifact
 
 
 def load_artifact(model_path):
     path = Path(model_path).resolve()
     if not path.is_file():
-        raise FileNotFoundError(f'Không tìm thấy model: {path}. Hãy chạy TextSense_Notebook_SQLServer_Hoan_Thien_v2.ipynb trước.')
+        raise FileNotFoundError(f'Không tìm thấy model: {path}. Hãy chạy TextSense_Notebook.ipynb trước.')
     stat = path.stat()
     return _load_artifact_cached(str(path), stat.st_mtime_ns, stat.st_size)
 
@@ -100,7 +100,7 @@ def predict(model_path, texts, batch_size=512):
     if trained_version and trained_version != sklearn.__version__:
         warnings.warn(
             f'Model trained with scikit-learn {trained_version}; current version is {sklearn.__version__}. '
-            'If loading or inference fails, recreate the environment from requirements.txt and rerun TextSense_Notebook_SQLServer_Hoan_Thien_v2.ipynb.',
+            'If loading or inference fails, recreate the environment from requirements.txt and rerun TextSense_Notebook.ipynb.',
             RuntimeWarning
         )
     if batch_size < 1:
@@ -141,7 +141,13 @@ def predict(model_path, texts, batch_size=512):
         indices = eligible[start:start + batch_size]
         texts_batch = [model_inputs[i] for i in indices]
         if artifact.get('task') == 'binary':
-            decision_scores = model.decision_function(texts_batch)
+            score_type = artifact.get('score_type', 'decision_function')
+            if score_type == 'predict_proba' and hasattr(model, 'predict_proba'):
+                classes = list(model.classes_)
+                pos_idx = classes.index(1) if 1 in classes else -1
+                decision_scores = model.predict_proba(texts_batch)[:, pos_idx]
+            else:
+                decision_scores = model.decision_function(texts_batch)
             threshold = float(artifact.get('threshold', 0.0))
             codes = (decision_scores > threshold).astype(int)
             for index, code, score in zip(indices, codes, decision_scores):

@@ -1,0 +1,11 @@
+﻿Bước làm sạch,Số dòng
+Tổng số dòng thô ban đầu (Twitter + Reddit),200229
+Loại dòng thiếu văn bản hoặc nhãn (NaN),111
+"Loại dòng nhãn gốc ngoài {-1, 0, 1}",0
+Loại dòng rỗng sau chuẩn hóa,171
+Loại dòng quá ngắn (< 3 ký tự),0
+Loại dòng khóa token rỗng,48
+Còn lại hợp lệ trước khi khử trùng lặp,199899
+"Loại dòng có nhãn mâu thuẫn (cùng nội dung, khác nhãn)",15
+Loại dòng trùng lặp văn bản,3986
+Tổng số dòng sạch duy nhất,195898

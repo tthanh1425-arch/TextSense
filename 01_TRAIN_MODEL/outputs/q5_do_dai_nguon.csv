@@ -1,0 +1,7 @@
+﻿source,nhom_do_dai,tong_so_mau,so_tieu_cuc,ty_le_tieu_cuc_pct
+Reddit_Data.csv,<= 8 từ,12157,1517,12.48
+Reddit_Data.csv,9–20 từ,11111,2723,24.51
+Reddit_Data.csv,>= 21 từ,13131,3987,30.36
+Twitter_Data.csv,<= 8 từ,25688,2273,8.85
+Twitter_Data.csv,9–20 từ,61907,11686,18.88
+Twitter_Data.csv,>= 21 từ,71904,20947,29.13

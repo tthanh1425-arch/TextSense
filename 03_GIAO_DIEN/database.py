@@ -331,7 +331,7 @@ def record_training_run(task: str, status: str, model_path: str | None = None,
 
     report = metrics or {}
     class_report = report.get('classification_report', {})
-    positive = class_report.get('Tiêu cực', class_report.get('Phản cảm', {}))
+    positive = class_report.get('Tiêu cực', {})
     data_hash = report.get('data_hashes', {}).get('canonical_dataset_sha256')
     selected_c = report.get('tuning', {}).get('selected_C')
     threshold = report.get('decision', {}).get('validation_selected_threshold')
