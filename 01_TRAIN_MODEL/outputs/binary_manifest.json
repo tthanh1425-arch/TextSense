@@ -1,24 +1,17 @@
 {
   "task": "binary",
-  "created_utc": "2026-12-10T16:56:27.942433+00:00",
+  "selected_model": "Logistic Regression",
   "seed": 42,
-  "data_hashes": {
-    "canonical_dataset_sha256": "cb38aecc6397db54434596376434be6bec61a2896d48c969c18907b61f5be517",
-    "source_file_sha256": {
-      "Twitter_Data.csv": "5a7af1ec5fc749ec8e5ea13c574aeb5c06254aa1c081e3421868079d5356b3f4",
-      "Reddit_Data.csv": "441cae031c856b9239091b00c683dd13d8624d09e973a91f010e3cc432455370"
-    }
+  "source_file_sha256": {
+    "Twitter_Data.csv": "5a7af1ec5fc749ec8e5ea13c574aeb5c06254aa1c081e3421868079d5356b3f4",
+    "Reddit_Data.csv": "441cae031c856b9239091b00c683dd13d8624d09e973a91f010e3cc432455370"
   },
+  "canonical_dataset_sha256": "51dcf66499de3d22d86b19048f71f41753347fb2f34a12753a74eb7600d74834",
   "split_file_sha256": {
-    "train": "0cbe45cabf27321331e4f0f4e7b9eec33bfdd5e675a94c04a721feb17dde94cc",
-    "validation": "4dd3aa0cb865f343902676ce54c022db085eba88b187116a51421c49bdbc5fa6",
-    "test": "b0a28e98ba6521adba8d24fffc735f29c7e9c7357f2626467109b8d199013be2"
+    "train": "e64e706f7258e8478bd65cbeb2c29e68da33bb2f751b965d28373952566c26a5",
+    "validation": "1ba7cd9a8eed4eb6b3d3d244de238e398f1233aa122166019fe317c5cc202954",
+    "test": "d588ada153d4f04bb978e1e5f6f5189517d37c8aee55cd3bb02234c4fe52e504"
   },
-  "split_rows": {
-    "train": 137234,
-    "validation": 29408,
-    "test": 29408
-  },
-  "model_file_sha256": "0d443530e32d60e01908b065f97f599aba6bee6fea2d8f8392d85b3a570a2a07",
-  "metrics_file_sha256": "292711bfd172a584d415f89edf4ec7144f2b54fbcf2bcc12a4511247bbb932cf"
+  "model_file_sha256": "0b0b70c543b19e5fb560e24cac4267321992c042fc9d2aa3864f9cfcbb325b8a",
+  "metrics_file_sha256": "dad89d62b8cec5cc84f0acc3237fc1b4b2977fd96df337bcea312fdb5ad6209b"
 }
