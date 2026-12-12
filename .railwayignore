@@ -4,7 +4,8 @@
 __pycache__
 **/__pycache__
 01_TRAIN_MODEL/data
-01_TRAIN_MODEL/outputs
+01_TRAIN_MODEL/outputs/*
+!01_TRAIN_MODEL/outputs/binary_logistic_regression.joblib
 01_TRAIN_MODEL/TextSense_Notebook.ipynb
 02_SQL_SERVER
 04_BAO_CAO

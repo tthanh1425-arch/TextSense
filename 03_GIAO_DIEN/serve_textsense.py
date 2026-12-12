@@ -918,6 +918,9 @@ class TextSenseHandler(BaseHTTPRequestHandler):
         origin = (self.headers.get('Origin') or '').strip()
         if not origin:
             return None
+        host = (self.headers.get('X-Forwarded-Host') or self.headers.get('Host') or '').split(',', 1)[0].strip()
+        if host and origin in (f'https://{host}', f'http://{host}'):
+            return origin
         if origin == 'null' or origin.startswith(('http://127.0.0.1:', 'http://localhost:', 'https://tthanh1425-arch.github.io')):
             return origin
         extra_allowed = {
