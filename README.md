@@ -22,6 +22,7 @@
   - `Naive Bayes`: F1 = 0,6741 | AP = 0,7375 *(5-fold `StratifiedGroupKFold`)*
   - `VADER`: F1 = 0,5028 | `Majority`: F1 = 0,0000
   - `Pre-trained Twitter-RoBERTa (without project-specific fine-tuning)`: Validation `F1 = 0,4935`, Test `F1 = 0,4937`, Sentiment140 Tập A (`498` mẫu thủ công) `F1 = 0,8693` (vs LR `0,5474`, chênh lệch quan sát `+0,3219`, `95% CI [0,2604; 0,3889]`).
+- **Phạm vi mô hình:** `Logistic Regression` đạt hiệu năng cao trên miền bình luận chính trị Twitter/Reddit (`Val F1 = 0,9185`), nhưng suy giảm ngoài miền trên `Sentiment140 Tập A` (`F1 = 0,5474`), do đó không khẳng định nhận diện chính xác mọi văn bản tiêu cực ngoài miền.
 - **Đánh giá hậu nghiệm trên Test (`29.370` mẫu):** `F1 = 0,9164`, `Precision = 0,9086`, `Recall = 0,9242`, `AP (PR-AUC) = 0,9554`, `CM = [[22302, 601], [490, 5977]]`.
 
 ## 3. Chạy kiểm thử & khởi động ứng dụng cục bộ

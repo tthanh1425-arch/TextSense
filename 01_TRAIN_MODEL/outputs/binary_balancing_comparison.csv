@@ -1,4 +1,4 @@
-﻿Phương án cân bằng,Số mẫu Train,Ngưỡng Val,F1 (Val),Precision (Val),Recall (Val),PR-AUC (Val),Thời gian (s)
+﻿Phương án cân bằng,Số mẫu Train,Ngưỡng Val,F1 (Val),Precision (Val),Recall (Val),AP (PR-AUC),Thời gian (s)
 2. Không cân bằng + Tối ưu ngưỡng Val,137172,0.3534,0.9126,0.896,0.9299,0.9498,5.65
 5. Random Oversampling (1:1 trong Train) + Tối ưu ngưỡng Val,213960,0.5708,0.9116,0.8888,0.9356,0.9501,11.82
 3. class_weight=balanced + Tối ưu ngưỡng Val,137172,0.6287,0.9105,0.8939,0.9277,0.9475,8.99

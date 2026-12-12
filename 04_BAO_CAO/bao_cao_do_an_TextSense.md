@@ -18,7 +18,7 @@ Báo cáo trình bày đầy đủ bốn phần theo yêu cầu đồ án: (1) t
 ## 2. THU THẬP VÀ PHÂN TÍCH DỮ LIỆU (CÂU 1 – 2,0 ĐIỂM)
 
 ### 2.1. Nguồn dữ liệu và bản chất nhãn proxy
-- **Dữ liệu chính:** `Twitter_Data.csv` và `Reddit_Data.csv` (bộ dữ liệu Kaggle `cosmos98`). Nhãn gốc 3 lớp `{-1, 0, +1}` được ánh xạ về nhị phân: `-1` (Tiêu cực) → `1`; `0` (Trung tính) và `+1` (Tích cực) → `0`.
+- **Dữ liệu chính:** `Twitter_Data.csv` (cột `clean_text`) và `Reddit_Data.csv` (cột `clean_comment`) từ bộ Kaggle `cosmos98` — dữ liệu nguồn đã được làm sạch sẵn cột văn bản, không phải dữ liệu tweet thô do nhóm trực tiếp thu thập. Nhãn gốc 3 lớp `{-1, 0, +1}` được ánh xạ về nhị phân: `-1` (Tiêu cực) → `1`; `0` (Trung tính) và `+1` (Tích cực) → `0`.
 - **Bản chất nhãn proxy:** Nhãn gốc được sinh tự động bằng công cụ từ điển cảm xúc, không phải nhãn do con người kiểm duyệt độc lập. Do đó, điểm số cao trên tập Validation/Test phản ánh mức độ khớp với quy ước nhãn của bộ dữ liệu, không đồng nghĩa với độ chính xác tuyệt đối đối với cảm xúc con người. Công cụ từ điển cụ thể và điều khoản tái phân phối đầy đủ của nguồn Kaggle chưa được công bố kèm tệp CSV (ghi nhận ở mục Giới hạn nghiên cứu).
 - **Dữ liệu ngoài miền:** `sentiment140_test.csv` (`359` mẫu đã tiền xử lý) và bản gốc khôi phục từ Stanford `sentiment140_test_full.csv` (`498` mẫu gốc gồm `177` Negative, `139` Neutral, `182` Positive — do tác giả bộ Sentiment140 gán nhãn thủ công; không phải dữ liệu do nhóm tự thu thập). Tệp `sentiment140_train.csv` hiện có trong dự án gồm `1.523.975` dòng sau quá trình chuẩn bị dữ liệu (nhãn tự động từ biểu tượng cảm xúc; chưa xác minh được đầy đủ nguyên nhân chênh lệch `76.025` dòng so với `1.600.000` mẫu của bộ dữ liệu gốc).
 
@@ -37,7 +37,7 @@ Báo cáo trình bày đầy đủ bốn phần theo yêu cầu đồ án: (1) t
 - **Chống rò rỉ trong Cross Validation:** Sử dụng **5-fold `StratifiedGroupKFold`** theo nhóm `near_sig` (`0` trùng nhóm giữa train/val trong từng fold) và chỉ **fit `TF-IDF` riêng bên trong từng fold** (`CV_FOLD_MATS`).
 - **Biểu diễn đặc trưng được chọn qua 5-fold CV (`Average Precision`):** `word_plus_char_wb_40k` (`word (1,2)` 20.000 chiều + `char_wb (2,5)` 20.000 chiều; `CV AP = 0,9017 ± 0,0038`), vượt trội so với `word_40k_sublinear` (`0,8837`), `word_40k_rawtf` (`0,8814`) và `word_100k_sublinear` (`0,8772`).
 
-### 3.2. Thực nghiệm 5 phương án cân bằng dữ liệu
+### 3.2. So sánh chiến lược xử lý mất cân bằng lớp và lựa chọn ngưỡng phân loại
 Thử nghiệm trên cấu hình cố định **`Logistic Regression L1, C = 1.0`** (cân bằng hoàn toàn bên trong `Train`, đánh giá trên `Validation`; không dùng SMOTE vì chưa có thực nghiệm đánh giá nội suy tuyến tính trên ma trận TF-IDF thưa 40.000 chiều trong phạm vi đồ án):
 
 | Phương án cân bằng | Số mẫu | Ngưỡng | F1 Val | Precision | Recall | AP (PR-AUC) |
@@ -55,7 +55,7 @@ Thử nghiệm trên cấu hình cố định **`Logistic Regression L1, C = 1.0
 ## 4. SO SÁNH VÀ LỰA CHỌN MÔ HÌNH (CÂU 3 – 3,0 ĐIỂM)
 
 ### 4.1. Bảng so sánh 5 mô hình đã học và 2 mốc tham chiếu (29.356 mẫu Validation)
-*Lưu ý phương pháp tối ưu và ngân sách tinh chỉnh: Logistic Regression, Linear SVM (LinearSVC) và Naive Bayes (MultinomialNB) tối ưu Average Precision (AP) qua 5-fold StratifiedGroupKFold CV và báo cáo F1 CV tại ngưỡng mặc định; MLP (ANN) (3 cấu hình, early_stopping=True, max_iter=25) và Random Forest (3 cấu hình) tinh chỉnh theo lưới Validation do giới hạn thời gian CPU; VADER dùng từ điển cố định và Majority là mốc lớp đa số.*
+*Lưu ý phương pháp tối ưu và ngân sách tinh chỉnh: Logistic Regression (tol=1e-2, max_iter=150), Linear SVM (L1: tol=1e-1, max_iter=120; L2: tol=5e-3, max_iter=1000 — ngân sách hội tụ khác nhau giữa L1 và L2) và Naive Bayes tối ưu Average Precision (AP) qua 5-fold StratifiedGroupKFold CV và báo cáo F1 CV tại ngưỡng mặc định; MLP (ANN) (3 cấu hình, early_stopping=True dùng tập kiểm tra nội bộ 10% chưa kiểm soát near_sig, max_iter=25) và Random Forest (3 cấu hình) tinh chỉnh theo lưới Validation do giới hạn thời gian CPU; VADER đánh giá trên văn bản đã chuẩn hóa cho TF-IDF (không phản ánh hiệu năng VADER trên tweet thô) và Majority là mốc lớp đa số.*
 
 | Mô hình | F1 CV ± SD | F1 Val | Precision | Recall | AP (PR-AUC) | Ngưỡng |
 |---|---:|---:|---:|---:|---:|---:|
@@ -69,7 +69,7 @@ Thử nghiệm trên cấu hình cố định **`Logistic Regression L1, C = 1.0
 
 *Lưu ý: Ngưỡng `-0,1678` của `LinearSVC` là ngưỡng trên `decision_function`, không phải xác suất như `Logistic Regression`.*
 
-- **Lựa chọn mô hình triển khai:** `Logistic Regression` (`l1_ratio=1.0`, `C=2.0`, `class_weight=None`) dẫn đầu `F1 Validation` (`0,9185`), chênh lệch nhỏ trong khoảng bất định ghép cặp với `LinearSVC L1` (`0,9176`, chênh `+0,0009`, Paired Bootstrap 95% CI trên Validation `[-0,0020; +0,0036]` chứa `0`), nhưng có xác suất `predict_proba` trực tiếp và khớp tuyệt đối với Baseline `binary_logistic_regression.joblib` (`SHA-256: 0b0b70c5...`, `threshold = 0,3631495085851217`). Thời gian suy luận `0,0011 ms/câu` là thời gian phân loại trên ma trận TF-IDF đã có sẵn, không phải tốc độ toàn ứng dụng.
+- **Lựa chọn mô hình triển khai:** `Logistic Regression` (`l1_ratio=1.0`, `C=2.0`, `class_weight=None`) dẫn đầu `F1 Validation` (`0,9185`), chênh lệch nhỏ trong khoảng bất định ghép cặp với `LinearSVC L1` (`0,9176`, chênh `+0,0009`, Paired Bootstrap 95% CI lấy mẫu theo từng quan sát trên Validation `[-0,0020; +0,0036]` chứa `0`), nhưng có xác suất `predict_proba` trực tiếp và khớp tuyệt đối với Baseline `binary_logistic_regression.joblib` (`SHA-256: 0b0b70c5...`, `threshold = 0,3631495085851217`). Kết quả đối chiếu L1 vs L2 trên 5-fold CV xác nhận phạt L1 vượt rõ L2 (`LR L1 C=2,0`: `CV AP = 0,9477`, `Val F1 = 0,9185`, giữ `4.766/40.000` hệ số khác `0` so với `LR L2 C=5,0`: `CV AP = 0,9222`, `Val F1 = 0,8720`). Thời gian suy luận `0,0011 ms/câu` là thời gian phân loại trên ma trận TF-IDF đã có sẵn, không phải tốc độ toàn ứng dụng.
 
 ### 4.2. Đánh giá hậu nghiệm trên Test cùng miền (29.370 mẫu)
 - **Logistic Regression (`threshold = 0,3631`):** `F1 = 0,9164`, `Precision = 0,9086`, `Recall = 0,9242`, `AP (PR-AUC) = 0,9554`, `ROC-AUC = 0,9823`, ma trận nhầm lẫn `[[22302, 601], [490, 5977]]`.
@@ -99,7 +99,7 @@ Khôi phục `testdata.manual.2009.06.14.csv` từ Stanford (`498` mẫu gốc, 
 
 - **Paired Bootstrap 95% CI (`n = 1.000`, `seed = 42`, chỉ mô tả độ bất định ghép cặp trên các mẫu đang có, không suy rộng cho toàn bộ tweet thực tế):** Chênh lệch F1 quan sát (`RoBERTa − LR`) trên Tập A (498 câu thô) là **`+0,3219`** (Bootstrap 95% CI `[0,2604; 0,3889]`; F1 quan sát: LR `0,5474` `[0,4715; 0,6117]`, RoBERTa `0,8693` `[0,8267; 0,9049]`), trên Tập B (359 câu thô) là **`+0,3140`** (Bootstrap 95% CI `[0,2482; 0,3830]`; F1 quan sát: LR `0,5660` `[0,4905; 0,6327]`, RoBERTa `0,8800` `[0,8362; 0,9145]`). Không gộp Tập B (câu thô) với Tập C (359 câu tiền xử lý sẵn, lịch sử: LR `0,5627`, RoBERTa `0,8731`).
 - **Phân tích 3 lớp của RoBERTa trên 498 mẫu:** `Negative (0)` `F1 = 0,8761`, `Neutral (2)` `F1 = 0,8403` (`Recall = 87,05%`, chỉ `4/139` nhầm sang Negative), `Positive (4)` `F1 = 0,8806` (`Macro F1 = 0,8657`, `Weighted F1 = 0,8678`, `CM = [[145, 17, 15], [4, 121, 14], [5, 11, 166]]`). Không đánh giá 3 lớp bằng Logistic Regression nhị phân vì khác cấu trúc đầu ra.
-- **Diễn giải theo từng miền:** Không kết luận chung RoBERTa tốt hơn Logistic Regression. Trên **miền chính (Twitter/Reddit chính trị)**, Logistic Regression vượt trội (`Val F1 = 0,9185` so với RoBERTa `0,4935`), nên được giữ làm mô hình triển khai. Ngược lại, trên **miền ngoài (Sentiment140 đời thường)**, RoBERTa đạt cao hơn (`0,8693` so với `0,5474` trên Tập A). Khác biệt giữa hai miền có thể liên quan đến cả **Domain Shift** lẫn **Label Shift / Label Semantics** (chưa tách biệt nhân quả).
+- **Diễn giải theo từng miền và phạm vi ứng dụng:** Không kết luận chung RoBERTa tốt hơn Logistic Regression. Trên **miền chính (Twitter/Reddit chính trị)**, Logistic Regression vượt trội (`Val F1 = 0,9185` so với RoBERTa `0,4935`), nên được giữ làm mô hình triển khai. Ngược lại, trên **miền ngoài (Sentiment140 đời thường)**, Logistic Regression giảm xuống `F1 = 0,5474` (Tập A) so với RoBERTa `0,8693`. Vì vậy, phạm vi ứng dụng phù hợp của Logistic Regression hiện tại là miền bình luận chính trị Twitter/Reddit tương đồng dữ liệu huấn luyện, **không** khẳng định khả năng nhận diện chính xác mọi văn bản tiêu cực ngoài miền. Khác biệt giữa hai miền có thể liên quan đến cả **Domain Shift** lẫn **Label Shift / Label Semantics** (chưa tách biệt nhân quả).
 - **Thực nghiệm mở rộng đa miền:** Thí nghiệm trộn `sentiment140_train.csv` (`r = 0,2`) làm Validation `political` giảm từ `0,9185` xuống `0,8659` (`-0,0526`), không đạt Quy tắc 6.4 (`DEPLOY_MULTIDOMAIN = False`); chi tiết tích hợp tại mục 3.6 trong `01_TRAIN_MODEL/TextSense_Notebook.ipynb`.
 
 ---
