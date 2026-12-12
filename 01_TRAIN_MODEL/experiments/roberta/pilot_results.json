@@ -1,0 +1,57 @@
+{
+  "model_id": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+  "load_sec": 22.25,
+  "threads": 16,
+  "pilot_stats": {
+    "n": 1000,
+    "batch_size": 32,
+    "max_length": 128,
+    "total_sec": 65.99,
+    "samples_per_sec": 15.154,
+    "ms_per_sample": 65.99,
+    "peak_rss_mb": 1337.8,
+    "mean_cpu_pct": 100.0
+  },
+  "pilot_metrics_thr_0.5": {
+    "n": 1000,
+    "pos_rate": 0.244,
+    "threshold": 0.5,
+    "precision": 0.4318766066838046,
+    "recall": 0.6885245901639344,
+    "f1": 0.5308056872037915,
+    "pr_auc": 0.5060854680284101,
+    "roc_auc": 0.7689034174689912,
+    "confusion_matrix": [
+      [
+        535,
+        221
+      ],
+      [
+        76,
+        168
+      ]
+    ]
+  },
+  "pilot_metrics_val_opt": {
+    "n": 1000,
+    "pos_rate": 0.244,
+    "threshold": 0.33627453446388245,
+    "precision": 0.39641434262948205,
+    "recall": 0.8155737704918032,
+    "f1": 0.5335120643431636,
+    "pr_auc": 0.5060854680284101,
+    "roc_auc": 0.7689034174689912,
+    "confusion_matrix": [
+      [
+        453,
+        303
+      ],
+      [
+        45,
+        199
+      ]
+    ]
+  },
+  "projected_full_val_min": 32.29,
+  "projected_full_test_min": 32.3
+}

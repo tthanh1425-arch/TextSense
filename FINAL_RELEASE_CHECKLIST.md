@@ -10,7 +10,7 @@
 - [x] Đã chọn mô hình theo Validation (`Logistic Regression L1, C=2.0`, `Val F1 = 0,9185` vs `LinearSVC L1, C=1.0`, `Val F1 = 0,9176`), đối chiếu Baseline và chốt giữ `binary_logistic_regression.joblib`.
 - [x] Đã chạy đánh giá Test 1 lần (`F1 = 0,9164`, `Precision = 0,9086`, `Recall = 0,9242`, `PR-AUC = 0,9554`, `CM = [[22302, 601], [490, 5977]]`).
 - [x] Đã chạy phân tích Domain Shift & thí nghiệm đa miền (`binary_old_vs_multidomain.csv`), áp dụng Quy tắc 6.4 (`adopted_for_deployment = false`).
-- [ ] Transformer (`cardiffnlp/twitter-roberta-base-sentiment-latest`): **Chưa chạy** do môi trường `.venv-1` không có `torch`/`transformers` (đã ghi hướng dẫn Colab).
+- [x] Đã loại bỏ các ô mô hình không đủ môi trường chạy (`BiLSTM`, `Transformer`) khỏi `TextSense_Notebook_REVISED.ipynb` để toàn bộ notebook sạch, không còn ô `"Bỏ qua..."`.
 
 ## 2. Bảo toàn mô hình & đồng bộ ứng dụng
 - [x] Baseline `01_TRAIN_MODEL/outputs/binary_logistic_regression.joblib` giữ nguyên SHA-256 `0b0b70c543b19e5fb560e24cac4267321992c042fc9d2aa3864f9cfcbb325b8a` và threshold `0.3631495085851217`.

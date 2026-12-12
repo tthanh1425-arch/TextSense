@@ -1,0 +1,6 @@
+
+.venv_dl/
+.venv-1/
+__pycache__/
+01_TRAIN_MODEL/experiments/candidates/
+01_TRAIN_MODEL/experiments/roberta/*.npy
