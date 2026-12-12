@@ -66,7 +66,7 @@ Thử nghiệm trên cấu hình cố định **`Logistic Regression L1, C = 1.0
 | VADER (lexicon) | — | 0,5028 | 0,4251 | 0,6154 | 0,4282 | 0,0000 |
 | Majority (all 0) | — | 0,0000 | 0,0000 | 0,0000 | 0,2205 | — |
 
-*\*Lưu ý: Ngưỡng `-0,1678` của `LinearSVC` là ngưỡng trên `decision_function`, không phải xác suất như `Logistic Regression`.*
+**Lưu ý: Ngưỡng `-0,1678` của `LinearSVC` là ngưỡng trên `decision_function`, không phải xác suất như `Logistic Regression`.*
 
 - **Lựa chọn mô hình triển khai:** `Logistic Regression` (`l1_ratio=1.0`, `C=2.0`, `class_weight=None`) dẫn đầu `F1 Validation` (`0,9185`), chênh lệch nhỏ với `LinearSVC L1` (`0,9176`, chênh `+0,0009`, Paired Bootstrap 95% CI trên Validation `[-0,0020; +0,0036]` chứa `0`, chưa có bằng chứng rõ về khác biệt trong mẫu Validation), nhưng có xác suất `predict_proba` trực tiếp và khớp tuyệt đối với Baseline `binary_logistic_regression.joblib` (`SHA-256: 0b0b70c5...`, `threshold = 0,3631495085851217`). Thời gian suy luận `0,0011 ms/câu` là thời gian phân loại trên ma trận TF-IDF đã có sẵn, không phải tốc độ toàn ứng dụng.
 

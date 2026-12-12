@@ -18,21 +18,24 @@ pip install -r requirements.txt
 
 ---
 
-## 2. Chạy nghiệm thu `01_TRAIN_MODEL/TextSense_Notebook_SUBMISSION_FINAL.ipynb`
+## 2. Hai chế độ chạy `01_TRAIN_MODEL/TextSense_Notebook_SUBMISSION_FINAL.ipynb`
 
-Mở `01_TRAIN_MODEL/TextSense_Notebook_SUBMISSION_FINAL.ipynb` trong Jupyter / VS Code và chọn **Restart & Run All** (mặc định `USE_SQL_SERVER = False` nếu máy không cài SQL Server):
+### Chế độ 1 — Nghiệm thu để nộp (khuyến nghị, < 1 phút)
+- **Không** chọn **Restart & Run All** (tránh chạy lại các cell huấn luyện/CV tốn CPU).
+- Sử dụng mô hình khóa `01_TRAIN_MODEL/outputs/binary_logistic_regression.joblib` và các tệp kết quả CSV/JSON đã xác minh trong `01_TRAIN_MODEL/outputs/` và `01_TRAIN_MODEL/experiments/roberta/`.
+- Chỉ chạy các cell kiểm tra nhẹ: đọc dữ liệu, thống kê `Q1–Q5` bằng `pandas`, kiểm tra rò rỉ `near_sig`, nạp mô hình khóa kiểm tra `SHA-256`, đồng bộ `predict.py` và xuất `MANIFEST.json`.
 
-```powershell
-$env:TEXTSENSE_USE_SQL = "0"
-```
+### Chế độ 2 — Tái lập toàn bộ nghiên cứu (chạy lại từ đầu)
+- Đặt `$env:TEXTSENSE_USE_SQL = "0"` nếu máy không cài SQL Server, sau đó mở `01_TRAIN_MODEL/TextSense_Notebook_SUBMISSION_FINAL.ipynb` và chọn **Restart & Run All**.
+- **Lưu ý SQL Server (Cell 14):** Nếu bật `USE_SQL_SERVER = True`, bạn phải đặt thêm biến môi trường `$env:TEXTSENSE_ALLOW_SQL_OVERWRITE = "1"` để xác nhận cho phép xóa và nạp lại bảng `dbo.Tweets` và `dbo.TweetTokens`.
 
 ### Phân loại cell theo mức độ tốn tài nguyên
 - **Nhóm chạy nhanh (< 1 phút tổng cộng):**
-  - Cell 0–27: Khai báo, đọc & làm sạch `Twitter_Data.csv` + `Reddit_Data.csv`, thống kê `Q1–Q5` bằng `pandas` (SQL `Q1` tùy chọn), `2` biểu đồ EDA (`fig_1_1`, `fig_1_3`), chia tập `70/15/15` theo `near_sig` và kiểm rò rỉ (`359` và `498` mẫu).
+  - Cell 0–25: Khai báo, đọc & làm sạch `Twitter_Data.csv` + `Reddit_Data.csv`, thống kê `Q1–Q5` bằng `pandas` (SQL `Q1` tùy chọn), `2` biểu đồ EDA (`fig_1_1`, `fig_1_3`), chia tập `70/15/15` theo `near_sig` và kiểm rò rỉ (`359` và `498` mẫu).
   - Cell 34–37: Baseline `Majority` & `VADER`, bảng xếp hạng Validation (`AP (PR-AUC)`) & Paired Bootstrap.
   - Cell 38–49: Nạp mô hình khóa (kiểm tra SHA-256), đánh giá hậu nghiệm trên `Test`, đối chiếu Sentiment140 (`498` và `359` mẫu) và tích hợp kết quả RoBERTa từ JSON đã lưu.
-  - Cell 50–54: Ghi lịch sử SQL tùy chọn (`MacroF1` đúng chuẩn), kiểm tra đồng bộ `predict.py` và xuất `MANIFEST.json`.
-- **Nhóm tốn thời gian & CPU (không cần chạy lại nếu chỉ kiểm toán/nộp từ artifact đã khóa):**
+  - Cell 51–54: Ghi lịch sử SQL tùy chọn (`MacroF1` đúng chuẩn), kiểm tra đồng bộ `predict.py` và xuất `MANIFEST.json`.
+- **Nhóm tốn thời gian & CPU (chỉ chạy ở Chế độ 2):**
   - **Cell 28:** Chọn TF-IDF bằng 5-fold `StratifiedGroupKFold` (fit TF-IDF riêng trong từng fold).
   - **Cell 31–33 (`LR`, `LinearSVC` L1/L2, `NB`, `RF`, `MLP`):** 5-fold `StratifiedGroupKFold` và lưới Validation.
   - **Phụ lục `TextSense_Appendix_Exploratory_Experiments.ipynb`:** Thí nghiệm đa miền Sentiment140, `SUSPECT_TERMS_EN`, phân nhóm lỗi tự động (`A.2`), `Q4` (`A.3`) và `Tập C` (`A.4`).
