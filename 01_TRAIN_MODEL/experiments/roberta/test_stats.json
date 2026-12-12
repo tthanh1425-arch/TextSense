@@ -1,0 +1,10 @@
+{
+  "n": 29370,
+  "batch_size": 32,
+  "max_length": 128,
+  "total_sec": 1470.37,
+  "samples_per_sec": 19.975,
+  "ms_per_sample": 50.06,
+  "peak_rss_mb": 1052.8,
+  "mean_cpu_pct": 99.9
+}
