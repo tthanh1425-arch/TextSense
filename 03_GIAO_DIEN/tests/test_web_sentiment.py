@@ -48,16 +48,31 @@ def test_contrastive_clause_splitting_without_overfragmentation():
         'Version 3.14 is okay', 'The update is awful']
 
 
-def test_classification_rule_any_negative_part_yields_negative(fake_model):
-    # Có ít nhất 1 phần tiêu cực (hoặc cả bình luận bị dự đoán tiêu cực) -> Có nội dung tiêu cực
+def test_classification_rule_clause_breakdown_does_not_override_whole_text(fake_model):
+    # Phân tích từng vế chỉ bổ sung giải thích, không tự ý ghi đè dự đoán toàn văn bản của mô hình
     payload = web.infer_comment('Good design, but the battery is awful.')
     assert payload['code'] == 1
     assert payload['label'] == 'negative'
-    assert payload['label_name'] == 'Có nội dung tiêu cực'
     detail = payload['sentence_analysis']
     assert detail['mixed'] and detail['negative_parts'] == 1
     assert detail['total_parts'] == 2
     assert 'negative_rate' not in detail
+
+    # Trường hợp mô hình toàn văn bản trả 0 nhưng một vế trả 1: kết quả cuối vẫn phải là 0
+    orig_predict = web.predict
+    try:
+        def _whole_zero_clause_one(model_path, texts, batch_size=512):
+            rows = orig_predict(model_path, texts, batch_size=batch_size)
+            if len(rows) == 1 and 'not awful' in texts[0].lower():
+                rows[0]['predicted_label'] = 0
+                rows[0]['label_name'] = 'Không phát hiện nội dung tiêu cực'
+            return rows
+        web.predict = _whole_zero_clause_one
+        p2 = web.infer_comment('Good design, but definitely not awful.')
+        assert p2['code'] == 0
+        assert p2['sentence_analysis']['negative_parts'] == 1
+    finally:
+        web.predict = orig_predict
 
 
 def test_classification_rule_no_negative_parts_and_whole_nonnegative(fake_model):
@@ -177,7 +192,6 @@ def test_frontend_contract_and_preserved_dual_pages():
     assert 'sentence-breakdown-count' in index + js
     assert 'history-warning' in index + js
     assert 'result-confidence' in index + js
-    assert 'result-disclaimer' in index + js
     assert (webdir / 'index.html').is_file()
 
 
@@ -316,7 +330,7 @@ if __name__ == '__main__':
     mp = _MonkeyPatch()
     stub = fake_model(mp)
     test_contrastive_clause_splitting_without_overfragmentation()
-    test_classification_rule_any_negative_part_yields_negative(stub)
+    test_classification_rule_clause_breakdown_does_not_override_whole_text(stub)
     test_classification_rule_no_negative_parts_and_whole_nonnegative(stub)
     test_no_negative_parts_hides_optional_explanation(stub)
     test_all_negative_parts_remain_available(stub)

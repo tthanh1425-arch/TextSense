@@ -555,3 +555,27 @@ def _score_and_label(model, texts_batch, threshold: float):
 | **Câu 3:** Thực nghiệm, so sánh & tối ưu | 3,0 | 2,8 | Bảng 6 mô hình V3, 5-fold CV, 14 mô hình `E0–E6` trên `T1`/`T2`, Bootstrap, McNemar, phân tích lỗi & đặc trưng | Bổ sung mô hình học sâu tham chiếu (RoBERTa) nếu có GPU |
 | **Câu 4:** Thiết kế & kiểm thử ứng dụng | 2,0 | 1,4 | Kiến trúc 3 tầng, schema SQL Server 7 bảng, kiểm thử 8A–8D & sửa `DEF-8C-01`, `DEF-8D-01` | **Thiếu ảnh chụp màn hình trình duyệt sống (`NOT EXECUTED`)**; còn `DEF-8B-01` và chưa test ghi DB thật |
 | **Tổng cộng** | **10,0** | **9,0** | Truy xuất đầy đủ qua `phase_report_source_traceability.md` | Chụp ảnh trình duyệt thật tại `127.0.0.1:8502` trước khi nộp |
+
+---
+
+## Cập nhật kết quả nghiệm thu `TextSense_Notebook_REVISED.ipynb` (StratifiedGroupKFold CV không rò rỉ)
+
+1. **Thử nghiệm cân bằng dữ liệu (`binary_balancing_comparison.csv`):**
+   - `Không cân bằng + Tối ưu ngưỡng Val` (`thr = 0,3534`): `F1 = 0,9126`, `PR-AUC = 0,9498` (tốt nhất).
+   - `Random Oversampling (1:1 trong Train) + Tối ưu ngưỡng Val`: `F1 = 0,9116`, `PR-AUC = 0,9501`.
+   - `class_weight='balanced' + Tối ưu ngưỡng Val`: `F1 = 0,9105`, `PR-AUC = 0,9475`.
+   - `Không cân bằng (ngưỡng 0,5)`: `F1 = 0,8907`, `PR-AUC = 0,9498`.
+   - `Random Undersampling (1:1 trong Train) + Tối ưu ngưỡng Val`: `F1 = 0,8889`, `PR-AUC = 0,9288`.
+
+2. **Bảng xếp hạng mô hình sau CV `StratifiedGroupKFold` 5-fold (`binary_model_comparison.csv`):**
+   - **Logistic Regression** (`L1, C=2.0`): `Val F1 = 0,9185`, `PR-AUC = 0,9539`, `F1 CV = 0,8950 ± 0,0033`, `Train = 277,95s`.
+   - **Linear SVM (`LinearSVC`)** (`L1, C=1.0`): `Val F1 = 0,9176`, `PR-AUC = 0,9545`, `F1 CV = 0,9020 ± 0,0021`, `Train = 455,75s`.
+   - **MLP (`ANN`)** (`(128,), alpha=0.001`): `Val F1 = 0,8503`, `PR-AUC = 0,9228`, `Train = 615,89s`.
+   - **Random Forest** (`120 cây, max_depth=50`): `Val F1 = 0,7142`, `PR-AUC = 0,7632`, `Train = 241,38s`.
+   - **Naive Bayes** (`MultinomialNB, alpha=0.05`): `Val F1 = 0,6741`, `PR-AUC = 0,7375`, `Train = 13,93s`.
+   - **VADER (lexicon)**: `Val F1 = 0,5028`, `PR-AUC = 0,4282`.
+   - **Majority (all 0)**: `Val F1 = 0,0000`, `PR-AUC = 0,2205`.
+
+3. **Đánh giá Test & Ngoài miền:**
+   - **Test cùng miền (`n = 29.370`):** `F1 = 0,9164`, `Precision = 0,9086`, `Recall = 0,9242`, `PR-AUC = 0,9554`, `CM = [[22302, 601], [490, 5977]]`.
+   - **Thí nghiệm đa miền (`r = 0,2`):** `Test general F1 = 0,7469` (Baseline `0,4336`), `real_world_eval (123 dòng đồng thuận) F1 = 0,6721` (Baseline `0,5263`), nhưng `Test political F1` giảm từ `0,9164` xuống `0,8628` (vượt ngưỡng `0,01` của Quy tắc 6.4) nên mô hình chính trị vẫn được giữ làm mô hình triển khai.

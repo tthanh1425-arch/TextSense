@@ -58,8 +58,8 @@ def normalize_text(value) -> str:
     """
     if value is None or pd.isna(value):
         return ''
-    value = unicodedata.normalize('NFKC', str(value)).replace('’', "'")
-    value = RETWEET_PREFIX_RE.sub(' ', value)
+    value = unicodedata.normalize('NFKC', str(value))
+    value = RETWEET_PREFIX_RE.sub('', value)
     value = URL_RE.sub(' ', value)
     value = value.casefold()
     value = _CONTRACTIONS_RE.sub(lambda m: _CONTRACTIONS[m.group(0)], value)
@@ -176,6 +176,7 @@ def predict(model_path, texts, batch_size=512):
         if index in scores:
             row['decision_score'] = scores[index]
             row['decision_threshold'] = float(artifact.get('threshold', 0.0))
+            row['score_type'] = score_type
         results.append(row)
     return results
 

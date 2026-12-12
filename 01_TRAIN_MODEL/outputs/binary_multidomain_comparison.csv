@@ -1,8 +1,8 @@
 ﻿Mô hình,Nhóm,Số dòng train,F1 Val gộp,F1 Val political,F1 Val general,PR-AUC Val gộp,Ngưỡng,Siêu tham số,Train (s),Suy luận/câu (ms),Ghi chú,Xếp hạng
-Logistic Regression,Đã học,150889,0.8084392589555299,0.8807112147489616,0.7327533577533577,0.8340684552278508,0.2864787230349269,"{'l1_ratio': 1.0, 'C': 2.0, 'class_weight': None}",148.71,0.0009,L1/L2 + 5 giá trị C + class_weight,1
-MLP (ANN),Đã học,150889,0.7983648132026193,0.8467790487658038,0.7493717157870687,0.8699778345273289,0.3323587912718454,"{'hidden_layer_sizes': (64,), 'alpha': 0.001}",390.51,0.022,Ma trận thưa trực tiếp toàn Train đa miền,2
-Linear SVM (LinearSVC),Đã học,150889,0.7937752073662583,0.8553254437869823,0.7285691897821658,0.8253025182705109,-0.25116397193714235,"{'C': 0.5, 'class_weight': None}",96.23,0.0009,Ma trận thưa toàn Train đa miền,3
-Random Forest,Đã học,150889,0.7062491339891922,0.7071278369951418,0.7054453803807124,0.7546278904168949,0.28305164871675914,"{'n_estimators': 120, 'max_depth': 50, 'min_samples_leaf': 2}",187.47,0.0312,Ma trận thưa toàn Train đa miền,4
-Naive Bayes,Đã học,150889,0.6876653208965613,0.6483990147783252,0.7200762388818297,0.7099116438613228,0.39444295640624727,"{'variant': 'MultinomialNB', 'alpha': 0.05}",2.87,0.0016,Cùng TF-IDF toàn Train đa miền,5
-VADER (lexicon),Mốc tham chiếu,0,0.5210482627771849,0.5028398333964408,0.5515709298635354,0.4819250389446926,0.0,VADER,0.0,0.0,Công cụ từ điển,6
-Majority (all 0),Mốc tham chiếu,0,0.0,0.0,0.0,0.30405454065343157,0.0,Lớp 0,0.0,0.0,Mốc nền lớp đa số,7
+Logistic Regression,Đã học,164606,0.8097368224856483,0.8659217877094972,0.7519286038420814,0.8475094363075896,0.3161022940813797,"{'l1_ratio': 1.0, 'C': 1.0, 'class_weight': None}",168.58,0.0009,L1/L2 + 5 giá trị C + class_weight,1
+Linear SVM (LinearSVC),Đã học,164606,0.8090255317529774,0.8638833072858525,0.751635004671442,0.8494034773956562,-0.23244765329130856,"{'C': 0.5, 'penalty': 'l1', 'class_weight': None}",147.63,0.0011,L1/L2 trên ma trận thưa toàn Train đa miền,2
+MLP (ANN),Đã học,164606,0.8051443447177216,0.8385557009777505,0.771101349231252,0.8809935282874832,0.43057862968444804,"{'hidden_layer_sizes': (64,), 'alpha': 0.001}",190.61,0.0069,Ma trận thưa trực tiếp toàn Train đa miền,3
+Random Forest,Đã học,164606,0.7080318119939815,0.6887141535615171,0.7248025699370901,0.7666465281696183,0.31387346926166704,"{'n_estimators': 120, 'max_depth': 50, 'min_samples_leaf': 2}",179.45,0.0227,Ma trận thưa toàn Train đa miền,4
+Naive Bayes,Đã học,164606,0.6675053551392336,0.6073595461350564,0.7131578947368421,0.6969821521018196,0.3544068524503271,"{'variant': 'MultinomialNB', 'alpha': 0.05}",3.1,0.0015,Cùng TF-IDF toàn Train đa miền,5
+VADER (lexicon),Mốc tham chiếu,0,0.5314872359674311,0.5028398333964408,0.5788869165709513,0.4878229384781343,-0.0,VADER,0.0,0.0,Công cụ từ điển,6
+Majority (all 0),Mốc tham chiếu,0,0.0,0.0,0.0,0.3040305350841395,0.0,Lớp 0,0.0,0.0,Mốc nền lớp đa số,7

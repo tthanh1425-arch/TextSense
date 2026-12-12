@@ -1,7 +1,7 @@
 {
   "task": "binary",
   "selected_model": "Logistic Regression",
-  "selection_note": "Dẫn đầu tuyệt đối về F1 Validation (0.9185).",
+  "selection_note": "Đứng đầu về điểm số (F1 = 0.9185), hòa thống kê với Linear SVM (LinearSVC) (chênh F1 = +0.0009, 95% CI [-0.0020; +0.0036]).",
   "tfidf_config": "word_plus_char_wb_40k",
   "threshold": 0.3631495085851217,
   "score_type": "predict_proba",

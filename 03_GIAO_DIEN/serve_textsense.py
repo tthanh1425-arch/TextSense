@@ -51,9 +51,7 @@ from predict import OUTPUT
 BASE_DIR = Path(__file__).resolve().parent
 WEB_DIR = (BASE_DIR / 'web').resolve()
 MODEL_TASK = 'binary'
-_LR_MODEL_PATH = OUTPUT / f'{MODEL_TASK}_logistic_regression.joblib'
-_E3_MODEL_PATH = BASE_DIR.parent / '01_TRAIN_MODEL' / 'experiments' / 'E3' / 'model.joblib'
-MODEL_PATH = _LR_MODEL_PATH if _LR_MODEL_PATH.is_file() else _E3_MODEL_PATH
+MODEL_PATH = OUTPUT / f'{MODEL_TASK}_logistic_regression.joblib'
 METRICS_PATH = OUTPUT / f'{MODEL_TASK}_metrics.json'
 DEFAULT_PORT = int(os.environ.get('PORT') or os.environ.get('TEXTSENSE_PORT', '8502'))
 DEFAULT_HOST = os.environ.get('TEXTSENSE_HOST') or ('0.0.0.0' if os.environ.get('PORT') else '127.0.0.1')
@@ -757,7 +755,7 @@ def safe_csv_bytes(frame: pd.DataFrame) -> bytes:
 def get_model_path() -> Path:
     if not MODEL_PATH.is_file():
         raise RequestFailure(503, 'Chưa có mô hình sẵn sàng',
-                             'Hãy chạy notebook huấn luyện trong 01_TRAIN_MODEL rồi khởi động lại ứng dụng.')
+                             f'Không tìm thấy tệp mô hình chính {MODEL_PATH.name}. Hãy chạy notebook huấn luyện trong 01_TRAIN_MODEL rồi khởi động lại ứng dụng.')
     return MODEL_PATH
 
 
@@ -835,21 +833,24 @@ def infer_comment(input_value: str) -> dict:
         raise RequestFailure(422, 'Không thể phân loại văn bản', result['status'])
     code = int(result['predicted_label'])
     sentence_analysis = analyze_sentence_breakdown(text)
-    has_negative_part = bool(sentence_analysis.get('negative_parts', 0) > 0)
-    if code == 1 or has_negative_part:
-        final_code = 1
+    # Giữ nguyên dự đoán toàn văn bản của mô hình đã kiểm chứng; phân tích từng vế chỉ dùng để giải thích bổ sung.
+    final_code = code
+    if final_code == 1:
         final_label = 'negative'
         final_label_name = 'Có nội dung tiêu cực'
     else:
-        final_code = 0
         final_label = 'nonnegative'
         final_label_name = 'Không phát hiện nội dung tiêu cực'
     decision_score = result.get('decision_score')
     decision_threshold = result.get('decision_threshold', 0.0)
+    score_type = result.get('score_type')
     confidence = None
     if decision_score is not None:
-        margin = abs(float(decision_score) - float(decision_threshold))
-        confidence = round(1.0 / (1.0 + math.exp(-margin)), 4)
+        if score_type == 'predict_proba':
+            confidence = round(float(decision_score) if final_code == 1 else (1.0 - float(decision_score)), 4)
+        else:
+            margin = abs(float(decision_score) - float(decision_threshold))
+            confidence = round(1.0 / (1.0 + math.exp(-margin)), 4)
     return {
         'label': final_label,
         'code': final_code,
