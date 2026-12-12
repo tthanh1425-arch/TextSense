@@ -40,7 +40,7 @@ Báo cáo trình bày đầy đủ bốn phần theo yêu cầu đồ án: (1) t
 ### 3.2. So sánh chiến lược xử lý mất cân bằng lớp và lựa chọn ngưỡng phân loại
 Thử nghiệm trên cấu hình cố định **`Logistic Regression L1, C = 1.0`** (cân bằng hoàn toàn bên trong `Train`, đánh giá trên `Validation`; không dùng SMOTE vì chưa có thực nghiệm đánh giá nội suy tuyến tính trên ma trận TF-IDF thưa 40.000 chiều trong phạm vi đồ án):
 
-| Phương án cân bằng | Số mẫu | Ngưỡng | F1 Val | Precision | Recall | AP (PR-AUC) |
+| Phương án cân bằng | Số mẫu | Ngưỡng | F1 Val | Precision | Recall | Average Precision (AP) |
 |---|---:|---:|---:|---:|---:|---:|
 | **Không cân bằng + Tối ưu ngưỡng** | 137.172 | 0,3534 | **0,9126** | 0,8960 | 0,9299 | 0,9498 |
 | Random Oversampling (1:1) | 213.960 | 0,5708 | 0,9116 | 0,8888 | 0,9356 | **0,9501** |
@@ -60,7 +60,7 @@ Thử nghiệm trên cấu hình cố định **`Logistic Regression L1, C = 1.0
 - **Nhóm tinh chỉnh trên lưới `Validation` (giới hạn thời gian CPU):** `MLP (ANN)` (`3` cấu hình, `early_stopping=True` dùng tập kiểm tra nội bộ ngẫu nhiên 10% chưa kiểm soát `near_sig`, `max_iter=25`) và `Random Forest` (`3` cấu hình).
 - **Mốc tham chiếu:** `VADER` đánh giá trên văn bản đã chuẩn hóa cho TF-IDF (không phản ánh hiệu năng VADER trên tweet thô); `Majority` dự đoán cố định lớp `0`.
 
-| Mô hình | F1 CV ± SD | F1 Val | Precision | Recall | AP (PR-AUC) | Ngưỡng |
+| Mô hình | F1 CV ± SD | F1 Val | Precision | Recall | Average Precision (AP) | Ngưỡng |
 |---|---:|---:|---:|---:|---:|---:|
 | **Logistic Regression** | 0,8950 ± 0,0033 | **0,9185** | **0,9082** | **0,9291** | 0,9539 | 0,3631 |
 | Linear SVM (`LinearSVC`) | **0,9020 ± 0,0021** | 0,9176 | 0,9073 | 0,9282 | **0,9545** | -0,1678* |
@@ -75,13 +75,13 @@ Thử nghiệm trên cấu hình cố định **`Logistic Regression L1, C = 1.0
 - **Lựa chọn mô hình triển khai:** Dù `LinearSVC` đạt `F1 CV` (`0,9020` vs `0,8950`) và `Average Precision (AP)` (`0,9545` vs `0,9539`) cao hơn, `Logistic Regression` ứng viên (`l1_ratio=1.0`, `C=2.0`, `class_weight=None`) có `F1 Validation` sau chọn ngưỡng cao hơn nhẹ (`0,9185` vs `0,9176`), thời gian tinh chỉnh + fit mô hình cuối thấp hơn (`277,95s` vs `455,75s`, tính gồm toàn bộ 5-fold CV trên lưới siêu tham số và fit mô hình cuối), cung cấp xác suất `predict_proba` trực tiếp, và có cùng cấu hình siêu tham số/ngưỡng với Baseline triển khai `binary_logistic_regression.joblib` (`SHA-256: 0b0b70c5...`, `threshold = 0,3631495085851217`). *Lưu ý phân biệt phép kiểm thử:* bài kiểm thử `20` mẫu Test + `6` câu thô trong Cell 55 kiểm chứng **tính đồng bộ giữa notebook (`locked_pipeline`) và ứng dụng web (`03_GIAO_DIEN/predict.py`)**, không dùng để chứng minh sự tương đương tuyệt đối giữa mô hình ứng viên và Baseline triển khai. `Paired Bootstrap 95% CI` trên Validation (`[-0,0020; +0,0036]`) chứa `0`, chưa có bằng chứng rõ về khác biệt trên mẫu Validation (lấy mẫu theo từng quan sát, không phải bằng chứng tương đương thống kê hay kiểm định xác nhận độc lập). Trong phạm vi các cấu hình đã thử trên 5-fold CV, phạt L1 đạt cao hơn L2 (`LR L1 C=2,0`: `CV AP = 0,9477`, `Val F1 = 0,9185`, giữ `4.766/40.000` hệ số khác `0` so với `LR L2 C=5,0`: `CV AP = 0,9222`, `Val F1 = 0,8720`). Thời gian suy luận `0,0011 ms/câu` là thời gian phân loại trên ma trận TF-IDF đã có sẵn, không phải tốc độ toàn ứng dụng.
 
 ### 4.2. Đánh giá hậu nghiệm trên Test cùng miền (29.370 mẫu)
-- **Logistic Regression (`threshold = 0,3631`):** `F1 = 0,9164`, `Precision = 0,9086`, `Recall = 0,9242`, `AP (PR-AUC) = 0,9554`, `ROC-AUC = 0,9823`, ma trận nhầm lẫn `[[22302, 601], [490, 5977]]`.
+- **Logistic Regression (`threshold = 0,3631`):** `F1 = 0,9164`, `Precision = 0,9086`, `Recall = 0,9242`, `Average Precision (AP) = 0,9554`, `ROC-AUC = 0,9823`, ma trận nhầm lẫn `[[22302, 601], [490, 5977]]`.
 - *(Tập Test được sử dụng để đánh giá và phân tích hậu nghiệm trong quá trình nghiên cứu. Do đã từng được tiếp xúc trong các thí nghiệm trước, tập này không được xem là holdout hoàn toàn độc lập.)*
 
 ### 4.3. Thực nghiệm mở rộng: Pre-trained Twitter-RoBERTa (without project-specific fine-tuning)
 - **Cấu hình:** [`cardiffnlp/twitter-roberta-base-sentiment-latest`](https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest) chạy trên môi trường `.venv_dl` (`Python 3.12`, `PyTorch 2.15.0+cpu`, 16 luồng CPU, không cần GPU; kiểm tra tài nguyên pilot `1.000` mẫu hết `65,99s`, RAM đỉnh `~1,1–1,3 GB`). Ánh xạ từ `id2label={0: 'negative', 1: 'neutral', 2: 'positive'}`: `Negative → 1`, `Neutral/Positive → 0`. (Ghi chú lịch sử Tập C `359` câu tiền xử lý sẵn: LR `F1 = 0,5627`, RoBERTa `F1 = 0,8731`.)
 
-| Giai đoạn (miền chính) | n | Ngưỡng | F1 | Precision | Recall | AP (PR-AUC) | ROC-AUC | Thời gian (s) |
+| Giai đoạn (miền chính) | n | Ngưỡng | F1 | Precision | Recall | Average Precision (AP) | ROC-AUC | Thời gian (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Validation đầy đủ** | 29.356 | 0,4790 | **0,4935** | 0,3844 | 0,6892 | 0,4538 | 0,7521 | 1.691,80 |
 | **Test đầy đủ** | 29.370 | 0,4790 | **0,4937** | 0,3854 | 0,6867 | 0,4544 | 0,7538 | 1.470,37 |
@@ -89,9 +89,9 @@ Thử nghiệm trên cấu hình cố định **`Logistic Regression L1, C = 1.0
 - Trên Test (`29.370` mẫu, ngưỡng Validation `0,4790`), ma trận nhầm lẫn của RoBERTa là `[[15822, 7081], [2026, 4441]]`.
 
 ### 4.4. Thực nghiệm mở rộng trên bộ Sentiment140 đầy đủ (498 vs 359 mẫu & phân tích 3 lớp)
-Khôi phục `testdata.manual.2009.06.14.csv` từ Stanford (`498` mẫu gốc, `0` trùng lặp và `0` rò rỉ `token_key`/`near_sig` với bộ chính `195.898` dòng) xác nhận `sentiment140_test.csv` (`359` mẫu) là **tập con của Tập A (`498` mẫu) sau khi loại bỏ `139` mẫu `Neutral (2)`**, không phải một tập kiểm thử độc lập. Đánh giá trực tiếp trên câu thô gốc (khóa ngưỡng Validation `LR = 0,3631`, `RoBERTa = 0,4790`):
+Khôi phục `testdata.manual.2009.06.14.csv` từ Stanford (`498` mẫu gốc, `0` trùng lặp và `0` rò rỉ `token_key`/`near_sig` với bộ chính `195.898` dòng) cho thấy Tập B là `359` câu thô được lọc từ `498` câu của Tập A (sau khi loại bỏ `139` mẫu `Neutral (2)`); còn `sentiment140_test.csv` là Tập C đã qua tiền xử lý, tương ứng về nhãn với Tập B nhưng không hoàn toàn giống văn bản thô. Đánh giá trực tiếp trên câu thô gốc (khóa ngưỡng Validation `LR = 0,3631`, `RoBERTa = 0,4790`):
 
-| Mô hình | Tập dữ liệu | N | Precision | Recall | F1 | AP (PR-AUC) |
+| Mô hình | Tập dữ liệu | N | Precision | Recall | F1 | Average Precision (AP) |
 |---|---|---:|---:|---:|---:|---:|
 | Logistic Regression (Baseline) | Tập A (498 đầy đủ) | 498 | 0,7732 | 0,4237 | 0,5474 | 0,6659 |
 | **Pre-trained Twitter-RoBERTa** | Tập A (498 đầy đủ) | 498 | **0,9408** | **0,8079** | **0,8693** | **0,9437** |
@@ -119,7 +119,7 @@ Khôi phục `testdata.manual.2009.06.14.csv` từ Stanford (`498` mẫu gốc, 
 
 ## 6. KẾT LUẬN VÀ GIỚI HẠN NGHIÊN CỨU
 
-1. **Kết luận chính:** `Logistic Regression (L1, C=2.0, TF-IDF word+char 40.000 chiều)` là mô hình phù hợp nhất để triển khai cho bài toán chính (`Val F1 = 0,9185`, `Test F1 = 0,9164`, `AP (PR-AUC) = 0,9554`).
+1. **Kết luận chính:** `Logistic Regression (L1, C=2.0, TF-IDF word+char 40.000 chiều)` là mô hình phù hợp nhất để triển khai cho bài toán chính (`Val F1 = 0,9185`, `Test F1 = 0,9164`, `Average Precision (AP) = 0,9554`).
 2. **Giới hạn nghiên cứu:** (a) Nhãn Twitter/Reddit là nhãn proxy từ điển; (b) `sentiment140_train.csv` dùng nhãn emoticon, còn `sentiment140_test_full.csv` (`498` mẫu) là tập tweet thực tế do tác giả Sentiment140 gán nhãn thủ công, đáp ứng phương án sử dụng bộ dữ liệu kiểm thử được đề bài cho phép nhưng `498` mẫu không đại diện cho toàn bộ tweet thực tế; (c) Tập `Test` không phải holdout hoàn toàn độc lập; (d) RF và MLP tinh chỉnh với ngân sách nhỏ hơn LR/SVM/NB; (e) Công cụ từ điển Kaggle và điều khoản giấy phép gốc chưa được xác minh đầy đủ.
 3. **Hướng phát triển:** Thu thập thêm tập tweet mới và gán nhãn độc lập bởi nhiều người; fine-tune Transformer trên dữ liệu đề tài; thử nghiệm BiLSTM khi có lý do khoa học; tạo tập holdout mới; đánh giá domain adaptation và hiệu chỉnh xác suất (`calibration`).
 
