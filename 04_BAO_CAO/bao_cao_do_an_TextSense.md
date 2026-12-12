@@ -48,7 +48,7 @@ Thử nghiệm trên cấu hình cố định **`Logistic Regression L1, C = 1.0
 | Không cân bằng (ngưỡng 0,5) | 137.172 | 0,5000 | 0,8907 | **0,9266** | 0,8574 | 0,9498 |
 | Random Undersampling (1:1) | 60.384 | 0,5550 | 0,8889 | 0,8496 | 0,9320 | 0,9288 |
 
-**Kết luận:** Giữ phân bố tự nhiên (`class_weight=None`) kết hợp **tối ưu ngưỡng trên Validation** đạt `F1 = 0,9126` cao nhất (thời gian chạy `5,65s`), trong khi Random Undersampling có thời gian chạy nhanh nhất (`2,62s`) nhưng `F1` thấp hơn (`0,8889`). Random Oversampling có Average Precision (`AP`) nhỉnh hơn chút (`0,9501`) nhưng tốn gấp đôi thời gian (`11,82s`) và phát sinh bản sao.
+**Kết luận:** Phân biệt rõ tối ưu ngưỡng phân loại (`class_weight=None`, giữ phân bố mẫu tự nhiên, đạt `F1 = 0,9126`, `5,65s`), thay đổi trọng số hàm mất mát (`class_weight balanced`, `0,9105`, `8,99s`) và lấy mẫu lại (`Random Undersampling` nhanh nhất `2,62s` nhưng `F1 = 0,8889`; `Random Oversampling` có `AP = 0,9501` nhưng tốn `11,82s` và phát sinh bản sao).
 
 ---
 
