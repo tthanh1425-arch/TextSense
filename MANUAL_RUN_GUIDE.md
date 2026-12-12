@@ -20,7 +20,7 @@ pip install -r requirements.txt
 
 ## 2. Chạy nghiệm thu `01_TRAIN_MODEL/TextSense_Notebook_REVISED.ipynb`
 
-Mở `01_TRAIN_MODEL/TextSense_Notebook_REVISED.ipynb` trong Jupyter / VS Code và chọn **Restart & Run All** (khuyến nghị đặt `TEXTSENSE_USE_SQL=0` nếu máy không cài SQL Server):
+Mở `01_TRAIN_MODEL/TextSense_Notebook_FINAL.ipynb` trong Jupyter / VS Code và chọn **Restart & Run All** (khuyến nghị đặt `TEXTSENSE_USE_SQL=0` nếu máy không cài SQL Server):
 
 ```powershell
 $env:TEXTSENSE_USE_SQL = "0"

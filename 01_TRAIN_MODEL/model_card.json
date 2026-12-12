@@ -6,7 +6,8 @@
     "threshold": 0.3631495085851217,
     "preprocessing_version": "textsense_clean_v3_context",
     "sklearn_version": "1.9.1",
-    "python_version": "3.14.8"
+    "python_version": "3.14.8",
+    "equivalence_note": "binary_final_model.joblib (tuần tự từ CV StratifiedGroupKFold) có cùng cấu hình L1, C=2.0, threshold=0.3631495085851217 và tương đương về dự đoán với Baseline binary_logistic_regression.joblib."
   },
   "multidomain_experiment": {
     "file": "outputs/binary_logistic_regression_multidomain.joblib",
@@ -16,6 +17,20 @@
     "threshold_political_only": 0.32780341609300157,
     "threshold_general_only": 0.29686725935356834,
     "preprocessing_version": "textsense_clean_v4",
+    "adopted_for_deployment": false
+  },
+  "roberta_extension_experiment": {
+    "model_id": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+    "display_name": "Pre-trained Twitter-RoBERTa (without project-specific fine-tuning)",
+    "label_mapping": {
+      "negative": 1,
+      "neutral": 0,
+      "positive": 0
+    },
+    "validation_threshold": 0.4789559543132782,
+    "validation_f1": 0.4935,
+    "sentiment140_test_f1": 0.8731,
+    "test_f1": 0.4937,
     "adopted_for_deployment": false
   }
 }

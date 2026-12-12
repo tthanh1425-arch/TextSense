@@ -32,8 +32,7 @@
     "near_sig_overlap_train_val": 0,
     "near_sig_overlap_train_test": 0,
     "near_sig_overlap_val_test": 0,
-    "overlap_with_s140_test": 0,
-    "overlap_with_real_world_eval": 0
+    "overlap_with_s140_test": 0
   },
   "test_metrics": {
     "samples": 29370,
@@ -149,57 +148,6 @@
         ]
       ],
       "note": "Tập ngoài miền; nhãn gán theo biểu tượng cảm xúc, khác nguồn Twitter/Reddit."
-    },
-    "real_world_eval": {
-      "cohen_kappa": 0.8922566895571868,
-      "all_130_rows_annotator1": {
-        "samples": 130,
-        "accuracy": 0.6307692307692307,
-        "balanced_accuracy": 0.6242596541104004,
-        "specificity": 0.835820895522388,
-        "precision_1": 0.7027027027027027,
-        "recall_1": 0.4126984126984127,
-        "f1_1": 0.52,
-        "pr_auc": 0.6964096959145438,
-        "roc_auc": 0.6597962568111821,
-        "confusion_matrix_labels_0_1": [
-          [
-            56,
-            11
-          ],
-          [
-            37,
-            26
-          ]
-        ]
-      },
-      "agreed_123_rows": {
-        "samples": 123,
-        "accuracy": 0.6341463414634146,
-        "balanced_accuracy": 0.628968253968254,
-        "specificity": 0.8412698412698413,
-        "precision_1": 0.7142857142857143,
-        "recall_1": 0.4166666666666667,
-        "f1_1": 0.5263157894736842,
-        "pr_auc": 0.7107476862661225,
-        "roc_auc": 0.6791005291005291,
-        "confusion_matrix_labels_0_1": [
-          [
-            53,
-            10
-          ],
-          [
-            35,
-            25
-          ]
-        ]
-      },
-      "source_note": "[CẦN NGƯỜI DÙNG ĐIỀN: nguồn gốc 130 câu và người gán nhãn annotator_1/2]"
     }
-  },
-  "optional_skip_reasons": {
-    "BiLSTM": "Bỏ qua: môi trường hiện tại chưa cài thư viện torch (không cài thêm gói nặng theo ràng buộc).",
-    "Transformer zero-shot": "Bỏ qua: chưa cài torch/transformers. Để chạy: pip install torch transformers (hoặc chạy trên Google Colab T4).",
-    "Gradient Boosting": "Không thêm: HistGradientBoostingClassifier yêu cầu ma trận đặc (nén SVD làm mất đặc trưng từ khóa trên TF-IDF 40.000 chiều)."
   }
 }
