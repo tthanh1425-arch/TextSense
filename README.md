@@ -12,7 +12,7 @@
 - **Mã nguồn & tài nguyên phụ trợ:** `01_TRAIN_MODEL/preprocessing.py`, `01_TRAIN_MODEL/model_card.json`, `01_TRAIN_MODEL/outputs/`, `01_TRAIN_MODEL/experiments/`, `02_SQL_SERVER/textsense.sql`, `03_GIAO_DIEN/`.
 
 ## 2. Tóm tắt kết quả thực nghiệm chính
-- **Dữ liệu chính (Twitter + Reddit):** `195.898` dòng sạch (`137.172` Train / `29.356` Validation / `29.370` Test, chia theo nhóm `near_sig`, 0 rò rỉ kể cả với `sentiment140_test.csv` 359 và `sentiment140_test_full.csv` 498).
+- **Dữ liệu chính (Twitter + Reddit):** `195.898` dòng sạch (`137.172` Train / `29.356` Validation / `29.370` Test, chia theo nhóm `near_sig`, `0` trùng lặp `token_key` và `near_sig` giữa các tập cũng như với `sentiment140_test.csv` 359 và `sentiment140_test_full.csv` 498).
 - **Cân bằng dữ liệu (`Logistic Regression L1, C=1.0`):** Giữ phân bố tự nhiên + tối ưu ngưỡng Validation (`F1 = 0,9126`, `AP (PR-AUC) = 0,9498`, `5,65s`; Random Undersampling nhanh nhất `2,62s` nhưng `F1 = 0,8889`).
 - **So sánh mô hình (Validation `29.356` mẫu):**
   - `Logistic Regression (L1, C=2.0)`: **F1 = 0,9185** | AP = 0,9539 *(5-fold `StratifiedGroupKFold`)*

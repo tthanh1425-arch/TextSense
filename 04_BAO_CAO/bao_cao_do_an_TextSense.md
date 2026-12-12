@@ -25,7 +25,8 @@ Báo cáo trình bày đầy đủ bốn phần theo yêu cầu đồ án: (1) t
 ### 2.2. Làm sạch, chia tách chống rò rỉ và thống kê mô tả
 - Sau khi loại bỏ giá trị thiếu, văn bản rỗng/quá ngắn (`< 3` ký tự), nhãn mâu thuẫn trên cùng `token_key` và bản sao trùng lặp, dữ liệu sạch còn **195.898 dòng** (`22,02%` Tiêu cực, `77,98%` Không tiêu cực).
 - **Chia dữ liệu `70 / 15 / 15` theo nhóm `near_sig`:** Bảo đảm `0` trùng `token_key` và `0` trùng `near_sig` giữa `Train` (**137.172**), `Validation` (**29.356**), `Test` (**29.370**), cũng như với `sentiment140_test.csv` (`359`) và `sentiment140_test_full.csv` (`498`).
-- **Phân tích đặc trưng văn bản & SQL Server tùy chọn (`Q1–Q5`):** Toàn bộ phân tích `Q1–Q5` được thực hiện bằng `pandas`. Khi bật `USE_SQL_SERVER = True`, SQL Server đóng vai trò lưu trữ tùy chọn và chạy truy vấn `Q1` theo từng nguồn (`tong_so_mau`, `so_tieu_cuc`) để kiểm tra bổ sung (không tuyên bố đối chiếu tương đương toàn bộ `Q1–Q5` qua SQL). Phân tích unigram (`Q2a`), top 15 bigram tần suất thô (`Q2b`, chỉ phản ánh tần suất, không phải độ đặc trưng) và biến thể `smoothed log-odds + z-score` theo Monroe et al. (2008) (`Q3`, `alpha_w = 0,01*(c1+c0) + 1,0`) giúp phân biệt từ tần suất cao chung ở cả hai lớp với từ có khả năng phân biệt lớp Tiêu cực.
+- **Phân tích đặc trưng văn bản & SQL Server tùy chọn (`Q1–Q5`):** Toàn bộ phân tích `Q1–Q5` được thực hiện bằng `pandas`. Khi bật `USE_SQL_SERVER = True`, SQL Server đóng vai trò lưu trữ tùy chọn và chạy truy vấn `Q1` theo từng nguồn (`tong_so_mau`, `so_tieu_cuc`) để kiểm tra bổ sung (không tuyên bố đối chiếu tương đương toàn bộ `Q1–Q5` qua SQL).
+- **Đặc điểm chung của văn bản tiêu cực (rút trực tiếp từ `Q2a`, `Q2b`, `Q3`, `Q5`):** Ở tần suất thô (`Q2a`, `Q2b`), lớp Tiêu cực bị chi phối bởi từ chức năng và chủ đề chính trị chung (`the`, `modi`, `and`, `not`, `do not`, `narendra modi`, `can not`). Khi tách độ đặc trưng bằng `smoothed log-odds + z-score` theo Monroe et al. (2008) (`Q3`, `alpha_w = 0,01*(c1+c0) + 1,0`), các từ phân biệt rõ lớp Tiêu cực là những tính từ/động từ đánh giá tiêu cực như `poor` (`z = 53,60`), `hate` (`z = 52,52`), `fake` (`z = 45,50`), `bad` (`z = 39,31`), `wrong` (`z = 38,92`), `failed` (`z = 38,36`). Theo độ dài (`Q5`), tỷ lệ nhãn Tiêu cực tăng dần ở các bình luận dài trên cả hai nguồn: từ `8,85%` (`<= 8 từ`) lên `29,13%` (`>= 21 từ`) trên Twitter và từ `12,48%` lên `30,36%` trên Reddit.
 
 ---
 
@@ -37,13 +38,13 @@ Báo cáo trình bày đầy đủ bốn phần theo yêu cầu đồ án: (1) t
 - **Biểu diễn đặc trưng được chọn qua 5-fold CV (`Average Precision`):** `word_plus_char_wb_40k` (`word (1,2)` 20.000 chiều + `char_wb (2,5)` 20.000 chiều; `CV AP = 0,9017 ± 0,0038`), vượt trội so với `word_40k_sublinear` (`0,8837`), `word_40k_rawtf` (`0,8814`) và `word_100k_sublinear` (`0,8772`).
 
 ### 3.2. Thực nghiệm 5 phương án cân bằng dữ liệu
-Thử nghiệm trên cấu hình cố định **`Logistic Regression L1, C = 1.0`** (cân bằng hoàn toàn bên trong `Train`, đánh giá trên `Validation`; không dùng SMOTE vì nội suy trên ma trận TF-IDF thưa 40.000 chiều làm mất tính thưa và sai lệch ngữ nghĩa tần suất từ):
+Thử nghiệm trên cấu hình cố định **`Logistic Regression L1, C = 1.0`** (cân bằng hoàn toàn bên trong `Train`, đánh giá trên `Validation`; không dùng SMOTE vì chưa có thực nghiệm đánh giá nội suy tuyến tính trên ma trận TF-IDF thưa 40.000 chiều trong phạm vi đồ án):
 
 | Phương án cân bằng | Số mẫu | Ngưỡng | F1 Val | Precision | Recall | AP (PR-AUC) |
 |---|---:|---:|---:|---:|---:|---:|
 | **Không cân bằng + Tối ưu ngưỡng** | 137.172 | 0,3534 | **0,9126** | 0,8960 | 0,9299 | 0,9498 |
 | Random Oversampling (1:1) | 213.960 | 0,5708 | 0,9116 | 0,8888 | 0,9356 | **0,9501** |
-| `class_weight='balanced'` | 137.172 | 0,6287 | 0,9105 | 0,8939 | 0,9277 | 0,9475 |
+| class_weight balanced | 137.172 | 0,6287 | 0,9105 | 0,8939 | 0,9277 | 0,9475 |
 | Không cân bằng (ngưỡng 0,5) | 137.172 | 0,5000 | 0,8907 | **0,9266** | 0,8574 | 0,9498 |
 | Random Undersampling (1:1) | 60.384 | 0,5550 | 0,8889 | 0,8496 | 0,9320 | 0,9288 |
 
@@ -66,16 +67,16 @@ Thử nghiệm trên cấu hình cố định **`Logistic Regression L1, C = 1.0
 | VADER (lexicon) | — | 0,5028 | 0,4251 | 0,6154 | 0,4282 | 0,0000 |
 | Majority (all 0) | — | 0,0000 | 0,0000 | 0,0000 | 0,2205 | — |
 
-**Lưu ý: Ngưỡng `-0,1678` của `LinearSVC` là ngưỡng trên `decision_function`, không phải xác suất như `Logistic Regression`.*
+*Lưu ý: Ngưỡng `-0,1678` của `LinearSVC` là ngưỡng trên `decision_function`, không phải xác suất như `Logistic Regression`.*
 
-- **Lựa chọn mô hình triển khai:** `Logistic Regression` (`l1_ratio=1.0`, `C=2.0`, `class_weight=None`) dẫn đầu `F1 Validation` (`0,9185`), chênh lệch nhỏ với `LinearSVC L1` (`0,9176`, chênh `+0,0009`, Paired Bootstrap 95% CI trên Validation `[-0,0020; +0,0036]` chứa `0`, chưa có bằng chứng rõ về khác biệt trong mẫu Validation), nhưng có xác suất `predict_proba` trực tiếp và khớp tuyệt đối với Baseline `binary_logistic_regression.joblib` (`SHA-256: 0b0b70c5...`, `threshold = 0,3631495085851217`). Thời gian suy luận `0,0011 ms/câu` là thời gian phân loại trên ma trận TF-IDF đã có sẵn, không phải tốc độ toàn ứng dụng.
+- **Lựa chọn mô hình triển khai:** `Logistic Regression` (`l1_ratio=1.0`, `C=2.0`, `class_weight=None`) dẫn đầu `F1 Validation` (`0,9185`), chênh lệch nhỏ trong khoảng bất định ghép cặp với `LinearSVC L1` (`0,9176`, chênh `+0,0009`, Paired Bootstrap 95% CI trên Validation `[-0,0020; +0,0036]` chứa `0`), nhưng có xác suất `predict_proba` trực tiếp và khớp tuyệt đối với Baseline `binary_logistic_regression.joblib` (`SHA-256: 0b0b70c5...`, `threshold = 0,3631495085851217`). Thời gian suy luận `0,0011 ms/câu` là thời gian phân loại trên ma trận TF-IDF đã có sẵn, không phải tốc độ toàn ứng dụng.
 
 ### 4.2. Đánh giá hậu nghiệm trên Test cùng miền (29.370 mẫu)
 - **Logistic Regression (`threshold = 0,3631`):** `F1 = 0,9164`, `Precision = 0,9086`, `Recall = 0,9242`, `AP (PR-AUC) = 0,9554`, `ROC-AUC = 0,9823`, ma trận nhầm lẫn `[[22302, 601], [490, 5977]]`.
 - *(Tập Test được sử dụng để đánh giá và phân tích hậu nghiệm trong quá trình nghiên cứu. Do đã từng được tiếp xúc trong các thí nghiệm trước, tập này không được xem là holdout hoàn toàn độc lập.)*
 
 ### 4.3. Thực nghiệm mở rộng: Pre-trained Twitter-RoBERTa (without project-specific fine-tuning)
-- **Cấu hình và Pilot kiểm tra tài nguyên:** `cardiffnlp/twitter-roberta-base-sentiment-latest` chạy trực tiếp trên môi trường riêng `.venv_dl` (`Python 3.12`, `PyTorch 2.15.0+cpu`, `transformers 5.27.1`, 16 luồng CPU, không cần GPU). Pilot trên `1.000` mẫu Validation chạy hết `65,99s` với RAM đỉnh `~1,1–1,3 GB`. Ánh xạ từ `id2label={0: 'negative', 1: 'neutral', 2: 'positive'}`: `Negative → 1`, `Neutral/Positive → 0`. Trên Tập C (`359` mẫu tiền xử lý sẵn — kết quả lịch sử), LR đạt `F1 = 0,5627` và RoBERTa đạt `F1 = 0,8731`.
+- **Cấu hình:** `cardiffnlp/twitter-roberta-base-sentiment-latest` chạy trên môi trường `.venv_dl` (`Python 3.12`, `PyTorch 2.15.0+cpu`, 16 luồng CPU, không cần GPU; kiểm tra tài nguyên pilot `1.000` mẫu hết `65,99s`, RAM đỉnh `~1,1–1,3 GB`). Ánh xạ từ `id2label={0: 'negative', 1: 'neutral', 2: 'positive'}`: `Negative → 1`, `Neutral/Positive → 0`. (Ghi chú lịch sử Tập C `359` câu tiền xử lý sẵn: LR `F1 = 0,5627`, RoBERTa `F1 = 0,8731`.)
 
 | Giai đoạn (miền chính) | n | Ngưỡng | F1 | Precision | Recall | AP (PR-AUC) | ROC-AUC | Thời gian (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -98,8 +99,8 @@ Khôi phục `testdata.manual.2009.06.14.csv` từ Stanford (`498` mẫu gốc, 
 
 - **Paired Bootstrap 95% CI (`n = 1.000`, `seed = 42`, chỉ mô tả độ bất định ghép cặp trên các mẫu đang có, không suy rộng cho toàn bộ tweet thực tế):** Chênh lệch F1 quan sát (`RoBERTa − LR`) trên Tập A (498 câu thô) là **`+0,3219`** (Bootstrap 95% CI `[0,2604; 0,3889]`; F1 quan sát: LR `0,5474` `[0,4715; 0,6117]`, RoBERTa `0,8693` `[0,8267; 0,9049]`), trên Tập B (359 câu thô) là **`+0,3140`** (Bootstrap 95% CI `[0,2482; 0,3830]`; F1 quan sát: LR `0,5660` `[0,4905; 0,6327]`, RoBERTa `0,8800` `[0,8362; 0,9145]`). Không gộp Tập B (câu thô) với Tập C (359 câu tiền xử lý sẵn, lịch sử: LR `0,5627`, RoBERTa `0,8731`).
 - **Phân tích 3 lớp của RoBERTa trên 498 mẫu:** `Negative (0)` `F1 = 0,8761`, `Neutral (2)` `F1 = 0,8403` (`Recall = 87,05%`, chỉ `4/139` nhầm sang Negative), `Positive (4)` `F1 = 0,8806` (`Macro F1 = 0,8657`, `Weighted F1 = 0,8678`, `CM = [[145, 17, 15], [4, 121, 14], [5, 11, 166]]`). Không đánh giá 3 lớp bằng Logistic Regression nhị phân vì khác cấu trúc đầu ra.
-- **Diễn giải:** Không kết luận RoBERTa tốt hơn Logistic Regression. Trên bài toán chính, RoBERTa đạt thấp hơn nhiều (`0,4935` vs `0,9185`), nên giữ Logistic Regression làm mô hình triển khai. Khác biệt giữa bộ chính và Sentiment140 có thể liên quan đến cả **Domain Shift** lẫn **Label Shift / Label Semantics** (chưa tách biệt nhân quả).
-- **Tóm tắt phụ lục đa miền:** Thí nghiệm trộn `sentiment140_train.csv` (`r = 0,2`) làm Validation `political` giảm từ `0,9185` xuống `0,8659` (`-0,0526`), không đạt Quy tắc 6.4 (`adopted_for_deployment = false`); chi tiết tích hợp tại mục 3.6 trong `01_TRAIN_MODEL/TextSense_Notebook.ipynb`.
+- **Diễn giải theo từng miền:** Không kết luận chung RoBERTa tốt hơn Logistic Regression. Trên **miền chính (Twitter/Reddit chính trị)**, Logistic Regression vượt trội (`Val F1 = 0,9185` so với RoBERTa `0,4935`), nên được giữ làm mô hình triển khai. Ngược lại, trên **miền ngoài (Sentiment140 đời thường)**, RoBERTa đạt cao hơn (`0,8693` so với `0,5474` trên Tập A). Khác biệt giữa hai miền có thể liên quan đến cả **Domain Shift** lẫn **Label Shift / Label Semantics** (chưa tách biệt nhân quả).
+- **Thực nghiệm mở rộng đa miền:** Thí nghiệm trộn `sentiment140_train.csv` (`r = 0,2`) làm Validation `political` giảm từ `0,9185` xuống `0,8659` (`-0,0526`), không đạt Quy tắc 6.4 (`DEPLOY_MULTIDOMAIN = False`); chi tiết tích hợp tại mục 3.6 trong `01_TRAIN_MODEL/TextSense_Notebook.ipynb`.
 
 ---
 
@@ -115,7 +116,7 @@ Khôi phục `testdata.manual.2009.06.14.csv` từ Stanford (`498` mẫu gốc, 
 ## 6. KẾT LUẬN VÀ GIỚI HẠN NGHIÊN CỨU
 
 1. **Kết luận chính:** `Logistic Regression (L1, C=2.0, TF-IDF word+char 40.000 chiều)` là mô hình phù hợp nhất để triển khai cho bài toán chính (`Val F1 = 0,9185`, `Test F1 = 0,9164`, `AP (PR-AUC) = 0,9554`).
-2. **Giới hạn nghiên cứu:** (a) Nhãn Twitter/Reddit là nhãn proxy từ điển; (b) `sentiment140_train.csv` dùng nhãn emoticon, còn `sentiment140_test_full.csv` (498 mẫu) do tác giả Sentiment140 gán nhãn thủ công nhưng không phải dữ liệu do nhóm tự thu thập; (c) Chưa có tập tweet thực tế do nhóm tự thu thập và con người gán nhãn độc lập (dữ liệu AI tạo trước đây đã bị loại bỏ hoàn toàn); (d) Tập `Test` không phải holdout hoàn toàn độc lập; (e) RF và MLP tinh chỉnh với ngân sách nhỏ hơn LR/SVM/NB; (f) Công cụ từ điển Kaggle và điều khoản giấy phép gốc chưa được xác minh đầy đủ.
+2. **Giới hạn nghiên cứu:** (a) Nhãn Twitter/Reddit là nhãn proxy từ điển; (b) `sentiment140_train.csv` dùng nhãn emoticon, còn `sentiment140_test_full.csv` (498 mẫu) do tác giả Sentiment140 gán nhãn thủ công nhưng không phải dữ liệu do nhóm tự thu thập; (c) Chưa có tập tweet thực tế do nhóm tự thu thập và con người gán nhãn độc lập; (d) Tập `Test` không phải holdout hoàn toàn độc lập; (e) RF và MLP tinh chỉnh với ngân sách nhỏ hơn LR/SVM/NB; (f) Công cụ từ điển Kaggle và điều khoản giấy phép gốc chưa được xác minh đầy đủ.
 3. **Hướng phát triển:** Fine-tune Transformer trên dữ liệu đề tài, thử nghiệm BiLSTM khi có lý do khoa học, thu thập tweet thực tế có nhãn người độc lập, tạo tập holdout mới, đánh giá domain adaptation và hiệu chỉnh xác suất.
 
 ---
