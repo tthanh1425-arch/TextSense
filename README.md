@@ -1,21 +1,15 @@
 # TEXTSENSE — Gắn nhãn các đoạn tweet có nội dung tiêu cực
 
 **Bài toán:** Binary Sentiment Classification (`1` = **Tiêu cực**, `0` = **Không tiêu cực**).  
-**Mô hình triển khai chính:** `Logistic Regression (L1, C=2.0, TF-IDF word+char 40.000 chiều)` — `01_TRAIN_MODEL/outputs/binary_logistic_regression.joblib`  
+**Mô hình triển khai chính:** `Logistic Regression (L1, C=2.0, TF-IDF word+char_wb 40.000 chiều)` — `01_TRAIN_MODEL/outputs/binary_logistic_regression.joblib`  
 **Threshold:** `0.3631495085851217` | **SHA-256:** `0b0b70c543b19e5fb560e24cac4267321992c042fc9d2aa3864f9cfcbb325b8a`
 
 ---
 
-## 1. Cấu trúc thư mục chính
-- `01_TRAIN_MODEL/TextSense_Notebook_SUBMISSION_FINAL.ipynb`: Notebook nộp chính thức theo đủ 4 câu của đề bài.
-- `01_TRAIN_MODEL/TextSense_Appendix_Exploratory_Experiments.ipynb`: Phụ lục thí nghiệm thăm dò đa miền (Sentiment140).
-- `01_TRAIN_MODEL/preprocessing.py`: Chuẩn hóa văn bản `textsense_clean_v4` (dùng cho nhánh đa miền).
-- `01_TRAIN_MODEL/outputs/`: Mô hình triển khai khóa, bảng kết quả (`binary_model_comparison.csv`, `binary_balancing_comparison.csv`, `binary_metrics.json`) và biểu đồ.
-- `01_TRAIN_MODEL/experiments/roberta/`: Kết quả thực nghiệm mở rộng `Pre-trained Twitter-RoBERTa (without project-specific fine-tuning)` trên PyTorch CPU ([ROBERTA_REPORT.md](01_TRAIN_MODEL/experiments/roberta/ROBERTA_REPORT.md)).
-- `02_DATA/README_DATA.md`: Mô tả dữ liệu và điều kiện sử dụng.
-- `03_GIAO_DIEN/`: Ứng dụng web (`serve_textsense.py`, `predict.py`, `database.py`, `web/`, `tests/test_web_sentiment.py`).
-- `04_BAO_CAO/`: Báo cáo đồ án ([bao_cao_do_an_TextSense_FINAL.md](04_BAO_CAO/bao_cao_do_an_TextSense_FINAL.md) và [bao_cao_do_an_TextSense_FINAL.docx](04_BAO_CAO/bao_cao_do_an_TextSense_FINAL.docx)).
-- `docs/`: [DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md), [MODEL_CARD.md](docs/MODEL_CARD.md), [LIMITATIONS.md](docs/LIMITATIONS.md), [DEFENSE_QA.md](docs/DEFENSE_QA.md).
+## 1. Tài liệu chính thức trong gói nộp
+- **Notebook duy nhất:** [01_TRAIN_MODEL/TextSense_Notebook.ipynb](01_TRAIN_MODEL/TextSense_Notebook.ipynb) (đầy đủ 4 câu, tích hợp dữ liệu, cân bằng, 5 mô hình + 2 mốc, RoBERTa, Sentiment140, thí nghiệm đa miền, kiểm thử ứng dụng và 2 ảnh giao diện thực tế).
+- **Báo cáo Word duy nhất:** [04_BAO_CAO/bao_cao_do_an_TextSense.docx](04_BAO_CAO/bao_cao_do_an_TextSense.docx) (khổ A4, đồng bộ với [bao_cao_do_an_TextSense.md](04_BAO_CAO/bao_cao_do_an_TextSense.md)).
+- **Mã nguồn & tài nguyên phụ trợ:** `01_TRAIN_MODEL/preprocessing.py`, `01_TRAIN_MODEL/model_card.json`, `01_TRAIN_MODEL/outputs/`, `01_TRAIN_MODEL/experiments/`, `02_SQL_SERVER/textsense.sql`, `03_GIAO_DIEN/`.
 
 ## 2. Tóm tắt kết quả thực nghiệm chính
 - **Dữ liệu chính (Twitter + Reddit):** `195.898` dòng sạch (`137.172` Train / `29.356` Validation / `29.370` Test, chia theo nhóm `near_sig`, 0 rò rỉ kể cả với `sentiment140_test.csv` 359 và `sentiment140_test_full.csv` 498).
