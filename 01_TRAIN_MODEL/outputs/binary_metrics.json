@@ -1,8 +1,11 @@
 {
   "task": "binary",
-  "selected_model": "Logistic Regression",
-  "selection_note": "Đứng đầu về điểm số (F1 = 0.9185), hòa thống kê với Linear SVM (LinearSVC) (chênh F1 = +0.0009, 95% CI [-0.0020; +0.0036]).",
+  "candidate_model": "Logistic Regression",
+  "deployed_model": "Logistic Regression",
+  "deployed_model_file": "binary_logistic_regression.joblib",
+  "selection_note": "Chênh lệch F1 Validation giữa Logistic Regression (0.9185) và Linear SVM (LinearSVC) (0.9176) là +0.0009, Bootstrap ghép cặp 95% CI [-0.0020; +0.0036] chứa 0 (chưa có bằng chứng rõ về khác biệt trên mẫu Validation). Dù Linear SVM (LinearSVC) có F1 CV = 0.9020 ± 0.0021 và AP = 0.9545, Logistic Regression (F1 CV = 0.8950 ± 0.0033, AP = 0.9539, Train = 364.51s vs 684.97s) được chọn vì cung cấp predict_proba trực tiếp.",
   "tfidf_config": "word_plus_char_wb_40k",
+  "preprocessing_version": "textsense_clean_v3_context",
   "threshold": 0.3631495085851217,
   "score_type": "predict_proba",
   "best_params": {
@@ -32,7 +35,22 @@
     "near_sig_overlap_train_val": 0,
     "near_sig_overlap_train_test": 0,
     "near_sig_overlap_val_test": 0,
-    "overlap_with_s140_test": 0
+    "overlap_with_s140_test": 0,
+    "near_sig_overlap_with_s140_test": 0,
+    "overlap_with_s140_498": 0,
+    "near_sig_overlap_with_s140_498": 0
+  },
+  "leakage_status": {
+    "token_overlap_train_val": "PASS",
+    "token_overlap_train_test": "PASS",
+    "token_overlap_val_test": "PASS",
+    "near_sig_overlap_train_val": "PASS",
+    "near_sig_overlap_train_test": "PASS",
+    "near_sig_overlap_val_test": "PASS",
+    "overlap_with_s140_test": "PASS",
+    "near_sig_overlap_with_s140_test": "PASS",
+    "overlap_with_s140_498": "PASS",
+    "near_sig_overlap_with_s140_498": "PASS"
   },
   "test_metrics": {
     "samples": 29370,
@@ -147,7 +165,7 @@
           74
         ]
       ],
-      "note": "Tập ngoài miền; nhãn gán theo biểu tượng cảm xúc, khác nguồn Twitter/Reddit."
+      "note": "Tập con 359 mẫu không có Neutral của bộ Sentiment140 498 mẫu được tác giả gán nhãn thủ công; văn bản đã qua tiền xử lý trước, không phải dữ liệu do nhóm tự thu thập."
     }
   }
 }

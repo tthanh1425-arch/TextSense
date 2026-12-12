@@ -1,0 +1,6 @@
+﻿Lớp / Trung bình,Precision,Recall,F1,Support
+Negative (0),0.9416,0.8192,0.8761,177
+Neutral (2),0.8121,0.8705,0.8403,139
+Positive (4),0.8513,0.9121,0.8806,182
+macro avg,0.8683,0.8673,0.8657,498
+weighted avg,0.8724,0.8675,0.8678,498

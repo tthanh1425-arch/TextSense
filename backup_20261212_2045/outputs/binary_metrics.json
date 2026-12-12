@@ -1,0 +1,153 @@
+{
+  "task": "binary",
+  "selected_model": "Logistic Regression",
+  "selection_note": "Đứng đầu về điểm số (F1 = 0.9185), hòa thống kê với Linear SVM (LinearSVC) (chênh F1 = +0.0009, 95% CI [-0.0020; +0.0036]).",
+  "tfidf_config": "word_plus_char_wb_40k",
+  "threshold": 0.3631495085851217,
+  "score_type": "predict_proba",
+  "best_params": {
+    "l1_ratio": 1.0,
+    "C": 2.0,
+    "class_weight": null
+  },
+  "random_seed": 42,
+  "python_version": "3.14.8",
+  "sklearn_version": "1.9.1",
+  "created_utc": "2026-12-11T07:19:51.228324+00:00",
+  "model_file_sha256": "0b0b70c543b19e5fb560e24cac4267321992c042fc9d2aa3864f9cfcbb325b8a",
+  "split_rows": {
+    "train": 137172,
+    "validation": 29356,
+    "test": 29370
+  },
+  "split_file_sha256": {
+    "train": "e64e706f7258e8478bd65cbeb2c29e68da33bb2f751b965d28373952566c26a5",
+    "validation": "1ba7cd9a8eed4eb6b3d3d244de238e398f1233aa122166019fe317c5cc202954",
+    "test": "d588ada153d4f04bb978e1e5f6f5189517d37c8aee55cd3bb02234c4fe52e504"
+  },
+  "leakage_report": {
+    "token_overlap_train_val": 0,
+    "token_overlap_train_test": 0,
+    "token_overlap_val_test": 0,
+    "near_sig_overlap_train_val": 0,
+    "near_sig_overlap_train_test": 0,
+    "near_sig_overlap_val_test": 0,
+    "overlap_with_s140_test": 0
+  },
+  "test_metrics": {
+    "samples": 29370,
+    "accuracy": 0.9628532516172965,
+    "balanced_accuracy": 0.9489948029858494,
+    "specificity": 0.9737588962144698,
+    "precision_1": 0.9086348434174522,
+    "recall_1": 0.924230709757229,
+    "f1_1": 0.9163664239172097,
+    "pr_auc": 0.9554137511091824,
+    "roc_auc": 0.9823085036542297,
+    "confusion_matrix_labels_0_1": [
+      [
+        22302,
+        601
+      ],
+      [
+        490,
+        5977
+      ]
+    ]
+  },
+  "test_bootstrap_95pct_ci": {
+    "f1_1": {
+      "mean": 0.9164684581571748,
+      "ci_low": 0.9116287532483347,
+      "ci_high": 0.9211324297628275
+    },
+    "precision_1": {
+      "mean": 0.9086899804367804,
+      "ci_low": 0.9020481953324396,
+      "ci_high": 0.9157566781127083
+    },
+    "recall_1": {
+      "mean": 0.9243935507328287,
+      "ci_low": 0.9181410717162969,
+      "ci_high": 0.9304536340497738
+    },
+    "pr_auc": {
+      "mean": 0.955502910168751,
+      "ci_low": 0.9507974258325549,
+      "ci_high": 0.9596155090719183
+    },
+    "roc_auc": {
+      "mean": 0.982352701941326,
+      "ci_low": 0.9804287736632931,
+      "ci_high": 0.9841997096998086
+    }
+  },
+  "by_source": {
+    "Reddit_Data.csv": {
+      "samples": 5460,
+      "accuracy": 0.9514652014652014,
+      "balanced_accuracy": 0.9425661787605107,
+      "specificity": 0.9588165680473373,
+      "precision_1": 0.8679817905918058,
+      "recall_1": 0.9263157894736842,
+      "f1_1": 0.8962005483744614,
+      "pr_auc": 0.9463580972920425,
+      "roc_auc": 0.9764789305991423,
+      "confusion_matrix_labels_0_1": [
+        [
+          4051,
+          174
+        ],
+        [
+          91,
+          1144
+        ]
+      ]
+    },
+    "Twitter_Data.csv": {
+      "samples": 23910,
+      "accuracy": 0.9654537850271853,
+      "balanced_accuracy": 0.9504387060379134,
+      "specificity": 0.9771388799657351,
+      "precision_1": 0.9188212927756654,
+      "recall_1": 0.9237385321100917,
+      "f1_1": 0.9212733511246665,
+      "pr_auc": 0.9590034167173647,
+      "roc_auc": 0.9838437602432075,
+      "confusion_matrix_labels_0_1": [
+        [
+          18251,
+          427
+        ],
+        [
+          399,
+          4833
+        ]
+      ]
+    }
+  },
+  "external_eval": {
+    "sentiment140_test": {
+      "samples": 359,
+      "accuracy": 0.6796657381615598,
+      "balanced_accuracy": 0.6760725150555659,
+      "specificity": 0.9340659340659341,
+      "precision_1": 0.8604651162790697,
+      "recall_1": 0.4180790960451977,
+      "f1_1": 0.5627376425855514,
+      "pr_auc": 0.8085383583918242,
+      "roc_auc": 0.8083131557707828,
+      "confusion_matrix_labels_0_1": [
+        [
+          170,
+          12
+        ],
+        [
+          103,
+          74
+        ]
+      ],
+      "note": "Tập ngoài miền; nhãn gán theo biểu tượng cảm xúc, khác nguồn Twitter/Reddit."
+    }
+  }
+}

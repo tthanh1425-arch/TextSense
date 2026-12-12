@@ -25,12 +25,41 @@
 - **Phạm vi mô hình:** `Logistic Regression` đạt hiệu năng cao trên miền bình luận chính trị Twitter/Reddit (`Val F1 = 0,9185`), nhưng suy giảm ngoài miền trên `Sentiment140 Tập A` (`F1 = 0,5474`), do đó không khẳng định nhận diện chính xác mọi văn bản tiêu cực ngoài miền.
 - **Đánh giá hậu nghiệm trên Test (`29.370` mẫu):** `F1 = 0,9164`, `Precision = 0,9086`, `Recall = 0,9242`, `AP (PR-AUC) = 0,9554`, `CM = [[22302, 601], [490, 5977]]`.
 
-## 3. Chạy kiểm thử & khởi động ứng dụng cục bộ
+## 3. Môi trường, chạy lại notebook & khởi động ứng dụng
+Môi trường tham chiếu: `Python 3.14.8`, `scikit-learn 1.9.1` (khuyến nghị tạo môi trường ảo riêng; không cần SQL Server khi đặt `TEXTSENSE_USE_SQL=0`).
+
+### Windows (PowerShell — đã kiểm thử với `.venv-1`)
 ```powershell
-# 1. Chạy kiểm thử đơn vị và HTTP E2E
+$env:TEXTSENSE_USE_SQL = "0"
+
+# 1. Chạy lại toàn bộ notebook (Restart & Run All)
+.\.venv-1\Scripts\python.exe -m jupyter nbconvert --to notebook --execute --inplace 01_TRAIN_MODEL/TextSense_Notebook.ipynb
+
+# 2. Chạy kiểm thử đơn vị và HTTP toàn trình
 .\.venv-1\Scripts\python.exe 03_GIAO_DIEN/tests/test_web_sentiment.py
 
-# 2. Khởi động giao diện web cục bộ (không bắt buộc SQL Server)
+# 3. Khởi động giao diện web cục bộ (mở http://127.0.0.1:8502)
 .\.venv-1\Scripts\python.exe 03_GIAO_DIEN/serve_textsense.py
 ```
-Mở trình duyệt tại `http://127.0.0.1:8502`.
+
+### Linux / macOS *(chưa kiểm thử trên máy Linux/macOS)*
+```bash
+export TEXTSENSE_USE_SQL=0
+python3 -m venv .venv && source .venv/bin/activate
+pip install scikit-learn==1.9.1 pandas numpy matplotlib vaderSentiment joblib openpyxl jupyter
+
+# Chạy lại notebook và kiểm thử web (chưa kiểm thử)
+python -m jupyter nbconvert --to notebook --execute --inplace 01_TRAIN_MODEL/TextSense_Notebook.ipynb
+python 03_GIAO_DIEN/tests/test_web_sentiment.py
+python 03_GIAO_DIEN/serve_textsense.py
+```
+
+### Google Colab *(chưa kiểm thử trên Colab)*
+```python
+# Trong ô đầu tiên của Colab (chưa kiểm thử):
+import os
+os.environ["TEXTSENSE_USE_SQL"] = "0"
+# Cài đặt thư viện nếu thiếu:
+# !pip install -q scikit-learn==1.9.1 vaderSentiment openpyxl
+# Tải thư mục dự án lên Colab hoặc mount Google Drive, cd vào thư mục gốc repo rồi chạy lần lượt các ô trong 01_TRAIN_MODEL/TextSense_Notebook.ipynb.
+```

@@ -1,0 +1,29 @@
+{
+  "source_url": "https://cs.stanford.edu/people/alecmgo/trainingandtestdata.zip",
+  "original_file": "testdata.manual.2009.06.14.csv",
+  "raw_rows_498": 498,
+  "raw_rows_359": 359,
+  "missing_rows": 139,
+  "missing_rows_all_neutral_2": true,
+  "exact_359_text_match": false,
+  "exact_359_label_match": true,
+  "label_counts_498": {
+    "0": 177,
+    "2": 139,
+    "4": 182
+  },
+  "binary_counts_498": {
+    "0": 321,
+    "1": 177
+  },
+  "duplicates_raw_text": 0,
+  "duplicates_normalized_tok_key": 0,
+  "conflicting_labels_on_tok_key": 0,
+  "overlap_tok_key_with_main_195898": 0,
+  "overlap_near_sig_with_main_195898": 0,
+  "label_nature": "Manually labeled by Sentiment140 creators (Go, Bhayani, Huang, 2009), unlike the 1.6M emoticon-labeled training set.",
+  "normalized_359_row_matches": "358/359 (1 row differs only in possessive 's attached to @mention)",
+  "s140_train_rows_present": 1523975,
+  "s140_train_rows_original": 1600000,
+  "s140_train_diff_unverified_reason": 76025
+}

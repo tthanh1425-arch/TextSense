@@ -1,0 +1,17 @@
+{
+  "task": "binary",
+  "selected_model": "Logistic Regression",
+  "seed": 42,
+  "source_file_sha256": {
+    "Twitter_Data.csv": "5a7af1ec5fc749ec8e5ea13c574aeb5c06254aa1c081e3421868079d5356b3f4",
+    "Reddit_Data.csv": "441cae031c856b9239091b00c683dd13d8624d09e973a91f010e3cc432455370"
+  },
+  "canonical_dataset_sha256": "51dcf66499de3d22d86b19048f71f41753347fb2f34a12753a74eb7600d74834",
+  "split_file_sha256": {
+    "train": "e64e706f7258e8478bd65cbeb2c29e68da33bb2f751b965d28373952566c26a5",
+    "validation": "1ba7cd9a8eed4eb6b3d3d244de238e398f1233aa122166019fe317c5cc202954",
+    "test": "d588ada153d4f04bb978e1e5f6f5189517d37c8aee55cd3bb02234c4fe52e504"
+  },
+  "model_file_sha256": "0b0b70c543b19e5fb560e24cac4267321992c042fc9d2aa3864f9cfcbb325b8a",
+  "metrics_file_sha256": "a2f98be727ba53713b520d700e5e30749074ba683838b003edbd076cc77fd58d"
+}

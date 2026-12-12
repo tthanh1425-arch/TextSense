@@ -1,6 +1,7 @@
 {
   "task": "binary",
-  "selected_model": "Logistic Regression",
+  "deployed_model": "Logistic Regression",
+  "deployed_model_file": "binary_logistic_regression.joblib",
   "seed": 42,
   "source_file_sha256": {
     "Twitter_Data.csv": "5a7af1ec5fc749ec8e5ea13c574aeb5c06254aa1c081e3421868079d5356b3f4",
@@ -13,5 +14,5 @@
     "test": "d588ada153d4f04bb978e1e5f6f5189517d37c8aee55cd3bb02234c4fe52e504"
   },
   "model_file_sha256": "0b0b70c543b19e5fb560e24cac4267321992c042fc9d2aa3864f9cfcbb325b8a",
-  "metrics_file_sha256": "a2f98be727ba53713b520d700e5e30749074ba683838b003edbd076cc77fd58d"
+  "metrics_file_sha256": "9da06be8e025e1a519242a9aed16d4eb46453845cae427355b68ebefa7c52285"
 }
