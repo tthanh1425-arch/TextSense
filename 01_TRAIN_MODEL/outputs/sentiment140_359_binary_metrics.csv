@@ -1,0 +1,3 @@
+﻿Mô hình,Tập dữ liệu,N,Accuracy,Precision,Recall,F1,Macro F1,Weighted F1,PR-AUC,ROC-AUC,Threshold,"Confusion Matrix [[TN,FP],[FN,TP]]"
+Logistic Regression (Baseline),Tập B: 359 mẫu (không Neutral),359,0.6797,0.8523,0.4237,0.566,0.6561,0.6573,0.812,0.8129,0.3631,"[[169, 13], [102, 75]]"
+Pre-trained Twitter-RoBERTa,Tập B: 359 mẫu (không Neutral),359,0.8914,0.9662,0.8079,0.88,0.8904,0.8905,0.971,0.9741,0.479,"[[177, 5], [34, 143]]"

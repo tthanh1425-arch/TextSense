@@ -42,3 +42,14 @@
 ### 5. `requirements.txt`
 - Bổ sung `matplotlib==3.11.2` và ghi chú `pyodbc==5.5.0` tùy chọn theo đúng môi trường `.venv-1` (Python `3.14.8`).
 - **Ảnh hưởng đến mô hình khóa:** **Không**.
+
+---
+
+### 6. `01_TRAIN_MODEL/TextSense_Notebook_FINAL_v2.ipynb` (tạo từ `TextSense_Notebook_FINAL.ipynb`, giữ nguyên bản cũ)
+- **Cell 0 & 39:** Thay tuyên bố `"Mở Test duy nhất 1 lần"` bằng mô tả đúng rằng Test dùng để đánh giá/phân tích hậu nghiệm và không phải holdout hoàn toàn độc lập.
+- **Cell 4 & 22:** Xóa lặp tên `sentiment140_test.csv`.
+- **Cell 23:** Xóa 2 dòng `_r` thừa chưa định nghĩa; bổ sung `near_sig_overlap_with_s140_test` và đặt `assert` sau toàn bộ phép kiểm tra.
+- **Cell 30 & 42:** Tách bạch rõ nhóm 5-fold `StratifiedGroupKFold` CV (`LR, LinearSVC, NB`) vs nhóm `Validation grid` (`RF 3 cấu hình`, `MLP 3 cấu hình, max_iter=25`); sửa ghi chú phần cứng (RoBERTa đã chạy trên PyTorch CPU 16 luồng, GPU chỉ tăng tốc); cập nhật mục `Hướng phát triển`.
+- **Cell 46 (RoBERTa):** Đổi khóa đọc từ `sentiment140_test_opt_thr` sang `sentiment140_test_locked_val_thr` (ngưỡng Validation `0,4790`).
+- **Cell 49, 53, 54 (Đa miền):** Sửa Quy tắc 6.4 dùng 100% Validation (`old_va_pol_f1 = 0,9185` vs `new_va_pol_f1 = 0,8659`, `rule_64_b = False`), chuyển Cell 6.5 sang đánh giá hậu nghiệm (post-hoc).
+- **Ảnh hưởng đến mô hình khóa:** **Không** (`0b0b70c543b19e5fb560e24cac4267321992c042fc9d2aa3864f9cfcbb325b8a`, `threshold = 0.3631495085851217`).

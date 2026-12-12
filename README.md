@@ -1,66 +1,41 @@
-# TextSense — Gắn nhãn các đoạn tweet có nội dung tiêu cực
+# TEXTSENSE — Gắn nhãn các đoạn tweet có nội dung tiêu cực
 
-## 1. Giới thiệu dự án
-**TextSense** là hệ thống phân loại nhị phân bình luận/tweet tiếng Anh (nguồn Twitter và Reddit) sử dụng mô hình học máy **TF-IDF (word + char_wb) + Logistic Regression (L1)** cho bài toán **"Gắn nhãn các đoạn tweet có nội dung tiêu cực"**:
-- **Nhãn 1 (`Tiêu cực`)**: Bình luận có sắc thái tiêu cực, bức xúc, thất vọng, chỉ trích hoặc phản đối (ánh xạ từ nhãn gốc `-1`).
-- **Nhãn 0 (`Không tiêu cực`)**: Bao gồm cả bình luận tích cực (`+1`) và trung tính (`0`).
+**Bài toán:** Binary Sentiment Classification (`1` = **Tiêu cực**, `0` = **Không tiêu cực**).  
+**Mô hình triển khai chính:** `Logistic Regression (L1, C=2.0, TF-IDF word+char 40.000 chiều)` — `01_TRAIN_MODEL/outputs/binary_logistic_regression.joblib`  
+**Threshold:** `0.3631495085851217` | **SHA-256:** `0b0b70c543b19e5fb560e24cac4267321992c042fc9d2aa3864f9cfcbb325b8a`
 
-## 2. Chức năng chính (5 khu vực)
-1. **01. Trang chủ**: Giới thiệu hệ thống, quy ước 2 nhãn phân loại và quy trình sử dụng 3 bước.
-2. **02. Phân tích cảm xúc**:
-   - Phân tích một bình luận (tối đa 2.000 ký tự), phân tích chi tiết từng câu/vế, báo cáo kết quả sai.
-   - Tích hợp **Lịch sử phân tích** và **Quản lý báo cáo sai** truy xuất trực tiếp từ SQL Server.
-3. **03. Phân tích hàng loạt**: Tải tệp CSV/XLSX (tối đa 100 MB / 300.000 dòng), chọn sheet & cột văn bản, xem trước, bước xác nhận trước khi chạy, tìm kiếm/lọc/sắp xếp kết quả từng dòng, báo sai từng dòng và xuất CSV/Excel.
-4. **04. Thống kê và trực quan hóa**: Tổng quan dữ liệu, phân bố 2 nhãn (Donut & Bar), độ dài & trùng lặp, từ ngữ cần xem xét thêm, thống kê từ/cụm từ (Unigram & Bigram, phân biệt tần suất xuất hiện và số bình luận chứa từ, xem bình luận chứa từ), phân tích theo nguồn/thời gian và đối chiếu nhãn tham chiếu (nếu tệp có).
-5. **05. Thông tin mô hình**: Tham số TF-IDF + LinearSVC, quy trình tiền xử lý, dữ liệu huấn luyện (196.056 mẫu), chỉ số thực nghiệm trên tập Test và các giới hạn trung thực.
+---
 
-## 3. Công nghệ sử dụng
-- **Backend**: Python (`http.server`, `pandas`, `scikit-learn`, `joblib`, `openpyxl`, `pyodbc`)
-- **Frontend**: HTML5, CSS3, Vanilla JavaScript
-- **Machine Learning**: `FeatureUnion(word 1–2, char_wb 2–5, 40.000 đặc trưng)` + `LogisticRegression(l1_ratio=1.0, C=2.0, threshold=0.3631)` (`outputs/binary_logistic_regression.joblib`)
-- **Cơ sở dữ liệu**: Microsoft SQL Server (`TextSenseDB`) / Supabase PostgreSQL
+## 1. Cấu trúc thư mục chính
+- `01_TRAIN_MODEL/TextSense_Notebook_SUBMISSION_FINAL.ipynb`: Notebook nộp chính thức theo đủ 4 câu của đề bài.
+- `01_TRAIN_MODEL/TextSense_Appendix_Exploratory_Experiments.ipynb`: Phụ lục thí nghiệm thăm dò đa miền (Sentiment140).
+- `01_TRAIN_MODEL/preprocessing.py`: Chuẩn hóa văn bản `textsense_clean_v4` (dùng cho nhánh đa miền).
+- `01_TRAIN_MODEL/outputs/`: Mô hình triển khai khóa, bảng kết quả (`binary_model_comparison.csv`, `binary_balancing_comparison.csv`, `binary_metrics.json`) và biểu đồ.
+- `01_TRAIN_MODEL/experiments/roberta/`: Kết quả thực nghiệm mở rộng `Pre-trained Twitter-RoBERTa (without project-specific fine-tuning)` trên PyTorch CPU ([ROBERTA_REPORT.md](01_TRAIN_MODEL/experiments/roberta/ROBERTA_REPORT.md)).
+- `02_DATA/README_DATA.md`: Mô tả dữ liệu và điều kiện sử dụng.
+- `03_GIAO_DIEN/`: Ứng dụng web (`serve_textsense.py`, `predict.py`, `database.py`, `web/`, `tests/test_web_sentiment.py`).
+- `04_BAO_CAO/`: Báo cáo đồ án ([bao_cao_do_an_TextSense_FINAL.md](04_BAO_CAO/bao_cao_do_an_TextSense_FINAL.md) và [bao_cao_do_an_TextSense_FINAL.docx](04_BAO_CAO/bao_cao_do_an_TextSense_FINAL.docx)).
+- `docs/`: [DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md), [MODEL_CARD.md](docs/MODEL_CARD.md), [LIMITATIONS.md](docs/LIMITATIONS.md), [DEFENSE_QA.md](docs/DEFENSE_QA.md).
 
-## 4. Cấu trúc thư mục
-- `01_TRAIN_MODEL/`: Notebook huấn luyện (`TextSense_Notebook.ipynb`), dữ liệu (`data/raw/`) và mô hình/chỉ số (`outputs/`).
-- `02_SQL_SERVER/`: Script khởi tạo & cập nhật lược đồ (`textsense.sql`) và `requirements.txt`.
-- `03_GIAO_DIEN/`: Máy chủ web (`serve_textsense.py`), suy luận (`predict.py`), kết nối SQL Server (`database.py`) và giao diện (`web/`).
-- `04_BAO_CAO/`: Tài liệu báo cáo và hình minh chứng.
-- `tests/`: Bộ kiểm thử tự động (`test_web_sentiment.py`).
+## 2. Tóm tắt kết quả thực nghiệm chính
+- **Dữ liệu chính (Twitter + Reddit):** `195.898` dòng sạch (`137.172` Train / `29.356` Validation / `29.370` Test, chia theo nhóm `near_sig`, 0 rò rỉ kể cả với `sentiment140_test.csv` 359 và `sentiment140_test_full.csv` 498).
+- **Cân bằng dữ liệu (`Logistic Regression L1, C=1.0`):** Giữ phân bố tự nhiên + tối ưu ngưỡng Validation (`F1 = 0,9126`, `AP (PR-AUC) = 0,9498`, `5,65s`; Random Undersampling nhanh nhất `2,62s` nhưng `F1 = 0,8889`).
+- **So sánh mô hình (Validation `29.356` mẫu):**
+  - `Logistic Regression (L1, C=2.0)`: **F1 = 0,9185** | AP = 0,9539 *(5-fold `StratifiedGroupKFold`)*
+  - `Linear SVM (LinearSVC L1, C=1.0)`: F1 = 0,9176 | AP = **0,9545** *(5-fold `StratifiedGroupKFold`, ngưỡng `-0,1678` trên `decision_function`)*
+  - `MLP (ANN)`: F1 = 0,8503 | AP = 0,9228 *(Validation grid, `max_iter=25`)*
+  - `Random Forest`: F1 = 0,7142 | AP = 0,7632 *(Validation grid, 3 cấu hình)*
+  - `Naive Bayes`: F1 = 0,6741 | AP = 0,7375 *(5-fold `StratifiedGroupKFold`)*
+  - `VADER`: F1 = 0,5028 | `Majority`: F1 = 0,0000
+  - `Pre-trained Twitter-RoBERTa (without project-specific fine-tuning)`: Validation `F1 = 0,4935`, Test `F1 = 0,4937`, Sentiment140 Tập A (`498` mẫu thủ công) `F1 = 0,8693` (vs LR `0,5474`, chênh lệch quan sát `+0,3219`, `95% CI [0,2604; 0,3889]`).
+- **Đánh giá hậu nghiệm trên Test (`29.370` mẫu):** `F1 = 0,9164`, `Precision = 0,9086`, `Recall = 0,9242`, `AP (PR-AUC) = 0,9554`, `CM = [[22302, 601], [490, 5977]]`.
 
-## 5. Yêu cầu môi trường
-- Windows 10/11, Python 3.10+ (dự án dùng `.venv-1` với Python 3.14.8 và `scikit-learn==1.9.1`).
-- Microsoft SQL Server + ODBC Driver 17/18 for SQL Server.
-
-## 6. Cách cài đặt
+## 3. Chạy kiểm thử & khởi động ứng dụng cục bộ
 ```powershell
-cd 'C:\Users\vothi\OneDrive\Desktop\TextSense'
-.\.venv-1\Scripts\python.exe -m pip install -r .\03_GIAO_DIEN\requirements.txt
+# 1. Chạy kiểm thử đơn vị và HTTP E2E
+.\.venv-1\Scripts\python.exe 03_GIAO_DIEN/tests/test_web_sentiment.py
+
+# 2. Khởi động giao diện web cục bộ (không bắt buộc SQL Server)
+.\.venv-1\Scripts\python.exe 03_GIAO_DIEN/serve_textsense.py
 ```
-
-## 7. Cách cấu hình SQL Server
-1. Mở **SQL Server Management Studio (SSMS)**.
-2. Mở và chạy toàn bộ tệp `02_SQL_SERVER/textsense.sql` để tạo `TextSenseDB` và các bảng (`Tweets`, `TweetTokens`, `TrainingRuns`, `PredictionBatches`, `Predictions`, `UserFeedback`) cùng các cột mở rộng mới.
-
-## 8. Cách cấu hình biến môi trường
-Đặt chuỗi kết nối trong PowerShell trước khi chạy backend (không lưu thông tin nhạy cảm vào mã nguồn):
-```powershell
-$env:TEXTSENSE_SQLSERVER_CONNECTION_STRING = 'DRIVER={ODBC Driver 17 for SQL Server};SERVER=localhost;DATABASE=TextSenseDB;Trusted_Connection=yes;'
-```
-
-## 9. Cách khởi động backend & frontend
-`serve_textsense.py` phục vụ cả API và giao diện web tĩnh tại `web/`:
-```powershell
-.\.venv-1\Scripts\python.exe .\03_GIAO_DIEN\serve_textsense.py
-```
-Mở trình duyệt tại: `http://127.0.0.1:8502`
-
-## 10. Kiểm thử tự động
-```powershell
-.\.venv-1\Scripts\python.exe .\tests\test_web_sentiment.py
-```
-
-## 11. Những giới hạn hiện tại
-- Mô hình chỉ hỗ trợ **tiếng Anh**; văn bản tiếng Việt có dấu sẽ bị từ chối để tránh dự đoán sai lệch.
-- Nhãn `0` gộp chung bình luận tích cực và trung tính.
-- Mô hình có thể phân loại nhầm với câu mỉa mai, châm biếm hoặc thiếu ngữ cảnh.
-- Phản hồi của người dùng được lưu ở trạng thái `Chờ xem xét` và **không** tự động huấn luyện lại mô hình.
+Mở trình duyệt tại `http://127.0.0.1:8502`.
