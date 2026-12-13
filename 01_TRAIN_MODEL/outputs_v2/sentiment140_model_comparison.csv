@@ -1,0 +1,5 @@
+﻿Mô hình,Tập dữ liệu,N,Precision,Recall,F1,Average Precision (AP)
+Logistic Regression (Baseline),Tập A: 498 mẫu (đầy đủ),498,0.7879,0.4407,0.5652,0.6663
+Pre-trained Twitter-RoBERTa,Tập A: 498 mẫu (đầy đủ),498,0.9408,0.8079,0.8693,0.9437
+Logistic Regression (Baseline),Tập B: 359 mẫu (không Neutral),359,0.8667,0.4407,0.5843,0.8137
+Pre-trained Twitter-RoBERTa,Tập B: 359 mẫu (không Neutral),359,0.9662,0.8079,0.88,0.971

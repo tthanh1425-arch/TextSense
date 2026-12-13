@@ -1,0 +1,16 @@
+{
+  "set_A_498": {
+    "f1_diff_roberta_minus_lr": {
+      "diff_mean": 0.3062,
+      "ci_low": 0.2426,
+      "ci_high": 0.3733
+    }
+  },
+  "set_B_359": {
+    "f1_diff_roberta_minus_lr": {
+      "diff_mean": 0.2969,
+      "ci_low": 0.2271,
+      "ci_high": 0.3685
+    }
+  }
+}

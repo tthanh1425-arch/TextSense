@@ -1,0 +1,3 @@
+﻿Mô hình ứng viên,Huấn luyện,Kiểm thử,F1 (lớp 1),Average Precision (AP),Accuracy
+Logistic Regression,Twitter_Data.csv,Reddit_Data.csv,0.8049706593027269,0.9124743041732191,0.8967282032535185
+Logistic Regression,Reddit_Data.csv,Twitter_Data.csv,0.8532704773129052,0.9088416918441854,0.9375182970181088

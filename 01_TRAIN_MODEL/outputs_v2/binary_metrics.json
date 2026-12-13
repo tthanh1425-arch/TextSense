@@ -1,0 +1,171 @@
+{
+  "task": "binary",
+  "candidate_model": "Logistic Regression",
+  "deployed_model": "Logistic Regression",
+  "deployed_model_file": "binary_logistic_regression.joblib",
+  "selection_note": "Chênh lệch F1 Validation giữa Logistic Regression (0.9177) và Linear SVM (LinearSVC) (0.9165) là +0.0012, Bootstrap ghép cặp 95% CI [-0.0016; +0.0041] chứa 0 (chưa có bằng chứng rõ về khác biệt trên mẫu Validation). Dù Linear SVM (LinearSVC) có F1 CV = 0.9020 ± 0.0006 và AP = 0.9531, Logistic Regression (F1 CV = 0.8958 ± 0.0027, AP = 0.9526, Train = 281.56s vs 464.70s) được chọn vì cung cấp predict_proba trực tiếp.",
+  "tfidf_config": "word_plus_char_wb_40k",
+  "preprocessing_version": "textsense_clean_v3_context",
+  "threshold": 0.34000094553935134,
+  "score_type": "predict_proba",
+  "best_params": {
+    "l1_ratio": 1.0,
+    "C": 2.0,
+    "class_weight": null
+  },
+  "random_seed": 42,
+  "python_version": "3.14.8",
+  "sklearn_version": "1.9.1",
+  "created_utc": "2026-12-13T01:02:34.962133+00:00",
+  "model_file_sha256": "a7efd8997e83a7032c1ec73133747b7d02368cdeb5e6f29b66d916af49545318",
+  "split_rows": {
+    "train": 137162,
+    "validation": 29351,
+    "test": 29382
+  },
+  "split_file_sha256": {
+    "train": "fca6d4ab15b8241e69d423e434e4f97b094da21e02be384387e76ddb0b48a4bd",
+    "validation": "47b66bf3fe3ad226d01da271d834414a09d02d50523b071342f6c8e3ee63a8e3",
+    "test": "8878069c56c8bbae60bd7c52486caf1cbe2e83c290ea339369f827f9ed1f3995"
+  },
+  "leakage_report": {
+    "token_overlap_train_val": 0,
+    "token_overlap_train_test": 0,
+    "token_overlap_val_test": 0,
+    "near_sig_overlap_train_val": 0,
+    "near_sig_overlap_train_test": 0,
+    "near_sig_overlap_val_test": 0,
+    "overlap_with_s140_test": 0,
+    "near_sig_overlap_with_s140_test": 0,
+    "overlap_with_s140_498": 0,
+    "near_sig_overlap_with_s140_498": 0
+  },
+  "leakage_status": {
+    "token_overlap_train_val": "PASS",
+    "token_overlap_train_test": "PASS",
+    "token_overlap_val_test": "PASS",
+    "near_sig_overlap_train_val": "PASS",
+    "near_sig_overlap_train_test": "PASS",
+    "near_sig_overlap_val_test": "PASS",
+    "overlap_with_s140_test": "PASS",
+    "near_sig_overlap_with_s140_test": "PASS",
+    "overlap_with_s140_498": "PASS",
+    "near_sig_overlap_with_s140_498": "PASS"
+  },
+  "test_metrics": {
+    "samples": 29382,
+    "accuracy": 0.9636171805867538,
+    "balanced_accuracy": 0.9519187857351452,
+    "specificity": 0.9728137545819515,
+    "precision_1": 0.9062170706006323,
+    "recall_1": 0.931023816888339,
+    "f1_1": 0.918452971241132,
+    "pr_auc": 0.9543450968104731,
+    "roc_auc": 0.9823703084955252,
+    "confusion_matrix_labels_0_1": [
+      [
+        22293,
+        623
+      ],
+      [
+        446,
+        6020
+      ]
+    ]
+  },
+  "test_bootstrap_95pct_ci": {
+    "f1_1": {
+      "mean": 0.918394785442934,
+      "ci_low": 0.9131831551135372,
+      "ci_high": 0.922825756831013
+    },
+    "precision_1": {
+      "mean": 0.9061660686943313,
+      "ci_low": 0.8984465515913066,
+      "ci_high": 0.9128612582040573
+    },
+    "recall_1": {
+      "mean": 0.9309694408712942,
+      "ci_low": 0.924768996143722,
+      "ci_high": 0.9366987271672297
+    },
+    "pr_auc": {
+      "mean": 0.9542606944523377,
+      "ci_low": 0.9494478200200517,
+      "ci_high": 0.958824260922374
+    },
+    "roc_auc": {
+      "mean": 0.9823493668007368,
+      "ci_low": 0.9803405265054079,
+      "ci_high": 0.9843114259743561
+    }
+  },
+  "by_source": {
+    "Reddit_Data.csv": {
+      "samples": 5471,
+      "accuracy": 0.9528422591847926,
+      "balanced_accuracy": 0.9451437689659169,
+      "specificity": 0.9591692235071985,
+      "precision_1": 0.8691376701966718,
+      "recall_1": 0.9311183144246353,
+      "f1_1": 0.8990610328638498,
+      "pr_auc": 0.940280729411844,
+      "roc_auc": 0.9753724711951401,
+      "confusion_matrix_labels_0_1": [
+        [
+          4064,
+          173
+        ],
+        [
+          85,
+          1149
+        ]
+      ]
+    },
+    "Twitter_Data.csv": {
+      "samples": 23911,
+      "accuracy": 0.966082556145707,
+      "balanced_accuracy": 0.9534551518058269,
+      "specificity": 0.975908774559666,
+      "precision_1": 0.9154294305581657,
+      "recall_1": 0.9310015290519877,
+      "f1_1": 0.9231498152184213,
+      "pr_auc": 0.9596625420352096,
+      "roc_auc": 0.9841383879229206,
+      "confusion_matrix_labels_0_1": [
+        [
+          18229,
+          450
+        ],
+        [
+          361,
+          4871
+        ]
+      ]
+    }
+  },
+  "external_eval": {
+    "sentiment140_test": {
+      "samples": 359,
+      "accuracy": 0.6908077994428969,
+      "balanced_accuracy": 0.6873719500838145,
+      "specificity": 0.9340659340659341,
+      "precision_1": 0.8666666666666667,
+      "recall_1": 0.4406779661016949,
+      "f1_1": 0.5842696629213483,
+      "pr_auc": 0.8133055912373202,
+      "roc_auc": 0.8148010181908487,
+      "confusion_matrix_labels_0_1": [
+        [
+          170,
+          12
+        ],
+        [
+          99,
+          78
+        ]
+      ],
+      "note": "Tập con 359 mẫu không có Neutral của bộ Sentiment140 498 mẫu được tác giả gán nhãn thủ công; văn bản đã qua tiền xử lý trước, không phải dữ liệu do nhóm tự thu thập."
+    }
+  }
+}
