@@ -433,6 +433,16 @@ function showClassification(payload, origin = 'single', rowNumber = 0) {
       confEl.hidden = true;
     }
   }
+  const modelEl = byId('result-model');
+  if (modelEl) {
+    if (payload.model_name) {
+      modelEl.textContent = 'Mô hình: ' + payload.model_name;
+      modelEl.hidden = false;
+    } else {
+      modelEl.textContent = '';
+      modelEl.hidden = true;
+    }
+  }
   const detailEl = byId('result-detail');
   if (detailEl) detailEl.textContent = classification.detail;
   const ts = payload.analyzed_at ? new Date(payload.analyzed_at) : new Date();

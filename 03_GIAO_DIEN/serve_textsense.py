@@ -858,6 +858,7 @@ def infer_comment(input_value: str, engine: str = 'lr') -> dict:
         'label': final_label,
         'code': final_code,
         'label_name': final_label_name,
+        'model_name': 'Pre-trained Twitter-RoBERTa' if engine == 'roberta' else 'Logistic Regression (L1, C=2.0)',
         'text': text,
         'status': 'ok',
         'confidence': confidence,
