@@ -1079,7 +1079,9 @@ batchSubmit.addEventListener('click', async () => {
   setBatchMascot('work', 'Đang phân tích…', 'Vui lòng giữ trang mở trong khi hệ thống xử lý.');
 
   try {
+    const batchEngine = byId('batch-model-engine')?.value || 'lr';
     const url = '/api/batch?column=' + encodeURIComponent(col) + '&filename=' + encodeURIComponent(file.name) +
+      '&engine=' + encodeURIComponent(batchEngine) +
       (sheetSelect.value && !byId('sheet-wrap').hidden ? '&sheet=' + encodeURIComponent(sheetSelect.value) : '');
     const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/octet-stream' }, body: file, signal: batchController.signal });
     if (rev !== csvRevision) return;
@@ -1118,13 +1120,14 @@ batchSubmit.addEventListener('click', async () => {
     byId('batch-kpi-invalid').textContent = formatNumber(invalid);
     byId('batch-kpi-neg').textContent = formatNumber(negative);
     byId('batch-kpi-nonneg').textContent = formatNumber(nonnegative);
-    byId('batch-facts').textContent = `${file.name} · Cột "${col}" · ${formatNumber(valid)}/${formatNumber(total)} dòng hợp lệ`;
+    const batchModelName = res.headers.get('X-Model-Name') || 'Logistic Regression (L1, C=2.0)';
+    byId('batch-facts').textContent = `${file.name} · Cột "${col}" · Mô hình: ${batchModelName} · ${formatNumber(valid)}/${formatNumber(total)} dòng hợp lệ`;
 
     batchResult.hidden = false;
     setPipelineStep(['pipe-upload', 'pipe-check', 'pipe-confirm', 'pipe-run', 'pipe-result', 'pipe-export']);
-    setBatchMascot('friendly', 'Hoàn thành phân tích', `Đã phân loại thành công ${formatNumber(valid)} bình luận.`);
+    setBatchMascot('friendly', 'Hoàn thành phân tích', `Đã phân loại thành công ${formatNumber(valid)} bình luận (${batchModelName}).`);
     setBatchStatus(
-      `Hoàn thành ${formatNumber(valid)}/${formatNumber(total)} dòng.` +
+      `Hoàn thành ${formatNumber(valid)}/${formatNumber(total)} dòng (${batchModelName}).` +
       (historySaved ? ` Đã lưu lịch sử vào SQL Server (Phiên #${batchId}).` : ' Lưu ý: Chưa lưu được vào SQL Server.'),
       historySaved ? 'success' : 'warning'
     );

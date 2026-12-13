@@ -146,8 +146,8 @@
                 <p id="progress-message" class="sr-only" role="status"></p>
                 <div class="actions">
                   <select id="model-engine" aria-label="Chọn mô hình phân tích" style="padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(55,48,41,0.18); background: #fff; font-size: 14px;">
-                    <option value="lr">Logistic Regression (Mặc định - Nhanh)</option>
-                    <option value="roberta">Pre-trained Twitter-RoBERTa (Localhost)</option>
+                    <option value="lr">Logistic Regression</option>
+                    <option value="roberta">Pre-trained Twitter-RoBERTa</option>
                   </select>
                   <button id="submit" class="button primary" type="submit" disabled>Phân tích <span
                       aria-hidden="true">→</span></button>
@@ -411,6 +411,13 @@
                 <dd id="confirm-empty">—</dd>
               </div>
             </dl>
+            <div style="margin: 10px 0 12px;">
+              <label for="batch-model-engine" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Mô hình phân tích hàng loạt</label>
+              <select id="batch-model-engine" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(55,48,41,0.18);background:#fff;font-size:14px;">
+                <option value="lr">Logistic Regression</option>
+                <option value="roberta">Pre-trained Twitter-RoBERTa</option>
+              </select>
+            </div>
             <button id="batch-submit" class="button primary full-btn" type="button" disabled>Phân tích toàn bộ tệp
               →</button>
           </div>

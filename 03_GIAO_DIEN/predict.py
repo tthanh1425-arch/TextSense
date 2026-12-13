@@ -229,9 +229,11 @@ def predict_roberta(texts, threshold: float = ROBERTA_DEFAULT_THRESHOLD):
         elig_texts = [raw_texts[i] for i in eligible]
         try:
             torch, tok, mdl, neg_idx = _load_roberta_local()
-            enc = tok(elig_texts, padding=True, truncation=True, max_length=128, return_tensors='pt')
+            probs = []
             with torch.inference_mode():
-                probs = torch.softmax(mdl(**enc).logits, dim=-1)[:, neg_idx].cpu().numpy()
+                for st in range(0, len(elig_texts), 32):
+                    enc = tok(elig_texts[st:st + 32], padding=True, truncation=True, max_length=128, return_tensors='pt')
+                    probs.extend(torch.softmax(mdl(**enc).logits, dim=-1)[:, neg_idx].cpu().tolist())
         except ModuleNotFoundError:
             dl_py = Path(__file__).resolve().parent.parent / '.venv_dl' / 'Scripts' / 'python.exe'
             if not dl_py.is_file():
@@ -248,9 +250,11 @@ def predict_roberta(texts, threshold: float = ROBERTA_DEFAULT_THRESHOLD):
                     "mdl.eval()\n"
                     "neg_idx = next(int(k) for k, v in mdl.config.id2label.items() if 'neg' in str(v).lower())\n"
                     f"texts = json.loads(open(r'{in_p}', encoding='utf-8').read())\n"
-                    "enc = tok(texts, padding=True, truncation=True, max_length=128, return_tensors='pt')\n"
+                    "probs = []\n"
                     "with torch.inference_mode():\n"
-                    "    probs = torch.softmax(mdl(**enc).logits, dim=-1)[:, neg_idx].tolist()\n"
+                    "    for st in range(0, len(texts), 32):\n"
+                    "        enc = tok(texts[st:st+32], padding=True, truncation=True, max_length=128, return_tensors='pt')\n"
+                    "        probs.extend(torch.softmax(mdl(**enc).logits, dim=-1)[:, neg_idx].tolist())\n"
                     f"open(r'{out_p}', 'w', encoding='utf-8').write(json.dumps(probs))\n"
                 )
                 subprocess.run([str(dl_py), '-c', worker], check=True)

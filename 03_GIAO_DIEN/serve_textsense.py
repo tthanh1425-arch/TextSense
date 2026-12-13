@@ -1220,7 +1220,12 @@ class TextSenseHandler(BaseHTTPRequestHandler):
                                          'Hãy chọn cột chứa nội dung, ví dụ clean_text, clean_comment hoặc text.')
                 if MODEL_TASK != 'binary':
                     raise RequestFailure(409, 'Mô hình web chưa đúng chế độ', 'Hãy huấn luyện --task binary.')
-                results = predict(get_model_path(), frame[column].fillna('').astype(str).tolist())
+                engine = params.get('engine', ['lr'])[0]
+                if engine not in ('lr', 'roberta'):
+                    engine = 'lr'
+                raw_texts = frame[column].fillna('').astype(str).tolist()
+                results = predict_roberta(raw_texts) if engine == 'roberta' else predict(get_model_path(), raw_texts)
+                batch_model_name = 'Pre-trained Twitter-RoBERTa' if engine == 'roberta' else 'Logistic Regression (L1, C=2.0)'
                 codes = [row['predicted_label'] for row in results]
                 result_values = [str(int(code)) if code is not None else '' for code in codes]
                 if RESULT_COLUMN in frame.columns or RESULT_NAME_COLUMN in frame.columns or 'Tên nhãn proxy TextSense' in frame.columns:
@@ -1246,6 +1251,7 @@ class TextSenseHandler(BaseHTTPRequestHandler):
                 data = safe_csv_bytes(output)
                 self._send(200, data, 'text/csv; charset=utf-8', {
                     'Content-Disposition': 'attachment; filename="TextSense-ket-qua.csv"',
+                    'X-Model-Name': batch_model_name,
                     'X-Total-Rows': len(output), 'X-Valid-Rows': len(output) - invalid_count,
                     'X-Nonnegative-Rows': nonnegative_count, 'X-Negative-Rows': negative_count,
                     'X-Invalid-Rows': invalid_count,
