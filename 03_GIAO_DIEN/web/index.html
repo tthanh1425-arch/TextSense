@@ -145,6 +145,10 @@
                 </div>
                 <p id="progress-message" class="sr-only" role="status"></p>
                 <div class="actions">
+                  <select id="model-engine" aria-label="Chọn mô hình phân tích" style="padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(55,48,41,0.18); background: #fff; font-size: 14px;">
+                    <option value="lr">Logistic Regression (Mặc định - Nhanh)</option>
+                    <option value="roberta">Pre-trained Twitter-RoBERTa (Localhost)</option>
+                  </select>
                   <button id="submit" class="button primary" type="submit" disabled>Phân tích <span
                       aria-hidden="true">→</span></button>
                   <button id="retry" class="button primary" type="button" hidden>Thử lại <span

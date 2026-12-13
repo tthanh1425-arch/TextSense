@@ -531,10 +531,11 @@ form.addEventListener('submit', async (event) => {
   setState('work');
 
   try {
+    const engine = byId('model-engine')?.value || 'lr';
     const response = await fetch('/api/analyze', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ input: value }),
+      body: JSON.stringify({ input: value, engine }),
       signal: activeController.signal
     });
     const payload = await response.json().catch(() => null);

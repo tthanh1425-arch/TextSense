@@ -45,7 +45,7 @@ from database import (
     update_feedback_status,
     upsert_oauth_user,
 )
-from predict import MAX_TEXT_CHARS as PREDICT_MAX_CHARS, URL_PATTERN, normalize_text, predict, vietnamese_warning
+from predict import MAX_TEXT_CHARS as PREDICT_MAX_CHARS, URL_PATTERN, normalize_text, predict, predict_roberta, vietnamese_warning
 from predict import OUTPUT
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -816,7 +816,7 @@ def analyze_sentence_breakdown(text: str) -> dict:
     }
 
 
-def infer_comment(input_value: str) -> dict:
+def infer_comment(input_value: str, engine: str = 'lr') -> dict:
     if MODEL_TASK != 'binary':
         raise RequestFailure(409, 'Giao diện web hiện dành cho mô hình nhị phân',
                              'Hãy train --task binary để sử dụng nhãn 0/1 trên giao diện này.')
@@ -828,7 +828,10 @@ def infer_comment(input_value: str) -> dict:
                              'Hãy mở liên kết và dán riêng phần văn bản cần phân tích.')
     if len(text) > MAX_TEXT_CHARS:
         raise RequestFailure(413, 'Văn bản vượt giới hạn', f'Mỗi bình luận tối đa {MAX_TEXT_CHARS:,} ký tự.')
-    result = predict(get_model_path(), [text])[0]
+    if engine == 'roberta':
+        result = predict_roberta([text])[0]
+    else:
+        result = predict(get_model_path(), [text])[0]
     if result['status'] != 'ok':
         raise RequestFailure(422, 'Không thể phân loại văn bản', result['status'])
     code = int(result['predicted_label'])
@@ -1073,7 +1076,10 @@ class TextSenseHandler(BaseHTTPRequestHandler):
                     raise RequestFailure(400, 'JSON không hợp lệ') from exc
                 if not isinstance(payload, dict) or not isinstance(payload.get('input'), str):
                     raise RequestFailure(422, 'Thiếu văn bản', 'Trường input phải là chuỗi ký tự.')
-                result = infer_comment(payload['input'])
+                engine = payload.get('engine', 'lr')
+                if engine not in ('lr', 'roberta'):
+                    engine = 'lr'
+                result = infer_comment(payload['input'], engine=engine)
                 history_id = record_prediction_batch('binary', 'manual_input', [{
                     'text': result['text'], 'predicted_label': result['code'],
                     'label_name': result['label_name'], 'status': 'ok'
