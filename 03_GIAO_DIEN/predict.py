@@ -113,7 +113,7 @@ def predict(model_path, texts, batch_size=512):
     exp_id = artifact.get('experiment_id')
     use_v4 = bool(prep_ver and prep_ver.startswith('textsense_clean_v4'))
     use_negation = exp_id in {'E3', 'E5a', 'E5b'} or bool(prep_ver and 'negation' in prep_ver)
-    if prep_ver and prep_ver not in {PREPROCESSING_VERSION, 'textsense_clean_v4', 'textsense_clean_v4+negation_window3'}:
+    if prep_ver and prep_ver not in {PREPROCESSING_VERSION, 'textsense_clean_context', 'textsense_clean_v4', 'textsense_clean_v4+negation_window3'}:
         warnings.warn(
             f'Model preprocessing version ({prep_ver}) does not match current ({PREPROCESSING_VERSION}).',
             RuntimeWarning

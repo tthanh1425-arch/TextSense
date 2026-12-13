@@ -3,8 +3,8 @@
   "pilot_stats": {
     "n": 1000,
     "batch_size": 32,
-    "total_sec": 108.28,
-    "samples_per_sec": 9.235
+    "total_sec": 75.47,
+    "samples_per_sec": 13.249
   },
   "pilot_metrics_val_opt": {
     "samples": 1000,

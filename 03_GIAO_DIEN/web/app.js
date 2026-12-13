@@ -443,6 +443,24 @@ function showClassification(payload, origin = 'single', rowNumber = 0) {
       modelEl.hidden = true;
     }
   }
+  const cmpEl = byId('result-compare');
+  if (cmpEl) {
+    if (payload.compare && payload.compare.lr && payload.compare.roberta) {
+      const mkCard = (c) => {
+        const sc = typeof c.decision_score === 'number' ? (c.decision_score * 100).toFixed(2) + '%' : '-';
+        const thr = typeof c.decision_threshold === 'number' ? (c.decision_threshold * 100).toFixed(2) + '%' : '-';
+        return `<div style="background:rgba(255,255,255,0.85);border:1px solid rgba(55,48,41,0.16);border-radius:10px;padding:12px;line-height:1.5;"><strong>${escapeHtml(c.model_name)}</strong><br>Nhãn: <strong>${escapeHtml(c.label_name)}</strong> (${c.code})<br>Điểm số: ${sc}<br>Ngưỡng: ${thr}</div>`;
+      };
+      const statusMsg = payload.compare.agree
+        ? 'Hai mô hình đồng ý.'
+        : 'Hai mô hình bất đồng: với tweet ngoài chính trị, ưu tiên RoBERTa.';
+      cmpEl.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">${mkCard(payload.compare.lr)}${mkCard(payload.compare.roberta)}</div><p style="margin:10px 0 0;font-weight:700;">${statusMsg}</p>`;
+      cmpEl.hidden = false;
+    } else {
+      cmpEl.innerHTML = '';
+      cmpEl.hidden = true;
+    }
+  }
   const detailEl = byId('result-detail');
   if (detailEl) detailEl.textContent = classification.detail;
   const ts = payload.analyzed_at ? new Date(payload.analyzed_at) : new Date();
@@ -525,6 +543,13 @@ byId('back-batch').addEventListener('click', () => {
   byId('hang-loat').scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
 });
 retryBtn.addEventListener('click', () => form.requestSubmit());
+document.querySelectorAll('#sample-tweets button[data-sample]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    input.value = btn.dataset.sample || '';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.focus();
+  });
+});
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();

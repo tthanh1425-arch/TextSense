@@ -3,8 +3,8 @@
   "validation_stats": {
     "n": 29351,
     "batch_size": 32,
-    "total_sec": 1547.99,
-    "samples_per_sec": 18.961
+    "total_sec": 1543.33,
+    "samples_per_sec": 19.018
   },
   "validation_metrics_opt": {
     "n": 29351,
@@ -18,8 +18,8 @@
   "test_stats": {
     "n": 29382,
     "batch_size": 32,
-    "total_sec": 1445.86,
-    "samples_per_sec": 20.321
+    "total_sec": 1592.7,
+    "samples_per_sec": 18.448
   },
   "test_metrics_locked_val_thr": {
     "n": 29382,

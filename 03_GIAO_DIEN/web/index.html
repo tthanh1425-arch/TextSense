@@ -148,12 +148,18 @@
                   <select id="model-engine" aria-label="Chọn mô hình phân tích" style="padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(55,48,41,0.18); background: #fff; font-size: 14px;">
                     <option value="lr">Logistic Regression</option>
                     <option value="roberta">Pre-trained Twitter-RoBERTa</option>
+                    <option value="both">So sánh cả hai mô hình</option>
                   </select>
                   <button id="submit" class="button primary" type="submit" disabled>Phân tích <span
                       aria-hidden="true">→</span></button>
                   <button id="retry" class="button primary" type="button" hidden>Thử lại <span
                       aria-hidden="true">→</span></button>
                   <button id="clear" class="text-button" type="button" hidden>Xóa nội dung</button>
+                </div>
+                <div id="sample-tweets" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                  <button type="button" class="text-button" data-sample="I hate this terrible service!" style="padding:6px 10px;border:1px solid rgba(55,48,41,0.16);border-radius:8px;font-size:13px;">Mẫu: Đời thường (tiêu cực)</button>
+                  <button type="button" class="text-button" data-sample="Not bad at all, actually pretty good" style="padding:6px 10px;border:1px solid rgba(55,48,41,0.16);border-radius:8px;font-size:13px;">Mẫu: Có phủ định</button>
+                  <button type="button" class="text-button" data-sample="Modi government failed the poor again" style="padding:6px 10px;border:1px solid rgba(55,48,41,0.16);border-radius:8px;font-size:13px;">Mẫu: Chính trị</button>
                 </div>
               </form>
             </section>
@@ -171,7 +177,9 @@
                 <h3 id="result-title" tabindex="-1"></h3>
                 <p id="result-confidence" class="result-confidence" hidden></p>
                 <p id="result-model" class="result-confidence" hidden></p>
+                <div id="result-compare" hidden style="margin-top:12px;"></div>
                 <p id="result-sentence-summary" class="result-sentence-summary" hidden></p>
+                <p class="result-note" style="margin-top:10px;font-size:12.5px;opacity:0.78;">Lưu ý: Mô hình chính huấn luyện trên nhãn proxy miền chính trị; đối với tweet đời thường ngoài miền, ưu tiên chọn Pre-trained Twitter-RoBERTa.</p>
               </div>
 
               <p id="history-warning" class="history-warning" role="status" hidden>

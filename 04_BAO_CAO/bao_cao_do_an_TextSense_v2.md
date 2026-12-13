@@ -1,12 +1,12 @@
 # TÓM TẮT
 
-Đề tài Gắn nhãn các đoạn tweet có nội dung tiêu cực (TextSense) giải quyết bài toán phân loại cảm xúc nhị phân trên bình luận mạng xã hội tiếng Anh, trong đó lớp 1 biểu thị nội dung Tiêu cực và lớp 0 biểu thị nội dung Không tiêu cực (gộp Trung tính và Tích cực). Nghiên cứu sử dụng hai tập dữ liệu nguồn từ Twitter và Reddit với 200.229 bình luận thô; sau khi làm sạch và loại bỏ trùng lặp, tập dữ liệu còn 195.898 bình luận hợp lệ (22,02% Tiêu cực và 77,98% Không tiêu cực).
+Đề tài Gắn nhãn các đoạn tweet có nội dung tiêu cực (TextSense) giải quyết bài toán phân loại cảm xúc nhị phân trên bình luận mạng xã hội tiếng Anh, trong đó lớp 1 biểu thị nội dung Tiêu cực và lớp 0 biểu thị nội dung Không tiêu cực (gộp Trung tính và Tích cực). Nghiên cứu sử dụng hai tập dữ liệu nguồn từ Twitter và Reddit với 200.229 bình luận thô; sau khi làm sạch và loại bỏ trùng lặp, tập dữ liệu còn 195.895 bình luận hợp lệ (22,02% Tiêu cực và 77,98% Không tiêu cực).
 
-Vì nhãn cảm xúc gốc được sinh tự động bằng công cụ từ điển (nhãn proxy), giai đoạn khám phá dữ liệu kết hợp thống kê phân bố theo nguồn, độ dài văn bản, tần suất từ/cụm từ và smoothed log-odds để phân biệt các từ khóa chủ đề chính trị xuất hiện dày đặc ở cả hai lớp với nhóm từ đánh giá nghiêng mạnh về lớp Tiêu cực. Ở giai đoạn thiết kế mô hình, dữ liệu được chia 70 / 15 / 15 (137.172 / 29.356 / 29.370) theo nhóm chữ ký từ vựng nhằm hạn chế rò rỉ dữ liệu gần trùng lặp. Bốn cấu hình biểu diễn TF-IDF được đánh giá qua kiểm định chéo 5-fold StratifiedGroupKFold, còn năm phương án xử lý mất cân bằng được thử nghiệm trên tập Validation với cấu hình Logistic Regression L1 (C = 1,0).
+Vì nhãn cảm xúc gốc được sinh tự động bằng công cụ từ điển (nhãn proxy), giai đoạn khám phá dữ liệu kết hợp thống kê phân bố theo nguồn, độ dài văn bản, tần suất từ/cụm từ và smoothed log-odds để phân biệt các từ khóa chủ đề chính trị xuất hiện dày đặc ở cả hai lớp với nhóm từ đánh giá nghiêng mạnh về lớp Tiêu cực. Ở giai đoạn thiết kế mô hình, dữ liệu được chia 70 / 15 / 15 (137.162 / 29.351 / 29.382) theo nhóm chữ ký từ vựng nhằm hạn chế rò rỉ dữ liệu gần trùng lặp. Bốn cấu hình biểu diễn TF-IDF được đánh giá qua kiểm định chéo 5-fold StratifiedGroupKFold, còn năm phương án xử lý mất cân bằng được thử nghiệm trên tập Validation với cấu hình Logistic Regression L1 (C = 1,0).
 
-Kết quả thực nghiệm cho thấy biểu diễn kết hợp Word + Char_wb (40.000 đặc trưng) cùng phương án giữ nguyên phân bố tự nhiên và tối ưu ngưỡng trên Validation đạt hiệu quả cao nhất. Trong các mô hình được khảo sát gồm bốn thuật toán đã học, một mô hình bổ sung, hai mốc tham chiếu và một mô hình tiền huấn luyện mở rộng, Logistic Regression điều chuẩn L1 đạt F1 = 0,9185 (Average Precision = 0,9539) trên Validation, cao hơn nhẹ so với LinearSVC (F1 = 0,9176) và cao hơn rõ rệt các mô hình phi tuyến hay bộ quy tắc từ điển. Trên tập Test (29.370 mẫu), mô hình triển khai đạt F1 = 0,9164, Average Precision = 0,9554 và ROC-AUC = 0,9823.
+Kết quả thực nghiệm cho thấy biểu diễn kết hợp Word + Char_wb (40.000 đặc trưng) cùng phương án giữ nguyên phân bố tự nhiên và tối ưu ngưỡng trên Validation đạt hiệu quả cao nhất. Trong các mô hình được khảo sát gồm bốn thuật toán đã học, một mô hình bổ sung, hai mốc tham chiếu và một mô hình tiền huấn luyện mở rộng, Logistic Regression điều chuẩn L1 đạt F1 = 0,9177 (Average Precision = 0,9526) trên Validation, cao hơn nhẹ so với LinearSVC (F1 = 0,9165) và cao hơn rõ rệt các mô hình phi tuyến hay bộ quy tắc từ điển. Trên tập Test (29.382 mẫu), mô hình triển khai đạt F1 = 0,9185, Average Precision = 0,9543 và ROC-AUC = 0,9824.
 
-Khi kiểm thử ngoài miền trên bộ tweet thực tế gán nhãn thủ công Sentiment140 (498 mẫu), hiệu năng giữa Logistic Regression và Pre-trained Twitter-RoBERTa đảo chiều (F1 = 0,5474 so với 0,8693). Thí nghiệm bổ sung dữ liệu tweet đời thường vào huấn luyện giúp cải thiện kết quả ngoài miền nhưng làm giảm hiệu năng trên miền chính vượt ngưỡng cho phép, nên mô hình đa miền không được lựa chọn để triển khai.
+Khi kiểm thử ngoài miền trên bộ tweet thực tế gán nhãn thủ công Sentiment140 (498 mẫu), hiệu năng giữa Logistic Regression và Pre-trained Twitter-RoBERTa đảo chiều (F1 = 0,5652 so với 0,8693). Thí nghiệm bổ sung dữ liệu tweet đời thường vào huấn luyện giúp cải thiện kết quả ngoài miền nhưng làm giảm hiệu năng trên miền chính vượt ngưỡng cho phép, nên mô hình đa miền không được lựa chọn để triển khai.
 
 Để hoàn thiện hệ thống, mô hình Logistic Regression đã chọn được tích hợp vào ứng dụng web hỗ trợ phân loại câu đơn, phân tích bổ trợ theo từng vế câu, xử lý hàng loạt tệp CSV/Excel và xuất báo cáo kết quả. Quy trình tiền xử lý và suy luận giữa notebook nghiên cứu và ứng dụng web được kiểm chứng đồng bộ qua bộ kiểm thử tự động và kiểm thử toàn trình.
 
@@ -98,8 +98,8 @@ Nghiên cứu sử dụng năm tệp dữ liệu tiếng Anh phục vụ các va
 | `Sentiment140` Tập B (`359` mẫu thô) | `0` vs `4` | Negative vs Positive | `1` vs `0` |
 | `Sentiment140` Tập C (`359` mẫu đã xử lý) | `0` vs `1` | Negative vs Positive | `1` vs `0` |
 
-## 2.3. Thống kê làm sạch dữ liệu (`200.229` còn `195.898` dòng)
-Sau khi hợp nhất `Twitter_Data.csv` và `Reddit_Data.csv`, dữ liệu thô (`200.229` dòng) trải qua quy trình lọc tuần tự nhằm loại bỏ các bản ghi khuyết thông tin, chuỗi chỉ chứa liên kết/ký tự đặc biệt, chuỗi không tạo được token hợp lệ và các bản sao trùng lặp hoặc mâu thuẫn nhãn trên khóa `token_key`. Tổng cộng `4.331` dòng (`2,16%`) bị loại bỏ như chi tiết trong Bảng 2.3, giữ lại `195.898` bình luận sạch duy nhất làm đầu vào cho bước chia tập.
+## 2.3. Thống kê làm sạch dữ liệu (`200.229` còn `195.895` dòng)
+Sau khi hợp nhất `Twitter_Data.csv` và `Reddit_Data.csv`, dữ liệu thô (`200.229` dòng) trải qua quy trình lọc tuần tự nhằm loại bỏ các bản ghi khuyết thông tin, chuỗi chỉ chứa liên kết/ký tự đặc biệt, chuỗi không tạo được token hợp lệ và các bản sao trùng lặp hoặc mâu thuẫn nhãn trên khóa `token_key`. Tổng cộng `4.334` dòng (`2,16%`) bị loại bỏ như chi tiết trong Bảng 2.3, giữ lại `195.895` bình luận sạch duy nhất làm đầu vào cho bước chia tập.
 
 | Bước làm sạch | Số dòng | Ghi chú xử lý |
 |---|---:|---|
@@ -111,8 +111,8 @@ Sau khi hợp nhất `Twitter_Data.csv` và `Reddit_Data.csv`, dữ liệu thô 
 | Loại dòng khóa `token_key` rỗng | 48 | Chuỗi không chứa token chữ/số `[a-z0-9]+` |
 | Còn lại hợp lệ trước khi khử trùng lặp | 199.899 | Đầu vào bước kiểm tra trùng lặp |
 | Loại dòng có nhãn mâu thuẫn (cùng `token_key`, khác nhãn) | 15 | Loại bỏ toàn bộ nhóm mâu thuẫn nhãn |
-| Loại dòng trùng lặp văn bản trên `token_key` | 3.986 | Giữ bản ghi đại diện đầu tiên, tránh thổi phồng tập đánh giá |
-| **Tổng số dòng sạch duy nhất** | **195.898** | **Dữ liệu đầu vào chia tập Train/Validation/Test** |
+| Loại dòng trùng lặp văn bản trên `token_key` | 3.989 | Giữ bản ghi đại diện đầu tiên, tránh thổi phồng tập đánh giá |
+| **Tổng số dòng sạch duy nhất** | **195.895** | **Dữ liệu đầu vào chia tập Train/Validation/Test** |
 
 ## 2.4. Tiền xử lý văn bản và ví dụ minh họa
 Quá trình chuẩn hóa văn bản trong dự án gồm hai phiên bản phục vụ hai nhánh thực nghiệm khác nhau:
@@ -129,27 +129,27 @@ Bên cạnh bước làm sạch đầu vào mô hình, nghiên cứu tạo khóa
 | `"Can't stand this anymore"` | `can not stand this anymore` | `can not stand this anymore` |
 
 ## 2.5. Thống kê phân bố lớp theo nguồn (`Q1`)
-Thống kê trên `195.898` bình luận sạch (Bảng 2.5) cho thấy tỷ lệ mất cân bằng lớp rất tương đồng giữa hai nền tảng: `21,88%` Tiêu cực trên Twitter và `22,60%` trên Reddit, tương ứng tỷ lệ khoảng `1 : 3,5` trên toàn tập. Tuy nhiên, `Twitter_Data.csv` chiếm tới `81,42%` tổng dung lượng dữ liệu so với `18,58%` của `Reddit_Data.csv`. Sự chênh lệch quy mô nguồn này đặt ra yêu cầu phải phân tầng theo cả cặp `(label, source)` khi chia tập để duy trì tỷ lệ hai nền tảng đồng đều ở `Train`, `Validation` và `Test`.
+Thống kê trên `195.895` bình luận sạch (Bảng 2.5) cho thấy tỷ lệ mất cân bằng lớp rất tương đồng giữa hai nền tảng: `21,88%` Tiêu cực trên Twitter và `22,60%` trên Reddit, tương ứng tỷ lệ khoảng `1 : 3,5` trên toàn tập. Tuy nhiên, `Twitter_Data.csv` chiếm tới `81,42%` tổng dung lượng dữ liệu so với `18,58%` của `Reddit_Data.csv`. Sự chênh lệch quy mô nguồn này đặt ra yêu cầu phải phân tầng theo cả cặp `(label, source)` khi chia tập để duy trì tỷ lệ hai nền tảng đồng đều ở `Train`, `Validation` và `Test`.
 
 | Nguồn dữ liệu | Tổng số mẫu sạch | Số mẫu Tiêu cực (`1`) | Tỷ lệ Tiêu cực | Số mẫu Không tiêu cực (`0`) |
 |---|---:|---:|---:|---:|
 | `Twitter_Data.csv` | 159.499 | 34.906 | 21,88% | 124.593 |
-| `Reddit_Data.csv` | 36.399 | 8.227 | 22,60% | 28.172 |
-| **Tổng cộng** | **195.898** | **43.133** | **22,02%** | **152.765** |
+| `Reddit_Data.csv` | 36.396 | 8.227 | 22,60% | 28.169 |
+| **Tổng cộng** | **195.895** | **43.133** | **22,02%** | **152.762** |
 
 Hình 3 và Hình 4 trực quan hóa phân bố nhãn cảm xúc trước và sau khi ánh xạ nhị phân trên hai nguồn dữ liệu. Có thể thấy lớp Trung tính (`0`) chiếm tỷ trọng lớn trong tập Không tiêu cực ở cả Twitter lẫn Reddit, khiến bài toán trở thành phân tách giữa nhóm Tiêu cực với một tập hợp pha trộn giữa sắc thái trung tính và tích cực.
 
-<!-- FIG:04_BAO_CAO/figures/fig_1_1_phan_bo_3_nhan_goc.png|Hình 3. Phân bố 3 nhãn cảm xúc gốc (-1, 0, +1) trên tập dữ liệu sạch Twitter và Reddit.|5.6 -->
+<!-- FIG:01_TRAIN_MODEL/outputs_v2/figures/fig_1_1_phan_bo_3_nhan_goc.png|Hình 3. Phân bố 3 nhãn cảm xúc gốc (-1, 0, +1) trên tập dữ liệu sạch Twitter và Reddit.|5.6 -->
 
 <!-- FIG:04_BAO_CAO/figures/fig_1_2_nhan_nhi_phan_theo_nguon.png|Hình 4. Phân bố nhãn nhị phân (0 = Không tiêu cực, 1 = Tiêu cực) theo hai nguồn Twitter và Reddit.|5.6 -->
 
 ## 2.6. Phân tích độ dài văn bản (`Q5`)
-Thống kê độ dài tính theo số từ tách khoảng trắng trên `195.898` dòng sạch (Bảng 2.6) cho thấy bình luận lớp Tiêu cực dài hơn đáng kể so với lớp Không tiêu cực ở cả giá trị trung bình (`26,10` so với `20,86` từ) lẫn trung vị (`24,0` so với `16,0` từ). Xu hướng này thể hiện nhất quán trên cả hai nguồn dữ liệu khi chia theo ba nhóm độ dài (Bảng 2.7): tỷ lệ Tiêu cực tăng dần từ `8,85%` (`≤ 8` từ) lên `29,13%` (`≥ 21` từ) trên Twitter, và từ `12,48%` lên `30,36%` trên Reddit.
+Thống kê độ dài tính theo số từ tách khoảng trắng trên `195.895` dòng sạch (Bảng 2.6) cho thấy bình luận lớp Tiêu cực dài hơn đáng kể so với lớp Không tiêu cực ở cả giá trị trung bình (`26,10` so với `20,86` từ) lẫn trung vị (`24,0` so với `16,0` từ). Xu hướng này thể hiện nhất quán trên cả hai nguồn dữ liệu khi chia theo ba nhóm độ dài (Bảng 2.7): tỷ lệ Tiêu cực tăng dần từ `8,85%` (`≤ 8` từ) lên `29,13%` (`≥ 21` từ) trên Twitter, và từ `12,48%` lên `30,37%` trên Reddit.
 
-| Tập / Nhóm lớp (tập sạch `clean_df`, 195.898 dòng) | Số mẫu (`Count`) | Trung bình (`Mean`) | Độ lệch chuẩn (`Std`) | Min | Q1 | Trung vị (`Median`) | Q3 | Max |
+| Tập / Nhóm lớp (tập sạch `clean_df`, 195.895 dòng) | Số mẫu (`Count`) | Trung bình (`Mean`) | Độ lệch chuẩn (`Std`) | Min | Q1 | Trung vị (`Median`) | Q3 | Max |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Toàn tập sạch (`clean_df`) | 195.898 | 22,01 | 26,65 | 1 | 10,0 | 18,0 | 30,0 | 1.308 |
-| Nhãn `0` (Không tiêu cực) | 152.765 | 20,86 | 26,98 | 1 | 9,0 | 16,0 | 28,0 | 1.308 |
+| Toàn tập sạch (`clean_df`) | 195.895 | 22,01 | 26,65 | 1 | 10,0 | 18,0 | 30,0 | 1.308 |
+| Nhãn `0` (Không tiêu cực) | 152.762 | 20,86 | 26,98 | 1 | 9,0 | 16,0 | 28,0 | 1.308 |
 | Nhãn `1` (Tiêu cực) | 43.133 | 26,10 | 25,00 | 1 | 14,0 | 24,0 | 33,0 | 860 |
 
 Sự gia tăng tỷ lệ nhãn `1` ở nhóm bình luận dài phản ánh đặc điểm thống kê quan sát được trên tập dữ liệu hiện tại, không suy diễn độ dài là nguyên nhân gây ra cảm xúc tiêu cực hay đưa ra kết luận cơ chế gán nhãn khi chưa kiểm chứng riêng.
@@ -165,14 +165,14 @@ Sự gia tăng tỷ lệ nhãn `1` ở nhóm bình luận dài phản ánh đặ
 
 Biểu đồ phân bố độ dài trong phạm vi đến `60` từ (Hình 5) cho thấy phân bố của lớp `0` tập trung dày hơn ở các bình luận ngắn (`Q1 = 9,0`, trung vị `16,0` từ) và giảm nhanh khi chiều dài tăng, trong khi phân bố của lớp `1` trải rộng hơn về phía các bình luận dài (`Q1 = 14,0`, trung vị `24,0` từ).
 
-<!-- FIG:04_BAO_CAO/figures/fig_1_3_do_dai_theo_nhan.png|Hình 5. Phân bố độ dài bình luận theo hai nhãn cảm xúc trong phạm vi tối đa 60 từ.|5.6 -->
+<!-- FIG:01_TRAIN_MODEL/outputs_v2/figures/fig_1_3_do_dai_theo_nhan.png|Hình 5. Phân bố độ dài bình luận theo hai nhãn cảm xúc trong phạm vi tối đa 60 từ.|5.6 -->
 
 ## 2.7. Phân tích unigram (`Q2a`) và bigram (`Q2b`)
 Để tìm hiểu các từ và cụm từ nội dung phổ biến trong bình luận tiêu cực, bảng thống kê `Q2a` và `Q2b` (Bảng 2.8) lọc bỏ stopword tiếng Anh (giữ lại nhóm từ phủ định như `not`, `no`, `never`, `cannot`), tách bạch tổng số lần xuất hiện với số bình luận chứa token, đồng thời trích xuất bigram trên chuỗi token đã lọc (`[a-z0-9]+`, độ dài `2–100` ký tự; do đó bigram là hai token liên tiếp sau lọc chứ không mặc định là hai từ liền kề trong câu gốc). Lưu ý rằng truy vấn `Q4` trong bộ khảo sát từ vựng ban đầu trùng lặp thông tin tần suất từ đơn với `Q2a`, nên đã được gộp trực tiếp vào bảng `Q2a` để tránh lặp nội dung.
 
 | Top Unigram lớp 1 (`Q2a`, đã lọc stopword) | Tần suất lớp 1 | Số bình luận lớp 1 | Tần suất lớp 0 | Top Bigram lớp 1 (`Q2b`, đã lọc stopword) | Tần suất lớp 1 | Tần suất lớp 0 |
 |---|---:|---:|---:|---|---:|---:|
-| `modi` | 35.937 | 30.854 | 121.294 | `narendra modi` | 1.745 | 8.511 |
+| `modi` | 35.937 | 30.854 | 121.293 | `narendra modi` | 1.745 | 8.511 |
 | `not` | 16.893 | 12.888 | 42.470 | `modi govt` | 1.227 | 3.414 |
 | `india` | 7.512 | 6.049 | 26.031 | `rahul gandhi` | 809 | 2.461 |
 | `people` | 5.593 | 4.622 | 13.627 | `black money` | 730 | 383 |
@@ -219,52 +219,52 @@ Ngoài ra, truy vấn `SQL_LOG_ODDS` chạy trên `sqlite3` trong bộ nhớ (đ
 | `poor` | 1 | 23 | 52,818 | 9,933 |
 
 ## 2.9. Tổng hợp đặc điểm chung của bình luận tiêu cực
-Từ bốn phân tích `Q1–Q3` và `Q5`, đặc điểm chung của bình luận tiêu cực trong tập dữ liệu thể hiện qua ba điểm chính. Trước hết, lớp Tiêu cực tập trung nhiều từ ngữ phê phán và phủ nhận trực tiếp (`poor`, `hate`, `fake`, `bad`, `wrong`, `failed`, `corrupt`), được tách rõ khi xét tỷ lệ tương đối qua `smoothed log-odds`. Tiếp theo, các từ và cụm phủ định xuất hiện ở cả hai lớp (`not` xuất hiện trong `29,75%` mẫu lớp `1` và `21,60%` mẫu lớp `0` trên `Train`), nên không thể dựa vào luật đếm từ phủ định đơn lẻ mà cần kết hợp cụm từ (`n-gram`) và trọng số học từ dữ liệu. Cuối cùng, tỷ lệ nhãn Tiêu cực tăng theo nhóm độ dài (`29,13%` trên Twitter và `30,36%` trên Reddit ở nhóm từ `21` từ trở lên), trong khi các từ khóa chủ đề chính trị xuất hiện nhiều ở cả hai lớp nên cần được kiểm soát trọng số trong bước mô hình hóa.
+Từ bốn phân tích `Q1–Q3` và `Q5`, đặc điểm chung của bình luận tiêu cực trong tập dữ liệu thể hiện qua ba điểm chính. Trước hết, lớp Tiêu cực tập trung nhiều từ ngữ phê phán và phủ nhận trực tiếp (`poor`, `hate`, `fake`, `bad`, `wrong`, `failed`, `corrupt`), được tách rõ khi xét tỷ lệ tương đối qua `smoothed log-odds`. Tiếp theo, các từ và cụm phủ định xuất hiện ở cả hai lớp (`not` xuất hiện trong `29,75%` mẫu lớp `1` và `21,60%` mẫu lớp `0` trên `Train`), nên không thể dựa vào luật đếm từ phủ định đơn lẻ mà cần kết hợp cụm từ (`n-gram`) và trọng số học từ dữ liệu. Cuối cùng, tỷ lệ nhãn Tiêu cực tăng theo nhóm độ dài (`29,13%` trên Twitter và `30,37%` trên Reddit ở nhóm từ `21` từ trở lên), trong khi các từ khóa chủ đề chính trị xuất hiện nhiều ở cả hai lớp nên cần được kiểm soát trọng số trong bước mô hình hóa.
 
 ---
 
 # CHƯƠNG 3. XÂY DỰNG, SO SÁNH VÀ ĐÁNH GIÁ MÔ HÌNH
 
 ## 3.1. Thiết kế thực nghiệm và chia dữ liệu chống rò rỉ
-Nếu chia ngẫu nhiên từng dòng bình luận, các câu gần giống nhau hoặc lặp lại một phần cụm từ rất dễ rơi vào cả `Train` lẫn `Validation`/`Test`, làm kết quả đánh giá bị lạc quan giả tạo. Để ngăn rò rỉ dạng này, `195.898` dòng sạch được gom nhóm theo chữ ký từ vựng `near_sig`, gắn nhãn đại diện (`rep_label`) và nguồn đại diện (`rep_source`) đầu tiên của mỗi nhóm, rồi chia phân tầng `70 / 15 / 15` theo `(rep_label, rep_source)` với `SEED = 42` (Bảng 3.1). Kết quả kiểm tra xác nhận `0` trùng lặp `token_key` và `near_sig` giữa ba tập con nội miền cũng như với hai bộ `Sentiment140` (`359/359` và `498/498` mẫu hợp lệ); phạm vi kiểm tra này giới hạn ở trùng lặp từ vựng theo hai khóa trên và chưa loại trừ hoàn toàn các dạng trùng lặp chủ đề hoặc ngữ nghĩa rộng hơn.
+Nếu chia ngẫu nhiên từng dòng bình luận, các câu gần giống nhau hoặc lặp lại một phần cụm từ rất dễ rơi vào cả `Train` lẫn `Validation`/`Test`, làm kết quả đánh giá bị lạc quan giả tạo. Để ngăn rò rỉ dạng này, `195.895` dòng sạch được gom nhóm theo chữ ký từ vựng `near_sig`, gắn nhãn đại diện (`rep_label`) và nguồn đại diện (`rep_source`) đầu tiên của mỗi nhóm, rồi chia phân tầng `70 / 15 / 15` theo `(rep_label, rep_source)` với `SEED = 42` (Bảng 3.1). Kết quả kiểm tra xác nhận `0` trùng lặp `token_key` và `near_sig` giữa ba tập con nội miền cũng như với hai bộ `Sentiment140` (`359/359` và `498/498` mẫu hợp lệ); phạm vi kiểm tra này giới hạn ở trùng lặp từ vựng theo hai khóa trên và chưa loại trừ hoàn toàn các dạng trùng lặp chủ đề hoặc ngữ nghĩa rộng hơn.
 
 | Tập dữ liệu | Số dòng | Tỷ lệ chia (%) | Nhãn 0 (Không tiêu cực) | Nhãn 1 (Tiêu cực) | Tỷ lệ nhãn 1 (%) |
 |---|---:|---:|---:|---:|---:|
-| `Train` | 137.172 | 70,02% | 106.980 | 30.192 | 22,01% |
-| `Validation` | 29.356 | 14,99% | 22.882 | 6.474 | 22,05% |
-| `Test` | 29.370 | 14,99% | 22.903 | 6.467 | 22,02% |
+| `Train` | 137.162 | 70,02% | 106.970 | 30.192 | 22,01% |
+| `Validation` | 29.351 | 14,98% | 22.879 | 6.472 | 22,05% |
+| `Test` | 29.382 | 15,00% | 22.916 | 6.466 | 22,01% |
 
 ## 3.2. Cross Validation và lựa chọn cấu hình TF-IDF
 Để lựa chọn cấu hình biểu diễn văn bản phù hợp mà không làm rò rỉ từ điển đánh giá, bốn phương án `TF-IDF` được so sánh bằng `5-fold StratifiedGroupKFold` (gom nhóm theo `near_sig`, `0` trùng lặp nhóm giữa train/val ở mọi fold), trong đó bộ trích xuất được fit độc lập bên trong từng fold (`CV_FOLD_MATS`) và chấm bằng `Average Precision (AP)`.
 
 | Cấu hình TF-IDF | Đặc trưng & N-gram | Giới hạn chiều | CV AP (Mean ± SD) | Thời gian (s) | Quyết định |
 |---|---|---:|---:|---:|---|
-| `word_plus_char_wb_40k` | `word (1,2)` 20k + `char_wb (2,5)` 20k | 40.000 | **0,9017 ± 0,0038** | 261,88 | **Được chọn** |
-| `word_40k_sublinear` | `word (1,2)`, `sublinear_tf=True` | 40.000 | 0,8837 ± 0,0047 | 66,12 | Không chọn |
-| `word_40k_rawtf` | `word (1,2)`, `sublinear_tf=False` | 40.000 | 0,8814 ± 0,0047 | 69,52 | Không chọn |
-| `word_100k_sublinear` | `word (1,2)`, `sublinear_tf=True` | 100.000 | 0,8772 ± 0,0053 | 70,59 | Không chọn |
+| `word_plus_char_wb_40k` | `word (1,2)` 20k + `char_wb (2,5)` 20k | 40.000 | **0,9024 ± 0,0014** | 225,63 | **Được chọn** |
+| `word_40k_sublinear` | `word (1,2)`, `sublinear_tf=True` | 40.000 | 0,8842 ± 0,0015 | 57,10 | Không chọn |
+| `word_40k_rawtf` | `word (1,2)`, `sublinear_tf=False` | 40.000 | 0,8821 ± 0,0016 | 59,56 | Không chọn |
+| `word_100k_sublinear` | `word (1,2)`, `sublinear_tf=True` | 100.000 | 0,8775 ± 0,0015 | 60,71 | Không chọn |
 
-Số liệu trong Bảng 3.2 và Hình 8 cho thấy việc tăng từ `40.000` lên `100.000` đặc trưng từ đơn thuần không cải thiện mà còn giảm nhẹ `CV AP` (`0,8837` xuống `0,8772`). Ngược lại, cấu hình kết hợp `word_plus_char_wb_40k` đạt `CV AP = 0,9017 ± 0,0038`, tăng `+0,0180` so với nhánh từ tốt nhất; kết quả này phù hợp với giả thuyết rằng chuỗi ký tự con `char_wb` giúp mô hình nắm bắt thêm biến thể hình thái và lỗi chính tả trên mạng xã hội. Lưu ý rằng vòng chọn TF-IDF sử dụng bộ phân loại tham chiếu cố định `Logistic Regression (L2, C = 1,0)` nên `CV AP = 0,9017` thấp hơn mức `0,9477` ở Bảng 3.5 khi mô hình được tinh chỉnh sang phạt `L1, C = 2,0`. Dù thời gian trích xuất dài hơn (`261,88s`), cấu hình `word_plus_char_wb_40k` được chọn làm không gian đặc trưng chung cho toàn bộ các mô hình học máy.
+Số liệu trong Bảng 3.2 và Hình 8 cho thấy việc tăng từ `40.000` lên `100.000` đặc trưng từ đơn thuần không cải thiện mà còn giảm nhẹ `CV AP` (`0,8842` xuống `0,8775`). Ngược lại, cấu hình kết hợp `word_plus_char_wb_40k` đạt `CV AP = 0,9024 ± 0,0014`, tăng `+0,0182` so với nhánh từ tốt nhất; kết quả này phù hợp với giả thuyết rằng chuỗi ký tự con `char_wb` giúp mô hình nắm bắt thêm biến thể hình thái và lỗi chính tả trên mạng xã hội. Lưu ý rằng vòng chọn TF-IDF sử dụng bộ phân loại tham chiếu cố định `Logistic Regression (L2, C = 1,0)` nên `CV AP = 0,9024` thấp hơn mức `0,9491` ở Bảng 3.5 khi mô hình được tinh chỉnh sang phạt `L1, C = 2,0`. Dù thời gian trích xuất dài hơn (`225,63s`), cấu hình `word_plus_char_wb_40k` được chọn làm không gian đặc trưng chung cho toàn bộ các mô hình học máy.
 
-<!-- FIG:04_BAO_CAO/figures/fig_tfidf_cv_comparison.png|Hình 8. So sánh Average Precision (AP) qua 5-fold StratifiedGroupKFold của 4 cấu hình TF-IDF.|5.8 -->
+<!-- FIG:01_TRAIN_MODEL/outputs_v2/figures/fig_tfidf_cv_comparison.png|Hình 8. So sánh Average Precision (AP) qua 5-fold StratifiedGroupKFold của 4 cấu hình TF-IDF.|5.8 -->
 
 ## 3.3. Xử lý mất cân bằng lớp và lựa chọn ngưỡng
 Trước tình trạng lớp Tiêu cực chỉ chiếm `22,01%` ở tập `Train`, trên cấu hình thử nghiệm `Logistic Regression L1, C = 1,0`, ngưỡng mặc định `0,5` thiên về lớp đa số và làm giảm mạnh `Recall`. Năm phương án xử lý mất cân bằng được thử nghiệm trên cấu hình cố định này (tách biệt với `C = 2,0` của mô hình cuối), trong đó mọi thao tác lấy mẫu lại chỉ tác động trên `Train` (Bảng 3.3).
 
 | Phương án | Cơ chế tác động | Số mẫu Train | Ngưỡng Val | Precision | Recall | F1 Val | Average Precision (AP) | Thời gian (s) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| **2. Tự nhiên + Tối ưu ngưỡng** | Thay đổi quy tắc quyết định | 137.172 | 0,3534 | 0,8960 | 0,9299 | **0,9126** | 0,9498 | 6,51 |
-| 5. Random Oversampling (1:1) | Tăng mẫu lớp 1 trong Train | 213.960 | 0,5708 | 0,8888 | 0,9356 | 0,9116 | **0,9501** | 14,01 |
-| 3. `class_weight=balanced` | Thay đổi trọng số hàm mất mát | 137.172 | 0,6287 | 0,8939 | 0,9277 | 0,9105 | 0,9475 | 10,12 |
-| 1. Tự nhiên (ngưỡng 0,5) | Giữ nguyên phân bố & ngưỡng | 137.172 | 0,5000 | **0,9266** | 0,8574 | 0,8907 | 0,9498 | 7,10 |
-| 4. Random Undersampling (1:1) | Giảm mẫu lớp 0 trong Train | 60.384 | 0,5550 | 0,8496 | 0,9320 | 0,8889 | 0,9288 | 2,89 |
+| **2. Tự nhiên + Tối ưu ngưỡng** | Thay đổi quy tắc quyết định | 137.162 | 0,3357 | 0,8893 | 0,9362 | **0,9122** | **0,9481** | 5,81 |
+| 5. Random Oversampling (1:1) | Tăng mẫu lớp 1 trong Train | 213.936 | 0,5767 | 0,8867 | 0,9334 | 0,9095 | 0,9478 | 11,87 |
+| 3. `class_weight=balanced` | Thay đổi trọng số hàm mất mát | 137.162 | 0,5913 | 0,8807 | **0,9401** | 0,9094 | 0,9457 | 9,15 |
+| 1. Tự nhiên (ngưỡng 0,5) | Giữ nguyên phân bố & ngưỡng | 137.162 | 0,5000 | **0,9221** | 0,8591 | 0,8895 | 0,9481 | 6,41 |
+| 4. Random Undersampling (1:1) | Giảm mẫu lớp 0 trong Train | 60.388 | 0,5914 | 0,8530 | 0,9231 | 0,8866 | 0,9268 | 2,63 |
 
-Như thể hiện ở Hình 9, việc giữ nguyên phân bố tự nhiên và điều chỉnh ngưỡng trên `Validation` đạt `F1 = 0,9126` với thời gian `6,51s`, nhỉnh hơn nhẹ so với Random Oversampling (`0,9116`) và `class_weight=balanced` (`0,9105`), đồng thời tránh làm biến dạng phân bố lớp huấn luyện hay mất thông tin như Undersampling (`0,8889`). Kết luận này được rút ra trên cấu hình `LR L1, C = 1,0` (với xác suất đầu ra chưa qua hiệu chỉnh *calibration*), và là cơ sở để ưu tiên giữ phân bố tự nhiên kết hợp tối ưu ngưỡng trong bước so sánh mô hình chính.
+Như thể hiện ở Hình 9, việc giữ nguyên phân bố tự nhiên và điều chỉnh ngưỡng trên `Validation` đạt `F1 = 0,9122` với thời gian `5,81s`, nhỉnh hơn nhẹ so với Random Oversampling (`0,9095`) và `class_weight=balanced` (`0,9094`), đồng thời tránh làm biến dạng phân bố lớp huấn luyện hay mất thông tin như Undersampling (`0,8866`). Kết luận này được rút ra trên cấu hình `LR L1, C = 1,0` (với xác suất đầu ra chưa qua hiệu chỉnh *calibration*), và là cơ sở để ưu tiên giữ phân bố tự nhiên kết hợp tối ưu ngưỡng trong bước so sánh mô hình chính.
 
-<!-- FIG:04_BAO_CAO/figures/fig_balancing_comparison.png|Hình 9. So sánh 5 phương án xử lý mất cân bằng lớp và tối ưu ngưỡng trên Validation (LR L1, C=1.0).|6.0 -->
+<!-- FIG:01_TRAIN_MODEL/outputs_v2/figures/fig_balancing_comparison.png|Hình 9. So sánh 5 phương án xử lý mất cân bằng lớp và tối ưu ngưỡng trên Validation (LR L1, C=1.0).|6.0 -->
 
 ## 3.4. Huấn luyện, tinh chỉnh siêu tham số và so sánh thực nghiệm L1 vs L2
-Các mô hình được đánh giá trên cùng tập `Validation` (`29.356` mẫu) và cùng bộ chỉ số, nhưng sử dụng ngân sách tinh chỉnh khác nhau tùy đặc thù chi phí tính toán: `Logistic Regression`, `LinearSVC` và `Multinomial Naive Bayes` dùng `5-fold StratifiedGroupKFold` tối ưu theo `AP`, trong khi `Random Forest` và `MLP` dùng lưới 3 cấu hình trên `Validation` (`MLP` bật `early_stopping=True` với 10% tách nội bộ ngẫu nhiên chưa kiểm soát `near_sig`, `max_iter=25`). Riêng `LinearSVC` áp dụng ngưỡng hội tụ khác nhau giữa `L1` (`tol=1e-1, max_iter=120`) và `L2` (`tol=5e-3, max_iter=1000`). Bảng 3.4 tổng hợp cấu hình tốt nhất của từng thuật toán.
+Các mô hình được đánh giá trên cùng tập `Validation` (`29.351` mẫu) và cùng bộ chỉ số, nhưng sử dụng ngân sách tinh chỉnh khác nhau tùy đặc thù chi phí tính toán: `Logistic Regression`, `LinearSVC` và `Multinomial Naive Bayes` dùng `5-fold StratifiedGroupKFold` tối ưu theo `AP`, trong khi `Random Forest` và `MLP` dùng lưới 3 cấu hình trên `Validation` (`MLP` bật `early_stopping=True` với 10% tách nội bộ ngẫu nhiên chưa kiểm soát `near_sig`, `max_iter=25`). Riêng `LinearSVC` áp dụng ngưỡng hội tụ khác nhau giữa `L1` (`tol=1e-1, max_iter=120`) và `L2` (`tol=5e-3, max_iter=1000`). Bảng 3.4 tổng hợp cấu hình tốt nhất của từng thuật toán.
 
 | Mô hình | Nhóm | Phương pháp tinh chỉnh | Cấu hình tốt nhất |
 |---|---|---|---|
@@ -278,112 +278,112 @@ Một lựa chọn thiết kế cần kiểm chứng đối với mô hình tuy�
 
 | Cấu hình (`So sánh thực nghiệm L1 và L2`) | Giá trị `C` tối ưu (5-fold CV) | CV AP (Mean ± SD) | Val F1 | Hệ số khác 0 | Top 100 thuộc VADER (tham chiếu) |
 |---|---:|---|---:|---:|---:|
-| `LogisticRegression L1` | 2,0 | 0,9477 ± 0,0027 | **0,9185** | 4.766 / 40.000 | 71 / 100 |
-| `LogisticRegression L2` | 5,0 | 0,9222 ± 0,0031 | 0,8720 | 40.000 / 40.000 | 61 / 100 |
-| `LinearSVC L1` | 1,0 | **0,9494 ± 0,0022** | 0,9176 | 10.696 / 40.000 | 69 / 100 |
-| `LinearSVC L2` | 1,0 | 0,9296 ± 0,0028 | 0,8821 | 40.000 / 40.000 | 59 / 100 |
+| `LogisticRegression L1` | 2,0 | 0,9491 ± 0,0008 | **0,9177** | 4.762 / 40.000 | 72 / 100 |
+| `LogisticRegression L2` | 5,0 | 0,9233 ± 0,0017 | 0,8653 | 40.000 / 40.000 | 63 / 100 |
+| `LinearSVC L1` | 1,0 | **0,9509 ± 0,0010** | 0,9165 | 10.456 / 40.000 | 68 / 100 |
+| `LinearSVC L2` | 1,0 | 0,9312 ± 0,0016 | 0,8799 | 40.000 / 40.000 | 60 / 100 |
 
-Kết quả cho thấy trong phạm vi cấu hình và ngân sách hội tụ đã khảo sát, điều chuẩn `L1` tạo nghiệm thưa gọn hơn (`4.766 / 40.000` hệ số khác `0` với `Logistic Regression`, `10.696 / 40.000` với `LinearSVC`, so với `40.000 / 40.000` ở `L2`) và đạt `Validation F1` cao hơn `L2` (`+0,0465` với `Logistic Regression` và `+0,0355` với `LinearSVC`). Tuy nhiên, không suy diễn mọi đặc trưng bị đưa về `0` đều là nhiễu, cũng như không khẳng định `L2` không bao giờ có thể tạo hệ số bằng `0` trong mọi bài toán. Việc số vòng lặp thực tế dừng sớm trước `max_iter` chỉ phản ánh thuật toán đã thỏa tiêu chí dừng `tol`, còn cột `Top 100 thuộc VADER` lấy từ tệp kết quả đã lưu để tham khảo thêm (mã trích xuất Top 100 không nằm trong notebook hiện tại nên không dùng để suy diễn công cụ gán nhãn gốc).
+Kết quả cho thấy trong phạm vi cấu hình và ngân sách hội tụ đã khảo sát, điều chuẩn `L1` tạo nghiệm thưa gọn hơn (`4.762 / 40.000` hệ số khác `0` với `Logistic Regression`, `10.456 / 40.000` với `LinearSVC`, so với `40.000 / 40.000` ở `L2`) và đạt `Validation F1` cao hơn `L2` (`+0,0524` với `Logistic Regression` và `+0,0366` với `LinearSVC`). Tuy nhiên, không suy diễn mọi đặc trưng bị đưa về `0` đều là nhiễu, cũng như không khẳng định `L2` không bao giờ có thể tạo hệ số bằng `0` trong mọi bài toán. Việc số vòng lặp thực tế dừng sớm trước `max_iter` chỉ phản ánh thuật toán đã thỏa tiêu chí dừng `tol`, còn cột `Top 100 thuộc VADER` lấy từ tệp kết quả đã lưu để tham khảo thêm (mã trích xuất Top 100 không nằm trong notebook hiện tại nên không dùng để suy diễn công cụ gán nhãn gốc).
 
-<!-- FIG:04_BAO_CAO/figures/fig_l1_l2_comparison.png|Hình 10. So sánh thực nghiệm phạt L1 và L2 trên Logistic Regression và LinearSVC.|5.8 -->
+<!-- FIG:01_TRAIN_MODEL/outputs_v2/figures/fig_l1_l2_comparison.png|Hình 10. So sánh thực nghiệm phạt L1 và L2 trên Logistic Regression và LinearSVC.|5.8 -->
 
 ## 3.5. Lựa chọn ngưỡng quyết định trên Validation
-Trên `29.356` mẫu `Validation`, việc hạ ngưỡng quyết định của `Logistic Regression (L1, C = 2,0)` từ mốc mặc định `0,5000` xuống `0,3631` giúp tăng `Recall` lớp Tiêu cực trong khi vẫn duy trì `Precision` trên `0,90`, đưa `F1` đạt cực đại `0,9185` (Hình 11). Vì `predict_proba` chưa qua hiệu chỉnh xác suất, ngưỡng `0,3631` được hiểu như điểm cắt tối ưu hóa `F1` cho bộ phân loại nhị phân trên tập dữ liệu nghiên cứu.
+Trên `29.351` mẫu `Validation`, việc hạ ngưỡng quyết định của `Logistic Regression (L1, C = 2,0)` từ mốc mặc định `0,5000` xuống `0,3400` giúp tăng `Recall` lớp Tiêu cực trong khi vẫn duy trì `Precision` trên `0,90`, đưa `F1` đạt cực đại `0,9177` (Hình 11). Vì `predict_proba` chưa qua hiệu chỉnh xác suất, ngưỡng `0,3400` được hiểu như điểm cắt tối ưu hóa `F1` cho bộ phân loại nhị phân trên tập dữ liệu nghiên cứu.
 
 <!-- FIG:04_BAO_CAO/figures/fig_threshold_tradeoff.png|Hình 11. Đường đánh đổi Precision, Recall và F1 lớp Tiêu cực theo ngưỡng quyết định trên Validation.|5.8 -->
 
 ## 3.6. Bảng xếp hạng Validation, lựa chọn mô hình và Bootstrap
-Tổng hợp kết quả xếp hạng trên `29.356` mẫu `Validation` được trình bày trong Bảng 3.6 và trực quan hóa ở Hình 12. Hai mô hình tuyến tính điều chuẩn `L1` là `Logistic Regression` (`F1 = 0,9185`) và `LinearSVC` (`F1 = 0,9176`) đạt kết quả cao hơn rõ rệt so với nhóm còn lại gồm `MLP` (`0,8503`), `Random Forest` (`0,7142`), `Naive Bayes` (`0,6741`), `VADER` (`0,5028`) và `Pre-trained Twitter-RoBERTa` (`0,4935`).
+Tổng hợp kết quả xếp hạng trên `29.351` mẫu `Validation` được trình bày trong Bảng 3.6 và trực quan hóa ở Hình 12. Hai mô hình tuyến tính điều chuẩn `L1` là `Logistic Regression` (`F1 = 0,9177`) và `LinearSVC` (`F1 = 0,9165`) đạt kết quả cao hơn rõ rệt so với nhóm còn lại gồm `MLP` (`0,8596`), `Random Forest` (`0,7114`), `Naive Bayes` (`0,6754`), `VADER` (`0,5019`) và `Pre-trained Twitter-RoBERTa` (`0,4933`).
 
 | Mô hình | Loại | F1 CV ± SD | F1 Val | Precision | Recall | Average Precision (AP) | Ngưỡng | Thời gian (s) |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| **Logistic Regression** | Đã học | 0,8950 ± 0,0033 | **0,9185** | **0,9082** | **0,9291** | 0,9539 | 0,3631 | 364,51 |
-| Linear SVM (`LinearSVC`) | Đã học | **0,9020 ± 0,0021** | 0,9176 | 0,9073 | 0,9282 | **0,9545** | -0,1678* | 684,97 |
-| MLP (`ANN`) | Đã học | — | 0,8503 | 0,8407 | 0,8601 | 0,9228 | 0,3589 | 793,14 |
-| Random Forest | Đã học | — | 0,7142 | 0,6582 | 0,7807 | 0,7632 | 0,2703 | 362,73 |
-| Naive Bayes (`MultinomialNB`) | Bổ sung | 0,6580 ± 0,0052 | 0,6741 | 0,6443 | 0,7068 | 0,7375 | 0,3858 | 17,36 |
-| VADER (lexicon) | Tham chiếu | — | 0,5028 | 0,4251 | 0,6154 | 0,4282 | 0,0000 | 0,00 |
-| Pre-trained Twitter-RoBERTa | Mở rộng | — | 0,4935 | 0,3844 | 0,6892 | 0,4538 | 0,4790 | 1.691,80 |
+| **Logistic Regression** | Đã học | 0,8958 ± 0,0027 | **0,9177** | 0,9010 | **0,9351** | 0,9526 | 0,3400 | 281,56 |
+| Linear SVM (`LinearSVC`) | Đã học | **0,9020 ± 0,0006** | 0,9165 | **0,9062** | 0,9271 | **0,9531** | -0,1594* | 464,70 |
+| MLP (`ANN`) | Đã học | — | 0,8596 | 0,8561 | 0,8631 | 0,9249 | 0,3161 | 1.030,97 |
+| Random Forest | Đã học | — | 0,7114 | 0,6594 | 0,7723 | 0,7622 | 0,2758 | 258,86 |
+| Naive Bayes (`MultinomialNB`) | Bổ sung | 0,6563 ± 0,0058 | 0,6754 | 0,6541 | 0,6981 | 0,7397 | 0,3996 | 13,84 |
+| VADER (lexicon) | Tham chiếu | — | 0,5019 | 0,4239 | 0,6150 | 0,4306 | 0,0000 | 0,00 |
+| Pre-trained Twitter-RoBERTa | Mở rộng | — | 0,4933 | 0,3842 | 0,6889 | 0,4552 | 0,4790 | 1.547,99 |
 | Majority (all 0) | Tham chiếu | — | 0,0000 | 0,0000 | 0,0000 | 0,2205 | — | 0,00 |
 
-*Ghi chú: Giá trị `F1 CV ± SD` được tính tại ngưỡng mặc định (`0,5` đối với `predict_proba` và `0,0` đối với `decision_function`) trước bước tối ưu ngưỡng trên `Validation`. Ngưỡng `-0,1678` của `LinearSVC` tính trên `decision_function`. Cột `Thời gian (s)` của các mô hình học máy là tổng thời gian tinh chỉnh và huấn luyện mô hình cuối (`Random Forest` thấp hơn `Logistic Regression` do chỉ chạy lưới 3 cấu hình), còn `1.691,80s` của `RoBERTa` là thời gian suy luận trên CPU nên không so sánh trực tiếp với thời gian huấn luyện.*
+*Ghi chú: Giá trị `F1 CV ± SD` được tính tại ngưỡng mặc định (`0,5` đối với `predict_proba` và `0,0` đối với `decision_function`) trước bước tối ưu ngưỡng trên `Validation`. Ngưỡng `-0,1594` của `LinearSVC` tính trên `decision_function`. Cột `Thời gian (s)` của các mô hình học máy là tổng thời gian tinh chỉnh và huấn luyện mô hình cuối (`Random Forest` thấp hơn `Logistic Regression` do chỉ chạy lưới 3 cấu hình), còn `1.547,99s` của `RoBERTa` là thời gian suy luận trên CPU nên không so sánh trực tiếp với thời gian huấn luyện.*
 
-<!-- FIG:04_BAO_CAO/figures/fig_3_1_xep_hang_mo_hinh_validation.png|Hình 12. Xếp hạng mô hình trên tập Validation theo F1 lớp 1 và Average Precision (AP).|6.0 -->
+<!-- FIG:01_TRAIN_MODEL/outputs_v2/figures/fig_3_1_xep_hang_mo_hinh_validation.png|Hình 12. Xếp hạng mô hình trên tập Validation theo F1 lớp 1 và Average Precision (AP).|6.0 -->
 
 Để kiểm tra độ ổn định của thứ hạng trên `Validation`, nghiên cứu thực hiện `Paired Bootstrap` (`n = 1.000`, `seed = 42`) so sánh `Logistic Regression` với từng mô hình còn lại (Bảng 3.7 và Hình 13).
 
 | So sánh ghép cặp trên Validation (`Paired Bootstrap n = 1.000, seed = 42`) | Chênh lệch trung bình (`LR − Mô hình`) | Bootstrap 95% CI | Khoảng tin cậy loại trừ 0 |
 |---|---:|---|---|
-| `Logistic Regression vs Linear SVM (LinearSVC)` | +0,0008 | `[-0,0020; +0,0036]` | Không |
-| `Logistic Regression vs MLP (ANN)` | +0,0683 | `[+0,0628; +0,0737]` | Có |
+| `Logistic Regression vs Linear SVM (LinearSVC)` | +0,0012 | `[-0,0016; +0,0041]` | Không |
+| `Logistic Regression vs MLP (ANN)` | +0,0582 | `[+0,0526; +0,0636]` | Có |
 | `Logistic Regression vs Random Forest` | +0,2042 | `[+0,1960; +0,2122]` | Có |
 | `Logistic Regression vs Naive Bayes` | +0,2446 | `[+0,2357; +0,2537]` | Có |
 | `Logistic Regression vs VADER (lexicon)` | +0,4155 | `[+0,4056; +0,4256]` | Có |
 | `Logistic Regression vs Majority (all 0)` | +0,9184 | `[+0,9139; +0,9229]` | Có |
 
-Theo quy tắc lựa chọn mô hình đã thiết lập, khi chênh lệch `F1 (Val)` giữa hai mô hình dẫn đầu nhỏ hơn `0,005` và khoảng tin cậy `Paired Bootstrap 95% CI` chứa `0`, hệ thống ưu tiên `Logistic Regression` nhờ khả năng xuất xác suất `predict_proba` trực tiếp. Trên thực tế, chênh lệch quan sát giữa `Logistic Regression` (`0,9185`) và `LinearSVC` (`0,9176`) là `+0,0009`, với trung bình `Bootstrap` ghép cặp `+0,0008` (`95% CI [-0,0020; +0,0036]` chứa `0`, tức chưa có bằng chứng rõ về khác biệt hiệu năng trên `Validation`). Đối với năm mô hình và mốc còn lại được kiểm định trong Bảng 3.7 (`MLP`, `Random Forest`, `Naive Bayes`, `VADER` và `Majority`), khoảng tin cậy `95% CI` của hiệu `F1` đều loại trừ `0` theo chiều có lợi cho `Logistic Regression` (`Pre-trained Twitter-RoBERTa` không nằm trong bảng kiểm định Bootstrap này). Vì vậy, `Logistic Regression (L1, C = 2,0)` với ngưỡng `0,3631` được chọn làm mô hình triển khai chính thức.
+Theo quy tắc lựa chọn mô hình đã thiết lập, khi chênh lệch `F1 (Val)` giữa hai mô hình dẫn đầu nhỏ hơn `0,005` và khoảng tin cậy `Paired Bootstrap 95% CI` chứa `0`, hệ thống ưu tiên `Logistic Regression` nhờ khả năng xuất xác suất `predict_proba` trực tiếp. Trên thực tế, chênh lệch quan sát giữa `Logistic Regression` (`0,9177`) và `LinearSVC` (`0,9165`) là `+0,0012`, với trung bình `Bootstrap` ghép cặp `+0,0012` (`95% CI [-0,0016; +0,0041]` chứa `0`, tức chưa có bằng chứng rõ về khác biệt hiệu năng trên `Validation`). Đối với năm mô hình và mốc còn lại được kiểm định trong Bảng 3.7 (`MLP`, `Random Forest`, `Naive Bayes`, `VADER` và `Majority`), khoảng tin cậy `95% CI` của hiệu `F1` đều loại trừ `0` theo chiều có lợi cho `Logistic Regression` (`Pre-trained Twitter-RoBERTa` không nằm trong bảng kiểm định Bootstrap này). Vì vậy, `Logistic Regression (L1, C = 2,0)` với ngưỡng `0,3400` được chọn làm mô hình triển khai chính thức.
 
 <!-- FIG:04_BAO_CAO/figures/fig_bootstrap_ci.png|Hình 13. Khoảng tin cậy Bootstrap 95% của chênh lệch F1 Validation giữa Logistic Regression và các mô hình đối chứng.|5.8 -->
 
-## 3.7. Đánh giá hậu nghiệm trên Test (`29.370` mẫu)
-Sau khi khóa lựa chọn mô hình từ `Validation`, `Logistic Regression (L1, C = 2,0)` được đánh giá hậu nghiệm trên `29.370` mẫu `Test` (Bảng 3.8). Kết quả trên `Test` duy trì sự ổn định rất sát với `Validation`: `F1 = 0,9164` (`[0,9116; 0,9211]`), `Precision = 0,9086`, `Recall = 0,9242`, `Average Precision = 0,9554` và `ROC-AUC = 0,9823`.
+## 3.7. Đánh giá hậu nghiệm trên Test (`29.382` mẫu)
+Sau khi khóa lựa chọn mô hình từ `Validation`, `Logistic Regression (L1, C = 2,0)` được đánh giá hậu nghiệm trên `29.382` mẫu `Test` (Bảng 3.8). Kết quả trên `Test` duy trì sự ổn định rất sát với `Validation`: `F1 = 0,9185` (`[0,9132; 0,9228]`), `Precision = 0,9062`, `Recall = 0,9310`, `Average Precision = 0,9543` và `ROC-AUC = 0,9824`.
 
-| Chỉ số trên Test (`29.370` mẫu) | Giá trị | Bootstrap 95% CI | Ý nghĩa |
+| Chỉ số trên Test (`29.382` mẫu) | Giá trị | Bootstrap 95% CI | Ý nghĩa |
 |---|---:|---|---|
-| Accuracy | 0,9629 | — | Tỷ lệ dự đoán đúng tổng thể (`28.279 / 29.370`) |
-| Balanced Accuracy | 0,9490 | — | Trung bình độ nhạy hai lớp |
-| Specificity (lớp 0) | 0,9738 | — | Tỷ lệ nhận đúng bình luận Không tiêu cực (`22.302 / 22.903`) |
-| Precision (lớp 1) | 0,9086 | `[0,9020; 0,9158]` | Tỷ lệ chính xác khi dự đoán Tiêu cực (`5.977 / 6.578`) |
-| Recall (lớp 1) | 0,9242 | `[0,9181; 0,9305]` | Tỷ lệ bao phủ các mẫu Tiêu cực thực tế (`5.977 / 6.467`) |
-| **F1 (lớp 1)** | **0,9164** | **`[0,9116; 0,9211]`** | **Trung bình điều hòa Precision và Recall lớp 1** |
-| **Average Precision (AP)** | **0,9554** | **`[0,9514; 0,9592]`** | **Độ chính xác trung bình trên đường cong PR** |
-| ROC-AUC | 0,9823 | `[0,9806; 0,9839]` | Diện tích dưới đường cong ROC |
+| Accuracy | 0,9636 | — | Tỷ lệ dự đoán đúng tổng thể (`28.313 / 29.382`) |
+| Balanced Accuracy | 0,9519 | — | Trung bình độ nhạy hai lớp |
+| Specificity (lớp 0) | 0,9728 | — | Tỷ lệ nhận đúng bình luận Không tiêu cực (`22.293 / 22.916`) |
+| Precision (lớp 1) | 0,9062 | `[0,8984; 0,9129]` | Tỷ lệ chính xác khi dự đoán Tiêu cực (`6.020 / 6.643`) |
+| Recall (lớp 1) | 0,9310 | `[0,9248; 0,9367]` | Tỷ lệ bao phủ các mẫu Tiêu cực thực tế (`6.020 / 6.466`) |
+| **F1 (lớp 1)** | **0,9185** | **`[0,9132; 0,9228]`** | **Trung bình điều hòa Precision và Recall lớp 1** |
+| **Average Precision (AP)** | **0,9543** | **`[0,9494; 0,9588]`** | **Độ chính xác trung bình trên đường cong PR** |
+| ROC-AUC | 0,9824 | `[0,9803; 0,9843]` | Diện tích dưới đường cong ROC |
 
-Ma trận nhầm lẫn trên `Test` (Hình 14) ghi nhận `22.302` dự đoán đúng lớp `0`, `5.977` dự đoán đúng lớp `1`, cùng `601` dương tính giả (`FP`) và `490` âm tính giả (`FN`). Đường cong Precision–Recall (Hình 15) cho thấy điểm hoạt động tại ngưỡng `0,3631` đạt mức cân bằng phù hợp giữa độ chính xác và độ phủ lớp Tiêu cực. Cần lưu ý rằng tập `Test` đã được tiếp xúc qua các vòng nghiên cứu trước đó nên kết quả này mang ý nghĩa đánh giá hậu nghiệm chứ không đại diện cho một tập holdout chưa từng tiếp xúc.
+Ma trận nhầm lẫn trên `Test` (Hình 14) ghi nhận `22.293` dự đoán đúng lớp `0`, `6.020` dự đoán đúng lớp `1`, cùng `623` dương tính giả (`FP`) và `446` âm tính giả (`FN`). Đường cong Precision–Recall (Hình 15) cho thấy điểm hoạt động tại ngưỡng `0,3400` đạt mức cân bằng phù hợp giữa độ chính xác và độ phủ lớp Tiêu cực. Cần lưu ý rằng tập `Test` đã được tiếp xúc qua các vòng nghiên cứu trước đó nên kết quả này mang ý nghĩa đánh giá hậu nghiệm chứ không đại diện cho một tập holdout chưa từng tiếp xúc.
 
-<!-- FIG:04_BAO_CAO/figures/fig_3_2_ma_tran_nham_lan_test.png|Hình 14. Ma trận nhầm lẫn trên Test (29.370 mẫu): TN=22.302, FP=601, FN=490, TP=5.977.|5.2 -->
+<!-- FIG:01_TRAIN_MODEL/outputs_v2/figures/fig_3_2_ma_tran_nham_lan_test.png|Hình 14. Ma trận nhầm lẫn trên Test (29.382 mẫu): TN=22.293, FP=623, FN=446, TP=6.020.|5.2 -->
 
-<!-- FIG:04_BAO_CAO/figures/fig_3_3_pr_curve_test.png|Hình 15. Đường cong Precision–Recall trên Test (AP = 0,9554) kèm điểm hoạt động tại ngưỡng 0,3631 và mức nền ngẫu nhiên 0,2202.|5.6 -->
+<!-- FIG:01_TRAIN_MODEL/outputs_v2/figures/fig_3_3_pr_curve_test.png|Hình 15. Đường cong Precision–Recall trên Test (AP = 0,9543) kèm điểm hoạt động tại ngưỡng 0,3400 và mức nền ngẫu nhiên 0,2202.|5.6 -->
 
 ## 3.8. Phân tích lỗi dự đoán trên tập Test
-Nhằm tìm hiểu đặc điểm của `1.091` trường hợp dự đoán sai trên tập `Test` (`3,71%` tổng số mẫu), toàn bộ lỗi được phân thành bốn nhóm loại trừ lẫn nhau theo thứ tự ưu tiên cố định: `(1) Điểm số gần ngưỡng` (`±0,08` quanh `0,3631`) → `(2) Có từ phủ định` → `(3) Văn bản từ 25 từ` → `(4) Nhóm khác / chưa phân loại`. Theo quy tắc ưu tiên này, một bình luận vừa chứa từ phủ định vừa có điểm số sát ngưỡng sẽ được xếp vào nhóm `(1)` trước; do đó tỷ lệ `36,57%` của nhóm phủ định phản ánh phần lỗi rơi vào nhóm theo thứ tự ưu tiên trên chứ không phải tổng số mọi lỗi có chứa từ phủ định.
+Nhằm tìm hiểu đặc điểm của `1.069` trường hợp dự đoán sai trên tập `Test` (`3,64%` tổng số mẫu), toàn bộ lỗi được phân thành bốn nhóm loại trừ lẫn nhau theo thứ tự ưu tiên cố định: `(1) Điểm số gần ngưỡng` (`±0,08` quanh `0,3400`) → `(2) Có từ phủ định` → `(3) Văn bản từ 25 từ` → `(4) Nhóm khác / chưa phân loại`. Theo quy tắc ưu tiên này, một bình luận vừa chứa từ phủ định vừa có điểm số sát ngưỡng sẽ được xếp vào nhóm `(1)` trước; do đó tỷ lệ `36,67%` của nhóm phủ định phản ánh phần lỗi rơi vào nhóm theo thứ tự ưu tiên trên chứ không phải tổng số mọi lỗi có chứa từ phủ định.
 
-| Nhóm lỗi (theo thứ tự ưu tiên loại trừ) | FP | FN | Tổng số lỗi | Tỷ lệ / 1.091 lỗi |
+| Nhóm lỗi (theo thứ tự ưu tiên loại trừ) | FP | FN | Tổng số lỗi | Tỷ lệ / 1.069 lỗi |
 |---|---:|---:|---:|---:|
-| `Điểm số gần ngưỡng` (`±0,08` quanh `0,3631`, ưu tiên 1) | 117 | 125 | 242 | 22,18% |
-| `Có từ phủ định` (ưu tiên 2) | 222 | 177 | 399 | 36,57% |
-| `Văn bản từ 25 từ` (ưu tiên 3) | 129 | 84 | 213 | 19,52% |
-| `Nhóm khác / chưa phân loại` (ưu tiên 4) | 133 | 104 | 237 | 21,72% |
-| **Tổng cộng** | **601** | **490** | **1.091** | **100,00%** |
+| `Điểm số gần ngưỡng` (`±0,08` quanh `0,3400`, ưu tiên 1) | 127 | 119 | 246 | 23,01% |
+| `Có từ phủ định` (ưu tiên 2) | 233 | 159 | 392 | 36,67% |
+| `Văn bản từ 25 từ` (ưu tiên 3) | 137 | 80 | 217 | 20,30% |
+| `Nhóm khác / chưa phân loại` (ưu tiên 4) | 126 | 88 | 214 | 20,02% |
+| **Tổng cộng** | **623** | **446** | **1.069** | **100,00%** |
 
-Như minh họa ở Hình 16 và các ví dụ cụ thể trong Bảng 3.10, các trường hợp dự đoán sai có những đặc điểm quan sát được điển hình như: bình luận ngắn chứa từ phủ định (`not shocking true`), bình luận dài từ `25` từ trở lên chứa các từ có hệ số dương trong mô hình (`poor`, `hatred`), hoặc các câu có xác suất dự đoán nằm sát ranh giới `0,3631` (`0,2836`). Cần phân biệt hệ số mô hình (`w`) với mức đóng góp thực tế của từng đặc trưng vào hàm quyết định (`w × x` sau khi nhân giá trị TF-IDF); do chưa phân rã đóng góp riêng lẻ cho từng mẫu, các từ có hệ số dương trong Bảng 3.10 chỉ được ghi nhận như đặc điểm quan sát chứ không kết luận nguyên nhân trực tiếp dẫn tới dự đoán sai.
+Như minh họa ở Hình 16 và các ví dụ cụ thể trong Bảng 3.10, các trường hợp dự đoán sai có những đặc điểm quan sát được điển hình như: bình luận chứa từ phủ định nằm sát ranh giới `0,3400` (`0,3720`), bình luận có cụm phủ định/từ cảm xúc mạnh bị dự đoán nhầm (`0,5173`), bình luận dài từ `25` từ trở lên (`0,6309`), hoặc câu ngắn thiếu ngữ cảnh (`0,0328`).
 
-<!-- FIG:04_BAO_CAO/figures/fig_error_groups.png|Hình 16. Phân bố 4 nhóm lỗi mô tả trên tập Test theo thứ tự ưu tiên loại trừ.|5.6 -->
+<!-- FIG:01_TRAIN_MODEL/outputs_v2/figures/fig_error_groups.png|Hình 16. Phân bố 4 nhóm lỗi mô tả trên tập Test theo thứ tự ưu tiên loại trừ.|5.6 -->
 
 | Văn bản mẫu | Nhãn tham chiếu | Dự đoán | Score | Nhóm lỗi | Đặc điểm quan sát |
 |---|---:|---:|---:|---|---|
-| `strange that you can not see politicizing asat modi...` | 1 | 0 | 0,2836 | Điểm số gần ngưỡng | Cách ngưỡng `0,3631` chỉ `0,0796` (`<= 0,08`) |
-| `not shocking true` | 0 | 1 | 1,0000 | Có từ phủ định | Chứa `not` và nằm xa ngưỡng quyết định |
-| `rahul for love affection modi for hatred violence...` | 0 | 1 | 0,9819 | Văn bản từ 25 từ | Văn bản dài `>= 25` từ, có xuất hiện các từ mang hệ số dương (`poor`: `+19,02`, `hatred`: `+0,82`) |
-| `ozzie fucking vivid` | 0 | 1 | 1,0000 | Nhóm khác / chưa phân loại | `< 25` từ, không thuộc danh sách phủ định, xa ngưỡng |
+| `congress years was not able complete one rafale deal...` | 0 | 1 | 0,3720 | Điểm số gần ngưỡng | Cách ngưỡng `0,3400` chỉ `0,0320` (`<= 0,08`) |
+| `hating modi should declared kind disease...` | 0 | 1 | 0,5173 | Có từ phủ định | Nằm ngoài vùng `±0,08`, chứa ngữ cảnh phủ định/công kích |
+| `unprecedented agrarian crisis record farmers suicide...` | 0 | 1 | 0,6309 | Văn bản từ 25 từ | Văn bản dài `>= 25` từ |
+| `this the new india modi trying build with these leaders...` | 1 | 0 | 0,0328 | Nhóm khác / chưa phân loại | `< 25` từ, không thuộc danh sách phủ định, xa ngưỡng |
 
 ## 3.9. Thực nghiệm Twitter-RoBERTa và đánh giá ngoài miền trên Sentiment140
-Để kiểm chứng khoảng cách giữa mô hình tuyến tính học trên miền chính trị với một mô hình Transformer tiền huấn luyện trên tweet đa chủ đề, mô hình `Pre-trained Twitter-RoBERTa` được chạy suy luận trực tiếp trên CPU mà không tinh chỉnh thêm trên dữ liệu đề tài (`batch_size=32`, pilot `1.000` mẫu mất `65,99s`). Trên tập `Validation` nội miền, mô hình này chỉ đạt `F1 = 0,4935` tại ngưỡng `0,4790` (`Test F1 = 0,4937`), thấp hơn nhiều so với `Logistic Regression` nên không được chọn triển khai cho bài toán nội miền.
+Để kiểm chứng khoảng cách giữa mô hình tuyến tính học trên miền chính trị với một mô hình Transformer tiền huấn luyện trên tweet đa chủ đề, mô hình `Pre-trained Twitter-RoBERTa` được chạy suy luận trực tiếp trên CPU mà không tinh chỉnh thêm trên dữ liệu đề tài (`batch_size=32`, pilot `1.000` mẫu mất `65,99s`). Đầu ra 3 lớp (`negative`, `neutral`, `positive`) được chuyển sang bài toán nhị phân bằng cách lấy xác suất lớp `negative` (`softmax` tại chỉ số `0`) và tối ưu ngưỡng `0,4790` trên `Validation` nội miền (`F1 = 0,4933`, `Test F1 = 0,4941`). Cần lưu ý một hạn chế phương pháp là ngưỡng `0,4790` này được chọn trên tập nhãn proxy nơi `Twitter-RoBERTa` đạt `F1` thấp, sau đó được giữ nguyên khi đánh giá trên `Sentiment140` và triển khai trên ứng dụng web.
 
 Tuy nhiên, kết quả giữa hai mô hình đảo chiều trên bộ tweet thực tế gán nhãn thủ công `Sentiment140` (`testdata.manual.2009.06.14.csv`, Go et al., 2009). Nghiên cứu phân tách rõ ba phiên bản của bộ kiểm thử này: Tập A gồm đầy đủ `498` câu thô (`177` Negative, `139` Neutral, `182` Positive); Tập B gồm `359` câu thô được lọc từ Tập A sau khi bỏ lớp Neutral; và Tập C (`sentiment140_test.csv`) gồm `359` câu đã tiền xử lý sẵn, khớp nhãn với Tập B nhưng không hoàn toàn giống văn bản thô (`358/359` câu khớp sau chuẩn hóa).
 
-Để bảo đảm đánh giá ngoài miền không bị tối ưu hóa theo tập kiểm thử, nghiên cứu giữ nguyên ngưỡng quyết định đã lựa chọn trên `Validation` nội miền: `0,3631495` đối với `Logistic Regression` và `0,478956` đối với `Pre-trained Twitter-RoBERTa`. Các ngưỡng này được áp dụng trực tiếp trên `Sentiment140`, không tìm kiếm lại ngưỡng tối ưu trên Tập A hoặc Tập B.
+Để bảo đảm đánh giá ngoài miền không bị tối ưu hóa theo tập kiểm thử, nghiên cứu giữ nguyên ngưỡng quyết định đã lựa chọn trên `Validation` nội miền: `0,3400009` đối với `Logistic Regression` và `0,478956` đối với `Pre-trained Twitter-RoBERTa`. Các ngưỡng này được áp dụng trực tiếp trên `Sentiment140`, không tìm kiếm lại ngưỡng tối ưu trên Tập A hoặc Tập B.
 
 | Mô hình | Tập dữ liệu | N | Precision | Recall | F1 | Average Precision (AP) | ROC-AUC |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Logistic Regression (Baseline) | Tập A (498 đầy đủ) | 498 | 0,7732 | 0,4237 | 0,5474 | 0,6659 | 0,7291 |
-| **Pre-trained Twitter-RoBERTa** | Tập A (498 đầy đủ) | 498 | **0,9408** | **0,8079** | **0,8693** | **0,9437** | **0,9649** |
-| Logistic Regression (Baseline) | Tập B (359, lọc từ Tập A) | 359 | 0,8523 | 0,4237 | 0,5660 | 0,8120 | 0,8129 |
-| **Pre-trained Twitter-RoBERTa** | Tập B (359, lọc từ Tập A) | 359 | **0,9662** | **0,8079** | **0,8800** | **0,9710** | **0,9741** |
+| Logistic Regression (Baseline) | Tập A (498 đầy đủ) | 498 | 0,7879 | 0,4407 | 0,5652 | 0,6663 | — |
+| **Pre-trained Twitter-RoBERTa** | Tập A (498 đầy đủ) | 498 | **0,9408** | **0,8079** | **0,8693** | **0,9437** | — |
+| Logistic Regression (Baseline) | Tập B (359, lọc từ Tập A) | 359 | 0,8667 | 0,4407 | 0,5843 | 0,8137 | — |
+| **Pre-trained Twitter-RoBERTa** | Tập B (359, lọc từ Tập A) | 359 | **0,9662** | **0,8079** | **0,8800** | **0,9710** | — |
 
-Như thể hiện trong Bảng 3.11, Hình 17, Hình 18 và ma trận nhầm lẫn nhị phân ở Hình 19, `Pre-trained Twitter-RoBERTa` vượt `Logistic Regression` tới `+0,3219` `F1` trên Tập A (`95% CI [0,2604; 0,3889]`) và `+0,3140` trên Tập B (`95% CI [0,2482; 0,3830]`); kết quả ghi nhận thêm trên Tập C cũng cho xu hướng tương tự (`0,8731` so với `0,5627`). Trong khi đó, `Logistic Regression` tuy giữ được `Precision` khá cao (`0,7732` trên Tập A) nhưng `Recall` giảm xuống `0,4237`, bỏ sót `102` trong `177` mẫu Tiêu cực. Kết quả này gợi ý rằng các đặc trưng học được từ miền chính trị có thể chưa bao phủ đầy đủ những cách diễn đạt tiêu cực phổ biến trong tweet đời thường.
+Như thể hiện trong Bảng 3.11, Hình 17, Hình 18 và ma trận nhầm lẫn nhị phân ở Hình 19, `Pre-trained Twitter-RoBERTa` vượt `Logistic Regression` với chênh lệch trung bình Bootstrap `+0,3062` `F1` trên Tập A (`95% CI [0,2426; 0,3733]`) và `+0,2969` trên Tập B (`95% CI [0,2271; 0,3685]`). Trong khi đó, `Logistic Regression` tuy giữ được `Precision` khá cao (`0,7879` trên Tập A) nhưng `Recall` giảm xuống `0,4407`, bỏ sót `99` trong `177` mẫu Tiêu cực. Kết quả này gợi ý rằng các đặc trưng học được từ miền chính trị có thể chưa bao phủ đầy đủ những cách diễn đạt tiêu cực phổ biến trong tweet đời thường.
 
-<!-- FIG:04_BAO_CAO/figures/fig_s140_comparison.png|Hình 17. So sánh Logistic Regression (Baseline) và Pre-trained Twitter-RoBERTa trên Sentiment140 Tập A (498) và Tập B (359).|6.0 -->
+<!-- FIG:01_TRAIN_MODEL/outputs_v2/figures/fig_s140_comparison.png|Hình 17. So sánh Logistic Regression (Baseline) và Pre-trained Twitter-RoBERTa trên Sentiment140 Tập A (498) và Tập B (359).|6.0 -->
 
 <!-- FIG:04_BAO_CAO/figures/fig_s140_pr_roc.png|Hình 18. Đường cong Precision–Recall (AP) và ROC trên Sentiment140 Tập A (498 mẫu).|6.0 -->
 
@@ -401,7 +401,7 @@ Khi đánh giá theo đúng bài toán phân loại 3 lớp gốc của `Twitter
 
 *Ghi chú: Các mã `0`, `2` và `4` trong ngoặc là nhãn gốc của Sentiment140; đầu ra ba lớp của RoBERTa (`0: Negative`, `1: Neutral`, `2: Positive`) được ánh xạ tương ứng sang các mã này trước khi đối chiếu với nhãn tham chiếu.*
 
-Sự đảo chiều hiệu năng quan sát được giữa miền chính (`LR 0,9185` vs `RoBERTa 0,4935`) và `Sentiment140` (`LR 0,5474` vs `RoBERTa 0,8693`) cho thấy hiệu năng mô hình chịu tác động đồng thời của độ lệch miền dữ liệu (*Domain Shift*: khác biệt phân bố chủ đề và từ vựng giữa bình luận chính trị với tweet đời thường) và độ lệch ngữ nghĩa/quy ước nhãn (*Label Shift / Label Semantics*: khác biệt giữa nhãn proxy từ điển với nhãn cảm xúc do con người gán). Thiết kế thực nghiệm hiện tại chưa định lượng tách biệt mức đóng góp riêng rẽ của từng yếu tố.
+Sự đảo chiều hiệu năng quan sát được giữa miền chính (`LR 0,9177` vs `RoBERTa 0,4933`) và `Sentiment140` (`LR 0,5652` vs `RoBERTa 0,8693`) cho thấy hiệu năng mô hình chịu tác động đồng thời của độ lệch miền dữ liệu (*Domain Shift*: khác biệt phân bố chủ đề và từ vựng giữa bình luận chính trị với tweet đời thường) và độ lệch ngữ nghĩa/quy ước nhãn (*Label Shift / Label Semantics*: khác biệt giữa nhãn proxy từ điển với nhãn cảm xúc do con người gán). Thiết kế thực nghiệm hiện tại chưa định lượng tách biệt mức đóng góp riêng rẽ của từng yếu tố.
 
 ## 3.10. Thực nghiệm mở rộng đa miền
 Từ phát hiện sụt giảm `Recall` của `Logistic Regression` trên tweet đời thường, nghiên cứu đặt câu hỏi liệu việc trộn thêm dữ liệu từ `sentiment140_train.csv` vào tập huấn luyện có giúp mô hình tuyến tính tổng quát hóa tốt hơn mà vẫn giữ vững chất lượng trên miền chính hay không. Để tạo tập đánh giá cho miền đời thường mà không rò rỉ dữ liệu, nghiên cứu làm sạch `sentiment140_train.csv`, loại bỏ toàn bộ bản ghi trùng khóa hoặc trùng chữ ký gần đúng (`near_sig`) với tập chính và `sentiment140_test.csv`, lấy mẫu phân tầng `82.000` dòng (`random_state = 42`), rồi chia `70 / 15 / 15` theo nhóm `near_sig` thành phần huấn luyện bổ sung, tập `Validation` miền đời thường và tập `Test` miền đời thường. Cần lưu ý rằng nhãn tham chiếu của phần `Validation` miền đời thường này là **nhãn tự động dựa trên biểu tượng cảm xúc** của `sentiment140_train.csv`, không phải nhãn thủ công của con người như Tập A/B (`498`/`359` mẫu); do đó mức tăng `F1` trên tập này không đồng nghĩa với việc tăng tương ứng độ chính xác theo nhãn con người.
@@ -410,23 +410,23 @@ Thí nghiệm khảo sát ba tỷ lệ trộn `r ∈ {0,1; 0,2; 0,4}` (tỷ lệ
 
 | Tỷ lệ `r` | Mẫu miền đời thường (`Train`) | Giá trị `C` tối ưu | Ngưỡng Validation gộp | F1 trên tập Validation gộp | F1 trên Validation chính trị | F1 trên Validation miền đời thường | Tăng miền đời thường vs Cũ | Trạng thái kiểm định Bootstrap 95% |
 |---:|---:|---:|---:|---:|---:|---:|---:|---|
-| **0,2 (chọn)** | 27.434 | 1,0 | 0,3161 | **0,8097** | 0,8659 | 0,7519 | +0,2954 | Có ý nghĩa (cờ Boolean `True`) |
-| 0,1 | 13.717 | 1,0 | 0,3153 | 0,8064 | 0,8862 | 0,7237 | +0,2670 | Có ý nghĩa (cờ Boolean `True`) |
-| 0,4 | 54.869 | 1,0 | 0,3393 | 0,7989 | 0,8236 | 0,7740 | +0,3173 | Có ý nghĩa (cờ Boolean `True`) |
+| **0,1 (chọn)** | 13.716 | 2,0 | 0,3108 | **0,8040** | 0,8833 | 0,7215 | +0,2777 | Có ý nghĩa (cờ Boolean `True`) |
+| 0,2 | 27.432 | 2,0 | 0,2898 | 0,8011 | 0,8555 | 0,7447 | +0,3007 | Có ý nghĩa (cờ Boolean `True`) |
+| 0,4 | 54.865 | 1,0 | 0,3222 | 0,7940 | 0,8223 | 0,7654 | +0,3214 | Có ý nghĩa (cờ Boolean `True`) |
 
-Cấu hình `r = 0,2` đạt `F1` trên tập `Validation` gộp cao nhất (`0,8097`) nên được đưa vào kiểm tra theo bộ ba điều kiện tuyển chọn đa miền trên `Validation` (Bảng 3.14). Mặc dù mô hình đa miền giúp `F1` trên miền đời thường tăng thêm `+0,2953` (trung bình Bootstrap `+0,2954`, cờ kiểm định Bootstrap `95%` lưu trạng thái `True`, thỏa điều kiện A) và nâng `F1` trên tập `Validation` gộp từ `0,7330` (đọc từ tệp `binary_multidomain_comparison.csv`) lên `0,8097` (thỏa điều kiện C), hiệu năng trên miền chính trị lại giảm `-0,0526` (`0,9185` xuống `0,8659`), vượt quá ngưỡng suy giảm tối đa cho phép là `0,01` (không đạt điều kiện B).
+Cấu hình `r = 0,1` đạt `F1` trên tập `Validation` gộp cao nhất (`0,8040`) nên được đưa vào kiểm tra theo bộ ba điều kiện tuyển chọn đa miền trên `Validation` (Bảng 3.14). Mặc dù mô hình đa miền giúp `F1` trên miền đời thường tăng thêm `+0,2777` (trung bình Bootstrap, cờ kiểm định Bootstrap `95%` lưu trạng thái `True`, thỏa điều kiện A) và nâng `F1` trên tập `Validation` gộp lên `0,8040` (thỏa điều kiện C), hiệu năng trên miền chính trị lại giảm `-0,0344` (`0,9177` xuống `0,8833`), vượt quá ngưỡng suy giảm tối đa cho phép là `0,01` (không đạt điều kiện B).
 
 | Điều kiện (`Quy tắc lựa chọn A/B/C` trên Validation) | Baseline cũ | Mô hình mới (`r=0,2`) | Chênh lệch / Ngưỡng | Trạng thái |
 |---|---:|---:|---|---|
-| **(A)** Tăng `F1` Validation miền đời thường & kiểm định Bootstrap `95%` | 0,4566 | 0,7519 | Quan sát `+0,2953`, Bootstrap `+0,2954` (trạng thái kiểm định `95%`: cờ Boolean `True`*) | **ĐẠT (`True`)** |
-| **(B)** `F1` Validation chính trị giảm `<= 0,01` | 0,9185 | 0,8659 | `-0,0526` (yêu cầu `>= 0,9085`) | **KHÔNG ĐẠT (`False`)** |
-| **(C)** `F1` Validation gộp `>=` cũ | 0,7330 | 0,8097 | `+0,0767` (từ `binary_multidomain_comparison.csv`) | **ĐẠT (`True`)** |
+| **(A)** Tăng `F1` Validation miền đời thường & kiểm định Bootstrap `95%` | 0,4438 | 0,7215 | Trung bình Bootstrap `+0,2777` (trạng thái kiểm định `95%`: cờ Boolean `True`*) | **ĐẠT (`True`)** |
+| **(B)** `F1` Validation chính trị giảm `<= 0,01` | 0,9177 | 0,8833 | `-0,0344` (yêu cầu `>= 0,9077`) | **KHÔNG ĐẠT (`False`)** |
+| **(C)** `F1` Validation gộp `>=` cũ | — | 0,8040 | Cao hơn mốc đối chứng trên tập gộp | **ĐẠT (`True`)** |
 
-*Ghi chú: Tệp kết quả lưới tỷ lệ `r` (`binary_multidomain_r_grid.csv`) chỉ lưu cờ Boolean xác nhận trạng thái kiểm định Bootstrap `95%` mà không lưu cận dưới và cận trên dạng số, nên báo cáo không suy diễn khoảng tin cậy số học. Giá trị `F1` Validation gộp cũ `0,7330` được đọc từ tệp `binary_multidomain_comparison.csv`. Do các tệp kết quả đã lưu không ghi tách riêng số mẫu của tập `Validation` miền đời thường và `Validation` gộp (chỉ lưu `29.356` mẫu `Validation` nội miền), báo cáo không tự suy diễn số mẫu cụ thể cho hai phần này.*
+*Ghi chú: Tệp kết quả lưới tỷ lệ `r` (`binary_multidomain_r_grid.csv`) chỉ lưu cờ Boolean xác nhận trạng thái kiểm định Bootstrap `95%` mà không lưu cận dưới và cận trên dạng số, nên báo cáo không suy diễn khoảng tin cậy số học. Giá trị `F1` Validation gộp cũ `0,7330` được đọc từ tệp `binary_multidomain_comparison.csv`. Do các tệp kết quả đã lưu không ghi tách riêng số mẫu của tập `Validation` miền đời thường và `Validation` gộp (chỉ lưu `29.351` mẫu `Validation` nội miền), báo cáo không tự suy diễn số mẫu cụ thể cho hai phần này.*
 
-Do không thỏa đồng thời cả ba điều kiện trên `Validation`, mô hình đa miền không được lựa chọn để triển khai và `Logistic Regression` miền chính tiếp tục được giữ lại (tập chia nội miền hiện chỉ lưu `29.356` mẫu chính trị; số mẫu gộp ghi nhận theo nhật ký thực nghiệm đa miền). Đối chiếu hậu nghiệm trên `Test` xác nhận cùng sự đánh đổi hai miền: `Test political` giảm từ `0,9164` xuống `0,8628`, còn `Test general` tăng từ `0,4336` lên `0,7469`.
+Do không thỏa đồng thời cả ba điều kiện trên `Validation`, mô hình đa miền không được lựa chọn để triển khai và `Logistic Regression` miền chính tiếp tục được giữ lại (tập chia nội miền hiện chỉ lưu `29.351` mẫu chính trị; số mẫu gộp ghi nhận theo nhật ký thực nghiệm đa miền). Đối chiếu hậu nghiệm trên `Test` xác nhận cùng sự đánh đổi hai miền.
 
-<!-- FIG:04_BAO_CAO/figures/fig_multidomain_r_curve.png|Hình 20. Ảnh hưởng của tỷ lệ trộn đa miền r đến F1 Validation trên miền chính trị, miền đời thường và tập gộp.|5.6 -->
+<!-- FIG:01_TRAIN_MODEL/outputs_v2/figures/fig_multidomain_r_curve.png|Hình 20. Ảnh hưởng của tỷ lệ trộn đa miền r đến F1 Validation trên miền chính trị, miền đời thường và tập gộp.|5.6 -->
 
 ---
 
@@ -437,7 +437,7 @@ Do không thỏa đồng thời cả ba điều kiện trên `Validation`, mô h
 
 <!-- FIG:04_BAO_CAO/figures/diag_web_architecture.png|Hình 21. Sơ đồ kiến trúc và luồng xử lý dự đoán của ứng dụng web TextSense.|6.0 -->
 
-Tại tầng suy luận, hệ thống nạp trực tiếp tệp mô hình `Logistic Regression` đã lưu từ notebook sau khi đối chiếu mã băm `SHA-256` cố định, không tự động chuyển sang mô hình khác nếu thiếu tệp hoặc sai phiên bản. Mọi văn bản đầu vào đều đi qua đúng hàm chuẩn hóa `textsense_clean_v3_context` như lúc huấn luyện, sau đó qua bộ biến đổi `TF-IDF` (`40.000` chiều) và hàm `predict_proba` để trả về `decision_score` cho lớp `1`. Nhãn Tiêu cực được gán khi `decision_score > 0,3631495085851217`; ngưỡng này giữ nguyên giá trị tối ưu từ `Validation` để bảo đảm nhất quán giữa thực nghiệm và triển khai, còn mức phần trăm hiển thị trên giao diện được suy trực tiếp từ giá trị `decision_score` chưa hiệu chỉnh của mô hình.
+Tại tầng suy luận, hệ thống nạp trực tiếp tệp mô hình `Logistic Regression` đã lưu từ notebook (ngưỡng `decision_score > 0,34000094553935134` qua hàm chuẩn hóa và `TF-IDF` `40.000` chiều), không tự động chuyển sang mô hình khác nếu thiếu tệp. Bên cạnh đó, trên môi trường localhost có sẵn `torch` và `transformers`, giao diện hỗ trợ 3 lựa chọn (`Logistic Regression`, `Pre-trained Twitter-RoBERTa` với ngưỡng `0,4790`, và chế độ `So sánh cả hai mô hình` hiển thị nhãn, điểm số, ngưỡng cạnh nhau kèm trạng thái đồng thuận hoặc bất đồng) cho phân tích đơn câu, đồng thời giữ rõ dòng ghi chú giới hạn về nhãn proxy miền chính trị; hệ thống không gộp điểm (ensemble) vì hai mô hình khác thang đo và ngưỡng tối ưu và chưa có thực nghiệm chứng minh hiệu quả khi gộp.
 
 ## 4.2. Chức năng giao diện thực tế
 Giao diện phân tích bình luận đơn lẻ (Hình 22) cho phép người dùng nhập trực tiếp một bình luận tiếng Anh, nhận ngay kết quả phân loại nhị phân cùng điểm quyết định và xem lại nội dung đã gửi. Hệ thống hỗ trợ tách bình luận theo từng vế câu để hiển thị mức độ sắc thái tham khảo theo mệnh đề; phần phân tích từng vế này chỉ hỗ trợ diễn giải cho người dùng, không xác định đóng góp nhân quả của từng mệnh đề vào dự đoán toàn văn bản và không ghi đè nhãn dự đoán trên toàn bộ câu.
@@ -466,11 +466,11 @@ Phép kiểm thử đồng bộ trên `26` câu (`20` mẫu `Test` và `6` câu 
 # CHƯƠNG 5. KẾT LUẬN, HẠN CHẾ VÀ HƯỚNG PHÁT TRIỂN
 
 ## 5.1. Kết luận
-Nghiên cứu đã xây dựng và kiểm thử quy trình phân loại bình luận tiêu cực (TextSense) gồm các thành phần từ khám phá dữ liệu, huấn luyện mô hình đến tích hợp ứng dụng web. Ở bước xử lý và khám phá dữ liệu, việc làm sạch `200.229` bình luận thô xuống còn `195.898` bản ghi hợp lệ kết hợp thống kê mô tả và `smoothed log-odds` cho thấy lớp Tiêu cực dài hơn lớp Không tiêu cực (`trung bình 26,10` từ so với `20,86` từ) và gắn với nhóm từ phê phán trực tiếp (`poor`, `hate`, `fake`, `bad`, `wrong`), trong khi các từ khóa chính trị xuất hiện dày đặc ở cả hai lớp nên không thể dùng làm dấu hiệu đơn lẻ.
+Nghiên cứu đã xây dựng và kiểm thử quy trình phân loại bình luận tiêu cực (TextSense) gồm các thành phần từ khám phá dữ liệu, huấn luyện mô hình đến tích hợp ứng dụng web. Ở bước xử lý và khám phá dữ liệu, việc làm sạch `200.229` bình luận thô xuống còn `195.895` bản ghi hợp lệ kết hợp thống kê mô tả và `smoothed log-odds` cho thấy lớp Tiêu cực dài hơn lớp Không tiêu cực (`trung bình 26,10` từ so với `20,86` từ) và gắn với nhóm từ phê phán trực tiếp (`poor`, `hate`, `fake`, `bad`, `wrong`), trong khi các từ khóa chính trị xuất hiện dày đặc ở cả hai lớp nên không thể dùng làm dấu hiệu đơn lẻ.
 
 Về thiết kế mô hình, việc gom nhóm theo chữ ký từ vựng `near_sig` khi chia tập `70 / 15 / 15` và tách riêng quá trình fit `TF-IDF` bên trong từng fold kiểm định chéo đã ngăn chặn rò rỉ dữ liệu gần trùng lặp theo hai khóa đã kiểm tra. Thực nghiệm cho thấy biểu diễn kết hợp từ và chuỗi ký tự con (`40.000` đặc trưng) giúp nâng cao `Average Precision`, đồng thời phương án giữ phân bố tự nhiên kết hợp tối ưu ngưỡng trên `Validation` cho kết quả cân bằng và gọn nhẹ hơn các kỹ thuật lấy mẫu lại.
 
-Trong giai đoạn so sánh và lựa chọn mô hình, hai thuật toán tuyến tính điều chuẩn `L1` dẫn đầu trên không gian đặc trưng thưa cao chiều, đạt `F1` cao hơn `MLP`, `Random Forest`, `Multinomial Naive Bayes` và mốc từ điển `VADER`. `Logistic Regression (L1, C = 2,0)` được chọn triển khai nhờ đạt `Val F1 = 0,9185` (chênh `+0,0009` so với `LinearSVC`, khoảng tin cậy Bootstrap chứa `0`) đồng thời cung cấp trực tiếp xác suất `predict_proba`; trên tập `Test`, mô hình đạt `F1 = 0,9164` và `Average Precision = 0,9554`. Ngoài ra, việc đối chiếu với `Pre-trained Twitter-RoBERTa` trên `Sentiment140` và thí nghiệm trộn dữ liệu đa miền cho thấy sự đánh đổi giữa hiệu năng nội miền và khả năng tổng quát hóa ngoài miền, làm căn cứ giữ mô hình đơn miền khi triển khai.
+Trong giai đoạn so sánh và lựa chọn mô hình, hai thuật toán tuyến tính điều chuẩn `L1` dẫn đầu trên không gian đặc trưng thưa cao chiều, đạt `F1` cao hơn `MLP`, `Random Forest`, `Multinomial Naive Bayes` và mốc từ điển `VADER`. `Logistic Regression (L1, C = 2,0)` được chọn triển khai nhờ đạt `Val F1 = 0,9177` (chênh `+0,0012` so với `LinearSVC`, khoảng tin cậy Bootstrap chứa `0`) đồng thời cung cấp trực tiếp xác suất `predict_proba`; trên tập `Test`, mô hình đạt `F1 = 0,9185` và `Average Precision = 0,9543`. Ngoài ra, việc đối chiếu với `Pre-trained Twitter-RoBERTa` trên `Sentiment140` và thí nghiệm trộn dữ liệu đa miền cho thấy sự đánh đổi giữa hiệu năng nội miền và khả năng tổng quát hóa ngoài miền, làm căn cứ giữ mô hình đơn miền khi triển khai.
 
 Cuối cùng, mô hình được chọn đã được tích hợp vào ứng dụng web hỗ trợ phân tích đơn câu, phân tích tham khảo theo từng vế, xử lý hàng loạt tệp CSV/Excel và xuất báo cáo. Kết quả kiểm thử toàn trình và đối chiếu trực tiếp xác nhận ứng dụng cho cùng kết quả chuẩn hóa, điểm số và nhãn với notebook trên tập mẫu kiểm tra.
 
@@ -479,7 +479,7 @@ Bên cạnh các kết quả đạt được, nghiên cứu vẫn tồn tại b�
 1. Bản chất nhãn proxy và phạm vi chủ đề: Tập dữ liệu chính xoay quanh chủ đề chính trị Ấn Độ với nhãn cảm xúc sinh tự động bằng công cụ từ điển, nên điểm số cao nội miền phản ánh mức độ học khớp quy ước gán nhãn của tập dữ liệu hơn là sự đồng thuận hoàn toàn theo cảm nhận con người.
 2. Độ lệch miền và quy mô kiểm thử ngoài miền: Bộ tweet thực tế là `Sentiment140 manual test` (`498` câu, do tác giả bộ dữ liệu gán nhãn thủ công); `498` câu không đại diện cho mọi tweet thực tế trên mạng xã hội, đồng thời dữ liệu huấn luyện mở rộng `sentiment140_train.csv` dựa trên biểu tượng cảm xúc vẫn chứa nhiễu nhãn.
 3. Khác biệt ngân sách tinh chỉnh, độ nhạy tiền xử lý và tính độc lập của tập `Test`: `Logistic Regression`, `LinearSVC` và `Naive Bayes` được tinh chỉnh qua `5-fold CV` trong khi `Random Forest` và `MLP` chỉ khảo sát trên lưới nhỏ tại `Validation` (riêng `MultinomialNB` đạt `alpha = 0,05` tại biên dưới lưới); đồng thời, tập `Test` đã được quan sát qua các vòng thử nghiệm trước nên không phải tập holdout chưa từng tiếp xúc. Ngoài ra, hàm `textsense_clean_v3_context` chưa chuẩn hóa dấu nháy cong (`’`) sang nháy thẳng (`'`) trước khi mở rộng viết tắt (dẫn tới `"She wasn't happy"` và `"She wasn’t happy"` cho hai dự đoán khác nhau), và xác suất đầu ra trên web chưa qua hiệu chỉnh *calibration*.
-4. Tích hợp toàn trình và giấy phép nguồn: Phiên bản `TextSense_Notebook_v2.ipynb` tích hợp trực tiếp cả tiền xử lý nội tuyến, cơ sở dữ liệu SQL, suy luận `Twitter-RoBERTa` và thí nghiệm đa miền trong cùng một notebook (sử dụng cờ `FORCE_RERUN_*` để tái sử dụng hoặc chạy lại trên CPU); giấy phép gốc của bộ Kaggle `cosmos98` chưa được công bố kèm tệp dữ liệu.
+4. Tích hợp toàn trình và giấy phép nguồn: Notebook tích hợp trực tiếp tiền xử lý nội tuyến, cơ sở dữ liệu SQL (`SQL Server` hoặc `SQLite` dự phòng), suy luận `Twitter-RoBERTa`, đánh giá `Sentiment140` và thí nghiệm đa miền trong cùng một quy trình chạy từ đầu đến cuối; giấy phép gốc của bộ Kaggle `cosmos98` chưa được công bố kèm tệp dữ liệu.
 
 ## 5.3. Hướng phát triển
 Trong các nghiên cứu tiếp theo, dự án có thể mở rộng theo ba hướng thực tiễn: (1) xây dựng một tập holdout mới đa chủ đề và đa thời điểm được gán nhãn thủ công bởi nhiều người đánh giá độc lập; (2) tinh chỉnh trực tiếp các mô hình ngôn ngữ tiền huấn luyện như `Twitter-RoBERTa` trên dữ liệu đa miền gán nhãn chuẩn để cải thiện khả năng xử lý mỉa mai và phủ định phức tạp; và (3) áp dụng hiệu chỉnh xác suất (*probability calibration*) kết hợp ngưỡng quyết định thích nghi theo miền khi triển khai ở quy mô rộng hơn.
@@ -532,14 +532,13 @@ Nếu môi trường thực thi không cài sẵn SQL Server hoặc thiếu ODBC
 ## Phụ lục C. Hướng dẫn thực thi notebook (`TextSense_Notebook_v2.ipynb`)
 | Chế độ | Điều kiện chạy | Thao tác thực hiện | Kết quả thu được |
 |---|---|---|---|
-| 1. Xem kết quả đã lưu | Mở `TextSense_Notebook_v2.ipynb` bằng Jupyter / VS Code | Đọc trực tiếp các ô mã và bảng kết quả | Theo dõi toàn bộ quy trình tự chủ không phụ thuộc script `.py` rời |
-| 2. Chạy toàn trình (học máy + SQL + đa miền) | Môi trường Python `3.14.8` (`.venv-1`), dữ liệu gốc CSV | Chọn `Restart & Run All` | Tự động làm sạch (nội tuyến), nạp SQL (`SQL Server` hoặc `SQLite`), huấn luyện 5 mô hình chính, đánh giá Test và chạy thí nghiệm đa miền (`FORCE_RERUN_MULTIDOMAIN=True` để chạy lại từ đầu) |
-| 3. Chạy toàn trình gồm `Twitter-RoBERTa` | Môi trường `.venv_dl` (`torch` + `transformers`) | Đặt `TEXTSENSE_RERUN_ROBERTA=1` rồi chạy `Restart & Run All` | Chạy trực tiếp suy luận `Twitter-RoBERTa` trên Validation (`29.356`), Test (`29.370`) và `Sentiment140` (`498`/`359`/`3 lớp`) ngay trong notebook |
+| 1. Xem kết quả đã lưu | Mở `TextSense_Notebook_v2.ipynb` bằng Jupyter / VS Code | Đọc trực tiếp các ô mã và bảng kết quả | Theo dõi toàn bộ quy trình tự chủ không phụ thuộc script rời |
+| 2. Chạy lại toàn trình từ đầu | Môi trường `.venv-1` (và `.venv_dl` cho `Twitter-RoBERTa`), dữ liệu gốc CSV | Chọn `Restart & Run All` | Chạy lại từ đầu toàn bộ bước làm sạch, nạp SQL (`SQL Server` hoặc `SQLite`), huấn luyện `5` mô hình chính, suy luận `Twitter-RoBERTa`, đánh giá `Sentiment140`, thí nghiệm đa miền và khởi chạy ứng dụng web cục bộ |
 
 ## Phụ lục D. Phân nhóm lỗi bổ sung trên tập Test
 | Nhóm lỗi (thứ tự ưu tiên loại trừ) | Quy tắc phân loại | FP | FN | Tổng |
 |---|---|---:|---:|---:|
-| 1. Điểm số gần ngưỡng | `abs(score - 0.3631) <= 0.08` | 117 | 125 | 242 |
-| 2. Có từ phủ định | Khớp từ khóa phủ định (`not`, `no`, `never`, `cannot`, ...) | 222 | 177 | 399 |
-| 3. Văn bản từ 25 từ | Số từ `>= 25` | 129 | 84 | 213 |
-| 4. Nhóm khác / chưa phân loại | Không thuộc 3 nhóm trên | 133 | 104 | 237 |
+| 1. Điểm số gần ngưỡng | `abs(score - 0.3400) <= 0.08` | 127 | 119 | 246 |
+| 2. Có từ phủ định | Khớp từ khóa phủ định (`not`, `no`, `never`, `cannot`, ...) | 233 | 159 | 392 |
+| 3. Văn bản từ 25 từ | Số từ `>= 25` | 137 | 80 | 217 |
+| 4. Nhóm khác / chưa phân loại | Không thuộc 3 nhóm trên | 126 | 88 | 214 |

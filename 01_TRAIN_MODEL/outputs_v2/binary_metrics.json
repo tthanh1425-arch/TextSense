@@ -3,7 +3,7 @@
   "candidate_model": "Logistic Regression",
   "deployed_model": "Logistic Regression",
   "deployed_model_file": "binary_logistic_regression.joblib",
-  "selection_note": "Chênh lệch F1 Validation giữa Logistic Regression (0.9177) và Linear SVM (LinearSVC) (0.9165) là +0.0012, Bootstrap ghép cặp 95% CI [-0.0016; +0.0041] chứa 0 (chưa có bằng chứng rõ về khác biệt trên mẫu Validation). Dù Linear SVM (LinearSVC) có F1 CV = 0.9020 ± 0.0006 và AP = 0.9531, Logistic Regression (F1 CV = 0.8958 ± 0.0027, AP = 0.9526, Train = 281.56s vs 464.70s) được chọn vì cung cấp predict_proba trực tiếp.",
+  "selection_note": "Chênh lệch F1 Validation giữa Logistic Regression (0.9177) và Linear SVM (LinearSVC) (0.9165) là +0.0012, Bootstrap ghép cặp 95% CI [-0.0016; +0.0041] chứa 0 (chưa có bằng chứng rõ về khác biệt trên mẫu Validation). Dù Linear SVM (LinearSVC) có F1 CV = 0.9020 ± 0.0006 và AP = 0.9531, Logistic Regression (F1 CV = 0.8958 ± 0.0027, AP = 0.9526, Train = 282.73s vs 457.00s) được chọn vì cung cấp predict_proba trực tiếp.",
   "tfidf_config": "word_plus_char_wb_40k",
   "preprocessing_version": "textsense_clean_v3_context",
   "threshold": 0.34000094553935134,
@@ -16,7 +16,7 @@
   "random_seed": 42,
   "python_version": "3.14.8",
   "sklearn_version": "1.9.1",
-  "created_utc": "2026-12-13T01:02:34.962133+00:00",
+  "created_utc": "2026-12-13T04:40:28.926506+00:00",
   "model_file_sha256": "a7efd8997e83a7032c1ec73133747b7d02368cdeb5e6f29b66d916af49545318",
   "split_rows": {
     "train": 137162,

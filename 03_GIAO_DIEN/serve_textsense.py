@@ -829,7 +829,10 @@ def infer_comment(input_value: str, engine: str = 'lr') -> dict:
     if len(text) > MAX_TEXT_CHARS:
         raise RequestFailure(413, 'Văn bản vượt giới hạn', f'Mỗi bình luận tối đa {MAX_TEXT_CHARS:,} ký tự.')
     if engine == 'roberta':
-        result = predict_roberta([text])[0]
+        try:
+            result = predict_roberta([text])[0]
+        except Exception as exc:
+            raise RequestFailure(500, 'Không thể chạy Pre-trained Twitter-RoBERTa', str(exc)) from exc
     else:
         result = predict(get_model_path(), [text])[0]
     if result['status'] != 'ok':
@@ -1078,9 +1081,32 @@ class TextSenseHandler(BaseHTTPRequestHandler):
                 if not isinstance(payload, dict) or not isinstance(payload.get('input'), str):
                     raise RequestFailure(422, 'Thiếu văn bản', 'Trường input phải là chuỗi ký tự.')
                 engine = payload.get('engine', 'lr')
-                if engine not in ('lr', 'roberta'):
+                if engine not in ('lr', 'roberta', 'both'):
                     engine = 'lr'
-                result = infer_comment(payload['input'], engine=engine)
+                if engine == 'both':
+                    lr_res = infer_comment(payload['input'], engine='lr')
+                    rb_res = infer_comment(payload['input'], engine='roberta')
+                    result = dict(lr_res)
+                    result['model_name'] = 'So sánh cả hai mô hình'
+                    result['compare'] = {
+                        'lr': {
+                            'model_name': lr_res['model_name'],
+                            'label_name': lr_res['label_name'],
+                            'code': lr_res['code'],
+                            'decision_score': lr_res['decision_score'],
+                            'decision_threshold': lr_res['decision_threshold'],
+                        },
+                        'roberta': {
+                            'model_name': rb_res['model_name'],
+                            'label_name': rb_res['label_name'],
+                            'code': rb_res['code'],
+                            'decision_score': rb_res['decision_score'],
+                            'decision_threshold': rb_res['decision_threshold'],
+                        },
+                        'agree': bool(lr_res['code'] == rb_res['code']),
+                    }
+                else:
+                    result = infer_comment(payload['input'], engine=engine)
                 history_id = record_prediction_batch('binary', 'manual_input', [{
                     'text': result['text'], 'predicted_label': result['code'],
                     'label_name': result['label_name'], 'status': 'ok'
